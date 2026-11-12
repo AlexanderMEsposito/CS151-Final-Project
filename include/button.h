@@ -12,11 +12,15 @@ class button
     public:
         button();
         button(sf::Vector2f size, sf::Vector2f position, sf::Color color, sf::Text text);
+
+        enum class state {hovered, clicked, idle};
+        
         ~button();
         void update(const sf::Vector2f& mousePosition);
         void render(sf::RenderWindow& window);
         void setPosition(sf::Vector2f position);
         sf::Vector2f getSize();
+        state getState();
         // 
 
 
@@ -31,12 +35,7 @@ class button
         sf::Text text{Oswald, "TEXT", 50};
         sf::Color idleColor;
         sf::Color hoverColor;
-        enum class state {
-            hovered,
-            clicked,
-            idle
 
-        };
 
         state currentState;
 

@@ -38,7 +38,12 @@ button::~button()
 }
 
 
-
+/**
+ * @brief checks mouse's position over button, changes state of button accordingly
+ * 
+ * 
+ * @param mousePosition 
+ */
 void button::update(const sf::Vector2f& mousePosition)
 {
 
@@ -65,6 +70,11 @@ void button::update(const sf::Vector2f& mousePosition)
 }
 
 
+
+button::state button::getState()
+{
+    return currentState;
+}
 
 
 
