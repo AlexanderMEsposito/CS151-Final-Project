@@ -140,7 +140,7 @@ sf::Vector2f button::getSize()
 
 
 /**
- * @brief sets position of button and its text
+ * @brief overloads setPosition to change both   of button and its text
  * 
  * @param position 
  */
@@ -150,6 +150,55 @@ void button::setPosition(sf::Vector2f position)
     shape.setPosition(position);
     text.setPosition({shape.getPosition().x / 2, shape.getPosition().y / 2});
 
+}
+
+
+
+
+
+
+/**
+ * @brief Set the Colors object
+ * 
+ * @param buttonColor 
+ * @param textDefaultColor 
+ * @param textHoverColor 
+ */
+void button::setColors(sf::Color buttonColor, sf::Color textDefaultColor, sf::Color textHoverColor)
+{
+    shape.setFillColor(buttonColor);
+    idleColor = textDefaultColor;
+    text.setFillColor(textDefaultColor);
+    hoverColor = textHoverColor;
+
+    
+
+
+}
+
+
+
+/**
+ * @brief OVERLOAD sets the text with a font, a char pointer, and a size for the font
+ * 
+ * @param size 
+ */
+void button::setText(sf::Font font, const char* text, int size)
+{
+    this->text = {font, text, size};
+
+
+}
+
+
+/**
+ * @brief OVERLOAD sets the button text to another fully initialized text object
+ * 
+ * @param text 
+ */
+void button::setText(sf::Text text)
+{
+    this->text = text;
 }
 
 
