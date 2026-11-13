@@ -5,8 +5,9 @@
 button::button()
 {
     // set size
-    shape.setSize({100.f, 100.f});
+    shape.setSize({150.f, 100.f});
     shape.setOrigin({shape.getSize().x / 2, shape.getSize().y /2});
+    shape.setPosition({100.f, 150.f});
     
 
 
@@ -21,8 +22,8 @@ button::button()
     
     
     // place text in button center
-    text.setOrigin({text.getLocalBounds().position.x / 2, text.getLocalBounds().position.y / 2.f});
-    text.setPosition({shape.getPosition().x / 2, shape.getPosition().y / 2});
+    text.setOrigin({text.getLocalBounds().size.x / 2.f, text.getLocalBounds().size.y / 2.f});
+    text.setPosition({shape.getPosition().x, shape.getPosition().y});
     idleColor = sf::Color::Black;
     hoverColor = sf::Color::Magenta;
     
