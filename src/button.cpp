@@ -183,7 +183,7 @@ void button::setColors(sf::Color buttonColor, sf::Color textDefaultColor, sf::Co
  * 
  * @param size 
  */
-void button::setText(sf::Font font, const char* text, int size)
+void button::setText(sf::Font font, const char* text, unsigned int size)
 {
     this->text = {font, text, size};
 

@@ -18,6 +18,7 @@
 #include "../include/menuscreen.h"
 #include "../include/hud.h"
 #include "../include/constants.h"
+#include "../include/button.h"
 
 #include "../include/world.h"
 #include <ctime>
@@ -75,6 +76,8 @@ class Game {
         sf::RenderWindow window;
         
         sf::Clock clock;
+
+        button Button;
 
         float dt;
 

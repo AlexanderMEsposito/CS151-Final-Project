@@ -23,7 +23,7 @@ class button
         void render(sf::RenderWindow& window);
         void setPosition(sf::Vector2f position);
         void setColors(sf::Color buttonColor, sf::Color textDefaultColor, sf::Color textHoverColor);
-        void setText(sf::Font font, const char* text, int size);
+        void setText(sf::Font font, const char* text, unsigned int size);
         void setText(sf::Text);
         sf::Vector2f getSize();
         state getState();
@@ -38,7 +38,7 @@ class button
 
         sf::RectangleShape shape;
         sf::Font Oswald{"assets/fonts/Oswald/Oswald-Medium.ttf"};
-        sf::Text text{Oswald, "TEXT", 50};
+        sf::Text text{Oswald, "TEXT", 20};
         sf::Color idleColor;
         sf::Color hoverColor;
 

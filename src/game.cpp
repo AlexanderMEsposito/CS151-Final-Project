@@ -14,7 +14,10 @@
 #include "../include/player.h"
 #include "../include/enemyTemplates.h"
 #include "../include/twister.h"
+
+
 #include <algorithm>
+
 
 
 // ------------------------ ------------------------ ------------------------ ------------------------
@@ -44,6 +47,8 @@ window(
 
     spawnEnemies(3, {0, 0}, {Constants::CHUNK_SIZE, Constants::CHUNK_SIZE});
 
+    
+
 
 }
 
@@ -70,6 +75,7 @@ void Game::handleInput() {
 
     // Handle input on player
     player.handleInput(mouseWorld, dt);
+    Button.update(mouseWorld);
 }
 
 // ------------------------ ------------------------ ------------------------
@@ -95,6 +101,10 @@ void Game::update() {
     handleCollisions();
 
     world.setOrigin(player.getPos());
+
+    
+
+    
 
     updateEnemies();
     hud.update(player.getPlayerHealth(), 100.f, player.weapon.getAmmo(), 20);
@@ -228,6 +238,7 @@ void Game::render() {
     window.draw(test_text);
     window.draw(text_vel);
     player.render(window);
+    Button.render(window);
     drawEnemies(window);
     hud.render(window);
 
