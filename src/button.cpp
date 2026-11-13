@@ -5,9 +5,9 @@
 button::button()
 {
     // set size
-    shape.setSize({150.f, 100.f});
+    shape.setSize({100.f, 70.f});
     shape.setOrigin({shape.getSize().x / 2, shape.getSize().y /2});
-    shape.setPosition({100.f, 150.f});
+    shape.setPosition({150.f, 150.f});
     
 
 
@@ -22,8 +22,10 @@ button::button()
     
     
     // place text in button center
+    // USE .size.x TO ACTUALLY GET IT CENTERED
     text.setOrigin({text.getLocalBounds().size.x / 2.f, text.getLocalBounds().size.y / 2.f});
     text.setPosition({shape.getPosition().x, shape.getPosition().y});
+    
     idleColor = sf::Color::Black;
     hoverColor = sf::Color::Magenta;
     
@@ -192,6 +194,10 @@ void button::setText(sf::Font font, const char* text, unsigned int size)
 }
 
 
+
+
+
+
 /**
  * @brief OVERLOAD sets the button text to another fully initialized text object
  * 
@@ -202,6 +208,21 @@ void button::setText(sf::Text text)
     this->text = text;
 }
 
+
+
+/**
+ * @brief changes size of text in button
+ * 
+ * @param size 
+ */
+ 
+void button::textSize(unsigned int size)
+{
+
+    text.setCharacterSize(size);
+
+
+}
 
 
 

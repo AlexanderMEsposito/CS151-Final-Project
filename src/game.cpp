@@ -40,6 +40,8 @@ window(
     test_text.setPosition({0.f, 100.f});
     text_vel.setPosition({0, 200});
 
+    
+
 
     // seed randomization
     //std::srand(static_cast<unsigned>(time(NULL)));
