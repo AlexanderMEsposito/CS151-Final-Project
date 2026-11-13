@@ -77,7 +77,8 @@ void Game::handleInput() {
 
     // Handle input on player
     player.handleInput(mouseWorld, dt);
-    Button.update(mouseWorld);
+    // menu.handleEvent(mouseWorld, dt?)
+   
 }
 
 // ------------------------ ------------------------ ------------------------
@@ -240,7 +241,7 @@ void Game::render() {
     window.draw(test_text);
     window.draw(text_vel);
     player.render(window);
-    Button.render(window);
+    
     drawEnemies(window);
     hud.render(window);
 

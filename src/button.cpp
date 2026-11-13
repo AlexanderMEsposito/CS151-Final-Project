@@ -35,6 +35,11 @@ button::button()
 
 
 
+
+
+
+
+
 /**
  * @brief Construct a new button::button object with tons of parameters for a lot of control over what you do
  * 
@@ -73,6 +78,18 @@ button::button(sf::Vector2f size, sf::Vector2f position, sf::Color buttonColor, 
 
 }
 
+
+
+
+
+
+void button::setSize(sf::Vector2f size, unsigned int textSize)
+{
+    shape.setSize({size});
+    this->textSize(textSize);
+
+
+}
 
 
 

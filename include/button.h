@@ -19,10 +19,11 @@ class button
         enum class state {hovered, clicked, idle};
         
         ~button();
+        void setSize(sf::Vector2f size, unsigned int textSize);
         void update(const sf::Vector2f& mousePosition);
         void render(sf::RenderWindow& window);
         void setPosition(sf::Vector2f position);
-        void setColors(sf::Color buttonColor, sf::Color textDefaultColor, sf::Color textHoverColor);
+        void setColors(sf::Color buttonColor, sf::Color textDefaultColor = sf::Color::Black, sf::Color textHoverColor=sf::Color::Magenta);
         void setText(sf::Font font, const char* text, unsigned int size);
         void setText(sf::Text);
         void textSize(unsigned int size);
