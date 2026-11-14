@@ -63,6 +63,36 @@ void Game::loadAssets() {}
 // ------------------------ ------------------------ ------------------------ ------------------------
 // ------------------------ ------------------------ ------------------------ ------------------------
 
+
+void Game::mainMenuRun(sf::Vector2f mouseWorld)
+{
+    while(menuOn == true)
+    {
+        menu->updateScreen(mouseWorld);
+        window.clear(sf::Color::Black);
+        menu->draw(window);
+        // THEN DISPLAY
+        window.display();
+
+        if(menu->getPlayState() == Button::state::clicked)
+        {
+            menuOn = false;
+        }
+        else if(menu->getQuitState() == Button::state::clicked)
+        {
+            menuOn = false;
+            exit(1);
+        }
+
+
+    }
+
+
+}
+
+// ------------------------ ------------------------ ------------------------ ------------------------
+// ------------------------ ------------------------ ------------------------ ------------------------
+
 void Game::handleInput() {
     // Process events
     while (const std::optional event = window.pollEvent())
@@ -75,9 +105,12 @@ void Game::handleInput() {
 
     sf::Vector2f mouseWorld = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
+    mainMenuRun(mouseWorld);
+
     // Handle input on player
     player.handleInput(mouseWorld, dt);
-    menu->updateScreen(mouseWorld);
+    
+    
    
 }
 
@@ -244,6 +277,7 @@ void Game::render() {
     
     drawEnemies(window);
     hud.render(window);
+    
     
     // THEN DISPLAY
     window.display();

@@ -27,6 +27,10 @@ class MenuScreen: public Screen {
         void initializeButtons();
 
 
+        Button::state getPlayState();
+        Button::state getQuitState();
+
+
 
     private:
         

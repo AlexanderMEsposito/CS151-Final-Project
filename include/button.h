@@ -27,6 +27,8 @@ class Button
         void setText(sf::Font font, const char* text, unsigned int size);
         void setText(sf::Text);
         void textSize(unsigned int size);
+
+
         
         sf::Vector2f getSize();
         state getState();

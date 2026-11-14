@@ -44,6 +44,11 @@ class Game {
 
 
         // ------------------------
+        // Menu
+        void mainMenuRun(sf::Vector2f mouseWorld);
+
+
+        // ------------------------
         // Update
 
         void update();
@@ -82,7 +87,10 @@ class Game {
         float dt;
 
         // bool mIsDone;
+
+        //MENU
         MenuScreen* menu;
+        bool menuOn = true;
 
         Player player;
 

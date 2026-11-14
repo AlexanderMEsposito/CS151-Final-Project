@@ -68,8 +68,8 @@ Button::Button(sf::Vector2f size, sf::Vector2f position, sf::Color buttonColor, 
     text = txt;
     
     // place text in button center
-    text.setOrigin({text.getLocalBounds().position.x / 2, text.getLocalBounds().position.y / 2.f});
-    text.setPosition({shape.getPosition().x / 2, shape.getPosition().y / 2});
+    text.setOrigin({text.getLocalBounds().size.x / 2.f, text.getLocalBounds().size.y / 2.f});
+    text.setPosition({shape.getPosition().x, shape.getPosition().y});
 
     // set text color
     idleColor = textDefaultColor;
@@ -143,6 +143,10 @@ Button::state Button::getState()
 {
     return currentState;
 }
+
+
+
+
 
 
 
