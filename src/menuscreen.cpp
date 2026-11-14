@@ -7,10 +7,42 @@
  */
 MenuScreen MenuScreen::Menu() {
 
-    initializeButtons();
+    
 
 }
 
+
+
+
+
+/**
+ * @brief Construct a new Menu Screen:: Menu Screen object
+ * 
+ */
+MenuScreen::MenuScreen(sf::RenderWindow& window)
+{
+   
+    playButton = new Button(sf::Vector2f(window.getSize().x / 6, window.getSize().y / 6), sf::Vector2f(window.getSize().x/2, window.getSize().y/2), sf::Color::Cyan, sf::Color::Black, sf::Color::Magenta, playText);
+
+    quitButton = new Button(sf::Vector2f(window.getSize().x / 6, window.getSize().y / 6), sf::Vector2f(window.getSize().x/ 5, window.getSize().y/5), sf::Color::Cyan, sf::Color::Black, sf::Color::Magenta, quitText);
+    
+
+
+}
+
+
+
+/**
+ * @brief Destroy the Menu Screen:: Menu Screen objectde
+ * 
+ */
+MenuScreen::~MenuScreen()
+{
+    delete playButton;
+    delete quitButton;
+
+
+}
 
 
 
@@ -26,7 +58,30 @@ void MenuScreen::update(float dt) {
 }
 
 
+
+
+
+void MenuScreen::updateScreen(sf::Vector2f mouseWorld)
+{
+
+    playButton->update(mouseWorld);
+    quitButton->update(mouseWorld);
+
+
+    if(playButton->getState() == Button::state::clicked)
+    {
+        playButton->setColors(sf::Color::Green);
+    }
+
+}
+
+
+
+
 void MenuScreen::draw(sf::RenderWindow& window) const {
+
+    playButton->render(window);
+    quitButton->render(window);
 
 }
 
@@ -36,11 +91,11 @@ void MenuScreen::draw(sf::RenderWindow& window) const {
 void MenuScreen::initializeButtons()
 {
 
-    playButton.setSize(sf::Vector2f(150.f, 150.f), 30);
-    quitButton.setSize(sf::Vector2f(150.f, 150.f), 30);
+    playButton->setSize(sf::Vector2f(150.f, 150.f), 30);
+    quitButton->setSize(sf::Vector2f(150.f, 150.f), 30);
 
-    playButton.setText(playText);
-    quitButton.setText(quitText);
+    playButton->setText(playText);
+    quitButton->setText(quitText);
 
 
 

@@ -16,9 +16,12 @@
 class MenuScreen: public Screen {
     public:
         MenuScreen Menu();
+        MenuScreen(sf::RenderWindow& window);
+        ~MenuScreen();
         
         virtual void handleEvent(const sf::Event& event) override;
         virtual void update(float dt) override;
+        void updateScreen(sf::Vector2f mouseWorld);
         virtual void draw(sf::RenderWindow& window) const override;
 
         void initializeButtons();
@@ -26,9 +29,9 @@ class MenuScreen: public Screen {
 
 
     private:
-        button playButton;
-        button quitButton;
-
+        
+        Button* playButton;
+        Button* quitButton;
         
         sf::Font helpMe{"assets/fonts/HelpMe.ttf"};
         sf::Text playText{helpMe, "PLAY", 40};

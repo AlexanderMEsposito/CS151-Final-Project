@@ -77,12 +77,12 @@ class Game {
         
         sf::Clock clock;
 
-        button Button;
+   
 
         float dt;
 
         // bool mIsDone;
-        MenuScreen menu;
+        MenuScreen* menu;
 
         Player player;
 

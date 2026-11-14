@@ -7,18 +7,18 @@
 
 
 
-class button
+class Button
 {
     public:
 
 
-        button();
-        button(sf::Vector2f size, sf::Vector2f position, sf::Color buttonColor,
+        Button();
+        Button(sf::Vector2f size, sf::Vector2f position, sf::Color buttonColor,
              sf::Color textDefaultColor, sf::Color textHoverColor, sf::Text txt);
 
         enum class state {hovered, clicked, idle};
         
-        ~button();
+        ~Button();
         void setSize(sf::Vector2f size, unsigned int textSize);
         void update(const sf::Vector2f& mousePosition);
         void render(sf::RenderWindow& window);

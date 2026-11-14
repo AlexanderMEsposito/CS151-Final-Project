@@ -40,7 +40,7 @@ window(
     test_text.setPosition({0.f, 100.f});
     text_vel.setPosition({0, 200});
 
-    
+    menu = new MenuScreen(window);
 
 
     // seed randomization
@@ -77,7 +77,7 @@ void Game::handleInput() {
 
     // Handle input on player
     player.handleInput(mouseWorld, dt);
-    // menu.handleEvent(mouseWorld, dt?)
+    menu->updateScreen(mouseWorld);
    
 }
 
@@ -244,7 +244,7 @@ void Game::render() {
     
     drawEnemies(window);
     hud.render(window);
-
+    
     // THEN DISPLAY
     window.display();
 }
