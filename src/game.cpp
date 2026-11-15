@@ -64,25 +64,26 @@ void Game::loadAssets() {}
 // ------------------------ ------------------------ ------------------------ ------------------------
 
 
-void Game::mainMenuRun(sf::Vector2f mouseWorld)
+void Game::mainMenuRun()
 {
-    while(menuOn == true)
+    
+    menuOn = true;
+    while(menuOn == true && menu->getPlayState() != Button::state::clicked)
     {
+        sf::Vector2f mouseWorld = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+
+        if(menu->getQuitState() == Button::state::clicked)
+        {
+            menuOn = false;
+            exit(1);
+        }
         menu->updateScreen(mouseWorld);
         window.clear(sf::Color::Black);
         menu->draw(window);
         // THEN DISPLAY
         window.display();
 
-        if(menu->getPlayState() == Button::state::clicked)
-        {
-            menuOn = false;
-        }
-        else if(menu->getQuitState() == Button::state::clicked)
-        {
-            menuOn = false;
-            exit(1);
-        }
+
 
 
     }
@@ -105,7 +106,7 @@ void Game::handleInput() {
 
     sf::Vector2f mouseWorld = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
-    mainMenuRun(mouseWorld);
+    mainMenuRun();
 
     // Handle input on player
     player.handleInput(mouseWorld, dt);

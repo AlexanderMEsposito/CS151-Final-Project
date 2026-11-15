@@ -32,7 +32,7 @@ class Game {
 
         // ------------------------
         Game();
-        ~Game(){};
+        ~Game(){ delete menu;};
 
         // ------------------------
         // Input
@@ -45,7 +45,7 @@ class Game {
 
         // ------------------------
         // Menu
-        void mainMenuRun(sf::Vector2f mouseWorld);
+        void mainMenuRun();
 
 
         // ------------------------
@@ -90,7 +90,7 @@ class Game {
 
         //MENU
         MenuScreen* menu;
-        bool menuOn = true;
+        bool menuOn;
 
         Player player;
 
