@@ -25,6 +25,8 @@ MenuScreen::MenuScreen(sf::RenderWindow& window)
     playButton = new Button(sf::Vector2f(window.getSize().x / 8, window.getSize().y / 10), sf::Vector2f(window.getSize().x/6, window.getSize().y - 500), sf::Color::Cyan, sf::Color::Black, sf::Color::Magenta, playText);
 
     quitButton = new Button(sf::Vector2f(window.getSize().x / 8, window.getSize().y / 10), sf::Vector2f(window.getSize().x/ 6, window.getSize().y - 300), sf::Color::Cyan, sf::Color::Black, sf::Color::Magenta, quitText);
+
+    
     
 
 
@@ -81,11 +83,7 @@ void MenuScreen::updateScreen(sf::Vector2f mouseWorld)
     playButton->update(mouseWorld);
     quitButton->update(mouseWorld);
 
-    // for testing only please delete if i haven't already
-    if(playButton->getState() == Button::state::clicked)
-    {
-        playButton->setColors(sf::Color::Green);
-    }
+
 
 }
 
@@ -94,8 +92,10 @@ void MenuScreen::updateScreen(sf::Vector2f mouseWorld)
 
 void MenuScreen::draw(sf::RenderWindow& window) const {
 
+    window.draw(background);
     playButton->render(window);
     quitButton->render(window);
+
 
 }
 
@@ -115,3 +115,7 @@ void MenuScreen::initializeButtons()
 
 
 }
+
+
+
+

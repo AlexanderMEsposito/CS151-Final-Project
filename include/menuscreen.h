@@ -26,6 +26,8 @@ class MenuScreen: public Screen {
 
         void initializeButtons();
 
+       
+
 
         Button::state getPlayState();
         Button::state getQuitState();
@@ -34,34 +36,17 @@ class MenuScreen: public Screen {
 
     private:
         
-        Button* playButton;
-        Button* quitButton;
-        
-        sf::Font helpMe{"assets/fonts/HelpMe.ttf"};
-        sf::Text playText{helpMe, "PLAY", 40};
-        sf::Text quitText{helpMe, "QUIT", 40};
+      Button* playButton;
+      Button* quitButton;
+      
+      sf::Font helpMe{"assets/fonts/HelpMe.ttf"};
+      sf::Text playText{helpMe, "PLAY", 40};
+      sf::Text quitText{helpMe, "QUIT", 40};
 
-        // button highScore(); etc.
+      
+      sf::Texture backgroundTexture{"assets/art/menu/main_menu.png"};
+      sf::Sprite background{backgroundTexture};
 
-      // what all does this need?
-      /*
-        sprites for button
-        sprites for background
-        is it on
-        how are we going to manage whether it is on or off
-        will this be run by main, or in the game class? game class
-        how will it look?
-      */
-        
-        
-        /*
-            architecture:
-            instantiated in game.h
-            updated in game.update
-            drawn in game.draw etc.
-            load assets in gameLoadAssets
-        
-        */
 
 
 };
