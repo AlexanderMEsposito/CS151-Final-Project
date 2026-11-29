@@ -7,6 +7,7 @@
 
 #include "bullet.h"
 #include "timer.h"
+#include "GameContext.h"
 
 #include "weaponData.h"
 
@@ -27,8 +28,7 @@ public:
 
     // ------------------------
     // Constructors
-    Weapon();
-    Weapon(int type);
+    Weapon(int type, GameContext& context);
 
     // ------------------------
     // Functions
@@ -65,8 +65,9 @@ private:
     int burstShotsRemaining {0};
     std::vector<Bullet> bullets;
 
-    sf::SoundBuffer gunFire2B{"assets/sfx/heavy-gun-fire2.mp3"};
-    sf::Sound gunFire2{gunFire2B};
+    GameContext& ctx;
+
+    std::string sfx_fire = "heavy-gun-fire2.mp3";
 
 };
 

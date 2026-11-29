@@ -92,7 +92,7 @@ class Game {
         // bool mIsDone;
         MenuScreen menu;
 
-        Player player;
+        Player player {context};
 
         std::vector<Enemy> enemies; // List of all enemies in the world
         RoundManager roundManager;
@@ -106,10 +106,8 @@ class Game {
         const sf::Font CaveatBrush {"assets/fonts/CaveatBrush-Regular.ttf"};
 
         // SFX
-        sf::SoundBuffer punchB{"assets/sfx/punch.mp3"};
-        sf::SoundBuffer juicyImpactB{"assets/sfx/juicy-bullet-impact.mp3"};
-        sf::Sound punch{punchB};
-        sf::Sound juicyImpact{juicyImpactB};
+        std::string sfx_bullet_hit = "juicy-bullet-impact.mp3";
+        std::string sfx_punch = "punch.mp3";
 
         /*
         const sf::Font Lacquer("assets/fonts/Lacquer-Regular.ttf");

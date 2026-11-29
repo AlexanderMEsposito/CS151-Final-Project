@@ -168,7 +168,7 @@ void Game::updateEnemies()
             {
                 e.getData().health -= player.weapon.data.damage;
                 e.getShape().setFillColor(sf::Color::Red);
-                juicyImpact.play();
+                context.assets.playSound(sfx_bullet_hit);
 
                 hit = true;
                 break;
