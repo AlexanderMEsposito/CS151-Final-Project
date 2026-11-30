@@ -11,19 +11,7 @@
 // ------------------------ ------------------------ ------------------------
 // Constructors
 
-Weapon::Weapon(): ammo(data.magazine_size)
-{
-    name = "Weapon";
-
-    // beam.setSize(sf::Vector2f(range, 2.f));
-    // beam.setOrigin({0.f, 1.f});
-    // beam.setFillColor(sf::Color::White);
-    // beam.setPosition({Constants::WINDOW_WIDTH / 2.f, Constants::WINDOW_HEIGHT / 2.f});
-
-    gunFire2.setVolume(25);
-}
-
-Weapon::Weapon(int type)
+Weapon::Weapon(int type, GameContext& context): ctx(context)
 {
     data = WeaponTemplates::all[type];
     ammo = data.magazine_size;
@@ -31,8 +19,6 @@ Weapon::Weapon(int type)
     cooldownTimer.setDuration(data.cooldown);
     reloadTimer.setDuration(data.reload_time);
     burstTimer.setDuration(data.cooldown);
-
-    gunFire2.setVolume(25);
 }
 
 
@@ -92,7 +78,7 @@ void Weapon::update(bool left_click, Player& player, sf::Vector2f mousePos)
         const auto recordShot = [this]()
         {
             firing = true;
-            gunFire2.play();
+            ctx.assets.playSound(sfx_fire);
             fire_timer.restart();
             cooldownTimer.restart();
         };
@@ -144,7 +130,7 @@ void Weapon::update(bool left_click, Player& player, sf::Vector2f mousePos)
             if(fire(player, mousePos)) 
             {
                 firing = true;
-                gunFire2.play();
+                ctx.assets.playSound(sfx_fire);
                 fire_timer.restart();
                 cooldownTimer.restart();
             }

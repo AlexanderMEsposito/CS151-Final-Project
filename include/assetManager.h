@@ -2,11 +2,14 @@
 
 #include <string>
 #include <map>
+#include <list>
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 
 using std::string;
 using std::map;
+using std::list;
 
 
 class AssetManager
@@ -16,6 +19,8 @@ public:
 
 
     sf::Texture* requestTexture(const string& name);
+
+    bool playSound(const string& name);
 
 
 private:
@@ -28,6 +33,10 @@ private:
 
     // Textures
     map<string, sf::Texture> textures;
+
+    // Audio
+    map<string, sf::SoundBuffer> soundBuffers;
+    map<string, list<sf::Sound>> sounds;
 
 
 };

@@ -15,7 +15,8 @@
 #include <cmath>
 using std::abs;
 
-Player::Player() {
+Player::Player(GameContext& context): weapon(2, context), ctx(context)
+{
     playerHealth = 100;
     setRadius(30);
     playerShape.setFillColor(sf::Color::Blue);

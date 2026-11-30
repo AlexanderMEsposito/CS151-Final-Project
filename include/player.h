@@ -7,7 +7,7 @@
 
 class Player {
     public:
-        Player();
+        Player(GameContext& context);
         //Setters
         void setRadius(float r);
         void setVel(sf::Vector2f vel);
@@ -31,7 +31,7 @@ class Player {
         void damage(float amount);
 
         sf::CircleShape playerShape;
-        Weapon weapon {2};
+        Weapon weapon;
 
 
     private:
@@ -44,5 +44,7 @@ class Player {
 
         sf::RectangleShape reloadBar;
         sf::Vector2f reloadBarOffset;
+
+        GameContext& ctx;
         
 };
