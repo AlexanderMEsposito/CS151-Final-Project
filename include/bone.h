@@ -5,6 +5,21 @@
 #include <SFML/Graphics.hpp>
 #include "renderer.h"
 #include "GameContext.h"
+#include "string_view"
+
+
+
+struct BoneData
+{
+    std::string_view texture; // Filepath to texture
+
+    sf::Vector2f size; // Width, height of the bone in pixels
+
+    int root; // Parent bone index
+
+    sf::Vector2f anchor {0.f, 0.f};
+
+};
 
 
 class Bone
@@ -12,7 +27,8 @@ class Bone
 
 public:
 
-    Bone(const std::string texture, const sf::Vector2f size, const std::vector<Bone*>& children, const sf::Vector2f anchor_parent={0,0});
+    Bone();
+    Bone(const BoneData& data);
 
     void load(GameContext& ctx);
 
@@ -20,16 +36,17 @@ public:
 
 private:
 
+    // Data
+    BoneData data;
+
     // Position in world units, relative to the parent object
     sf::Vector2f pos;
 
     sf::Angle rot;
 
-    sf::Vector2f anchor;
-
     sf::RectangleShape image;
 
-    std::vector<Bone*> children; 
+    std::vector<Bone> children; 
 
 };
 

@@ -116,15 +116,22 @@ void Game::spawnEnemies(int quantity, const sf::Vector2f& bound_a, const sf::Vec
 
         float enemyKey = randomf();
 
-        if (enemyKey > .5)
+        if (enemyKey > .5f)
         {
-            if (enemyKey > .75)
+            if (enemyKey > .75f)
             {
                 enemies.back().setData(EnemyTypes::sprinter);
             }
             else 
             {
-                enemies.back().setData(EnemyTypes::injured);
+                if (enemyKey > .625f)
+                {
+                    enemies.back().setData(EnemyTypes::injured);
+                }
+                else
+                {
+                    enemies.back().setData(EnemyTypes::drone);
+                }
             }
         }
 

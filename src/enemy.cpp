@@ -1,9 +1,8 @@
 #include "enemy.h"
 #include "constants.h"
-#include "skeletonTempates.h"
 
 // Spawn at a specific location
-Enemy::Enemy(const sf::Vector2f& spawnpoint): pos(spawnpoint), skeleton(Skeletons::drone)
+Enemy::Enemy(const sf::Vector2f& spawnpoint): pos(spawnpoint)
 {
     setRadius(20);
     healthBar.setSize(70, 8);
@@ -87,6 +86,8 @@ void Enemy::render(Renderer& window)
     window.draw(temp_shape);
     healthBar.render(window);
 
+    skeleton.draw(window, pos);
+
 }
 
 void Enemy::ai(float dt, Player& player)
@@ -165,4 +166,13 @@ void Enemy::collidePlayer(Player& player)
         }
     }
 
+}
+
+
+
+void Enemy::setData(const EnemyData& enemyData)
+{
+    data = enemyData;
+    maxHealth = data.health;
+    skeleton = data.skeleton;
 }

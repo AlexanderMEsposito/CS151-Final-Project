@@ -10,17 +10,18 @@ class Skeleton
 
 public:
 
-    Skeleton(const Bone& root);
+    Skeleton();
+    Skeleton(const std::vector<BoneData>& data);
 
     // Update (handle physics, positon bones, etc.), Draw (draw all bones to the screen)
     void update();
-    void draw(Renderer& window);
+    void draw(Renderer& window, const sf::Vector2f& pos);
 
 private:
 
     bool valid {false};
 
-    Bone base;
+    std::vector<Bone> bones;
 
 };
 

@@ -1,31 +1,33 @@
 #pragma once
 
 #include "enemyData.h"
+#include "skeletonTempates.h"
 
 namespace EnemyTypes
 {
     constexpr EnemyData normal {
-        0,
-        100.0f,
-        50000.0f,
-        1600.0f,
-        0.0f
+        // Default parameters (see enemyData.h)
     };
 
     constexpr EnemyData injured {
-        1,
-        75.0f,
-        4000.0f,
-        1000.0f,
-        0.0f
+        .health = 75.f,
+        .speed = 100.f,
+        .acceleration = 30.f,
     };
 
     constexpr EnemyData sprinter {
-        2,
-        125.0f,
-        120000.0f,
-        3500.0f,
-        0.0f
+        .health = 125.f,
+        .speed = 320.f,
+        .acceleration = 30.f,
+    };
+
+    constexpr EnemyData drone
+    {
+        .health = 500.f,
+        .speed = 300.f,
+        .acceleration = 10.f,
+        .level = 2,
+        .skeleton = &Skeletons::drone
     };
 
     constexpr EnemyData all[] = {

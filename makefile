@@ -42,9 +42,9 @@ roundManager.o: src/roundManager.cpp include/roundManager.h include/timer.h
 
 healthbar.o: src/healthbar.cpp include/healthbar.h include/player.h
 
-world.o: src/world.cpp include/world.h include/chunk.h include/game.h
+world.o: src/world.cpp include/world.h include/chunk.h $(GAME_H)
 
-chunk.o: src/chunk.cpp include/chunk.h include/noise.h include/constants.h include/game.h include/twister.h $(OBJECT_H)
+chunk.o: src/chunk.cpp include/chunk.h include/noise.h include/constants.h $(GAME_H) include/twister.h $(OBJECT_H)
 
 noise.o: src/noise.cpp include/noise.h
 

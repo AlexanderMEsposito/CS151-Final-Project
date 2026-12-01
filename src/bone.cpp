@@ -1,19 +1,24 @@
 #include "../include/bone.h"
 
 
-Bone::Bone(const std::string texture, const sf::Vector2f size, const std::vector<Bone*>& children, const sf::Vector2f anchor_parent): 
-children(childBones),
-anchor(anchor_parent)
+
+Bone::Bone()
 {
 
-    image.setSize(size);
+}
+
+Bone::Bone(const BoneData& bonedata): 
+    data(bonedata)
+{
+
+    image.setSize(data.size);
 
 }
 
 
 void Bone::load(GameContext& ctx)
 {
-    image.setTexture(ctx.assets.requestTexture(texture));
+    image.setTexture(ctx.assets.requestTexture(std::string(data.texture)));
 }
 
 
@@ -21,10 +26,10 @@ void Bone::draw(Renderer& window, const sf::Vector2f& origin)
 {
     sf::Vector2f drawpos = pos + origin;
 
-    for (Bone* b : children)
+    for (Bone& b : children)
     {
-        b->draw(window, drawpos);
+        b.draw(window, drawpos);
     }
 
-    window.draw()
+    window.draw(image);
 }

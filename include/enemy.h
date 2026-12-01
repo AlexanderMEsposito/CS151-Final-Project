@@ -7,6 +7,7 @@
 
 #include "enemyData.h"
 #include "skeleton.h"
+#include "skeletonTempates.h"
 
 class Enemy {
     public:
@@ -63,11 +64,7 @@ class Enemy {
 
         bool isDead() const;
 
-        void setData(const EnemyData& enemyData)
-        {
-            data = enemyData;
-            maxHealth = data.health;
-        }
+        void setData(const EnemyData& enemyData);
 
         void scaleForRound(int roundNumber);
         EnemyData& getData() {return data;}

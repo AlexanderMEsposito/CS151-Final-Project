@@ -1,9 +1,16 @@
 #include "../include/skeleton.h"
 
 
+Skeleton::Skeleton(): {}
 
-Skeleton::Skeleton(const Bone& root): base(root)
+Skeleton::Skeleton(const std::vector<BoneData>& data):
 {
+
+    for (const BoneData& d : data)
+    {
+        bones.emplace_back(d);
+    }
+
 }
 
 
@@ -13,7 +20,7 @@ void Skeleton::update()
 }
 
 
-void Skeleton::draw(Renderer& window)
+void Skeleton::draw(Renderer& window, const sf::Vector2f& pos)
 {
     base.draw(window, pos);
 }

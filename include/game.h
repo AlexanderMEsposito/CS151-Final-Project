@@ -29,7 +29,7 @@
 #include <ctime>
 
 #include <vector>
-
+#include <list>
 
 
 class Game {
@@ -94,7 +94,7 @@ class Game {
 
         Player player {context};
 
-        std::vector<Enemy> enemies; // List of all enemies in the world
+        std::list<Enemy> enemies; // List of all enemies in the world
         RoundManager roundManager;
 
         //HUD
