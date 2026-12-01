@@ -1,8 +1,9 @@
 #include "enemy.h"
 #include "constants.h"
+#include "skeletonTempates.h"
 
 // Spawn at a specific location
-Enemy::Enemy(const sf::Vector2f& spawnpoint): pos(spawnpoint)
+Enemy::Enemy(const sf::Vector2f& spawnpoint): pos(spawnpoint), skeleton(Skeletons::drone)
 {
     setRadius(20);
     healthBar.setSize(70, 8);

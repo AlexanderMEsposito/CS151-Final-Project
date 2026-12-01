@@ -6,6 +6,7 @@
 #include "renderer.h"
 
 #include "enemyData.h"
+#include "skeleton.h"
 
 class Enemy {
     public:
@@ -89,4 +90,7 @@ class Enemy {
         HealthBar healthBar;
 
         Timer attackTimer;
+
+        // Animation
+        Skeleton skeleton;
 };
