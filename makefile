@@ -6,20 +6,28 @@ LDFLAGS = -L"$(SFML_DIR)/lib"
 LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
 
 
-OBJS = main.o game.o menuscreen.o player.o weapon.o bullet.o enemy.o timer.o roundManager.o healthbar.o world.o chunk.o hud.o noise.o twister.o object.o renderer.o assetManager.o button.o
+
+OBJS = main.o game.o menuscreen.o player.o weapon.o bullet.o enemy.o timer.o roundManager.o healthbar.o world.o chunk.o hud.o noise.o twister.o object.o renderer.o assetManager.o button.o skeleton.o bone.o
 
 # Header groups: each lists a header plus every header it includes (directly or indirectly)
 PLAYER_H = include/player.h $(WEAPON_H) include/timer.h include/healthbar.h include/renderer.h
 WEAPON_H = include/weapon.h include/weaponData.h include/weaponTemplates.h include/assetManager.h
 OBJECT_H = include/object.h include/objectData.h include/objectTemplates.h include/assetManager.h
-ENEMY_H  = include/enemy.h include/enemyData.h include/enemyTemplates.h $(PLAYER_H) include/renderer.h
+
+SKELETON_H = include/skeleton.h include/bone.h include/skeletonTemplates.h
+ENEMY_H  = include/enemy.h include/enemyData.h include/enemyTemplates.h $(PLAYER_H) include/renderer.h $(SKELETON_H)
 GAME_H   = include/game.h $(ENEMY_H) include/menuscreen.h include/screen.h include/constants.h include/world.h include/hud.h include/twister.h include/bullet.h include/roundManager.h include/button.h
+
 
 %.o:
 	$(CC) $(FLAGS) -c $< -o $@
 
 game: $(OBJS)
 	$(CC) $^ -o $@ $(LDFLAGS) $(LDLIBS)
+
+
+gameDebug: $(OBJS)
+	$(CC) $^ -o $@ $(LDFLAGS) $(LDLIBS) -g
 
 main.o: src/main.cpp $(GAME_H)
 
@@ -41,9 +49,9 @@ roundManager.o: src/roundManager.cpp include/roundManager.h include/timer.h
 
 healthbar.o: src/healthbar.cpp include/healthbar.h include/player.h
 
-world.o: src/world.cpp include/world.h include/chunk.h include/game.h
+world.o: src/world.cpp include/world.h include/chunk.h $(GAME_H)
 
-chunk.o: src/chunk.cpp include/chunk.h include/noise.h include/constants.h include/game.h include/twister.h $(OBJECT_H)
+chunk.o: src/chunk.cpp include/chunk.h include/noise.h include/constants.h $(GAME_H) include/twister.h $(OBJECT_H)
 
 noise.o: src/noise.cpp include/noise.h
 
@@ -57,7 +65,14 @@ renderer.o: src/renderer.cpp include/renderer.h
 
 assetManager.o: src/assetManager.cpp include/assetManager.h
 
+skeleton.o: src/skeleton.cpp include/skeleton.h include/bone.h
+
+bone.o: src/bone.cpp include/bone.h
+
 button.o: src/button.cpp include/button.h
 
 run: game
 	.\game.exe
+
+debug: gameDebug
+	.\gameDebug.exe
