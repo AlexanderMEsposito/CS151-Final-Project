@@ -14,6 +14,8 @@
 #include "../include/player.h"
 #include "../include/enemyTemplates.h"
 #include "../include/twister.h"
+
+
 #include <algorithm>
 #include <cstddef>
 
@@ -30,6 +32,8 @@ Game::Game()
     test_text.setPosition({0.f, 100.f});
     text_vel.setPosition({0, 200});
 
+    menu = new MenuScreen(window);
+
 
     seed_random();
 
@@ -44,9 +48,45 @@ void Game::loadAssets() {}
 // ------------------------ ------------------------ ------------------------ ------------------------
 // ------------------------ ------------------------ ------------------------ ------------------------
 
+
+void Game::mainMenuRun()
+{
+    // is it a power thing?
+    
+    menuOn = true;
+    while(menuOn == true && menu->getPlayState() != Button::state::clicked)
+    {
+        sf::Vector2f mouseWorld = window.mouse_pos;
+
+        if(menu->getQuitState() == Button::state::clicked)
+        {
+            menuOn = false;
+            exit(1);
+        }
+        menu->updateScreen(mouseWorld);
+        window.clear(sf::Color::Black);
+        menu->render(window);
+        // THEN DISPLAY
+        window.display();
+        // any time you have a draw loop inside a function you need the event loop or apparently windows will crash the game.
+        window.handleInput(); 
+
+
+
+
+    }
+
+
+}
+
+// ------------------------ ------------------------ ------------------------ ------------------------
+// ------------------------ ------------------------ ------------------------ ------------------------
+
 void Game::handleInput() {
     
     window.handleInput();
+
+    mainMenuRun();
 
     // Handle input on player
     player.handleInput(window.mouse_pos, dt);
@@ -290,7 +330,8 @@ void Game::render() {
     }
     drawEnemies();
     hud.render(window);
-
+    
+    
     // THEN DISPLAY
     window.display();
 }

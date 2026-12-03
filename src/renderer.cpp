@@ -101,3 +101,27 @@ void Renderer::display()
 {
     window.display();
 }
+
+
+
+/**
+ * @brief gets the size of the window (alternative to sf::RenderWindow getSize() )
+ * 
+ * @return sf::Vector2u 
+ */
+unsigned int Renderer::getWindowSizeX()
+{
+    return window.getSize().x;
+}
+
+
+
+/**
+ * @brief gets the size of the window (alternative to sf::RenderWindow getSize() )
+ * 
+ * @return sf::Vector2u 
+ */
+unsigned int Renderer::getWindowSizeY()
+{
+    return window.getSize().y;
+}

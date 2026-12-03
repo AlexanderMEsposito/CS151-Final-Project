@@ -18,6 +18,7 @@
 #include "menuscreen.h"
 #include "hud.h"
 #include "constants.h"
+#include "../include/button.h"
 #include "roundManager.h"
 
 #include "world.h"
@@ -37,7 +38,7 @@ class Game {
 
         // ------------------------
         Game();
-        ~Game(){};
+        ~Game(){ delete menu;};
 
         // ------------------------
         // Input
@@ -46,6 +47,11 @@ class Game {
 
 
         void spawnEnemies(int quantity, const sf::Vector2f& bound_a, const sf::Vector2f& bound_b);
+
+
+        // ------------------------
+        // Menu
+        void mainMenuRun();
 
 
         // ------------------------
@@ -87,10 +93,15 @@ class Game {
         
         sf::Clock clock;
 
+   
+
         float dt;
 
         // bool mIsDone;
-        MenuScreen menu;
+
+        //MENU
+        MenuScreen* menu;
+        bool menuOn;
 
         Player player {context};
 

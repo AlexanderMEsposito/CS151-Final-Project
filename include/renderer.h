@@ -41,10 +41,14 @@ public:
 
     void addScreenShake(float amount);
 
+    unsigned int getWindowSizeX();
+    unsigned int getWindowSizeY();
+
 private:
 
     // SFML Window
     sf::RenderWindow window;
+    
 
     // -----------------------------------
     // Accessable values

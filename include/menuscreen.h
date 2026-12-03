@@ -10,12 +10,45 @@
  */
 #pragma once
 #include "../include/screen.h"
+#include "../include/button.h"
+#include "../include/renderer.h"
+
+
 class MenuScreen: public Screen {
     public:
-        MenuScreen Menu();
+        MenuScreen(){}
+        MenuScreen(Renderer& window);
+        ~MenuScreen();
+        
         virtual void handleEvent(const sf::Event& event) override;
         virtual void update(float dt) override;
-        virtual void draw(sf::RenderWindow& window) const override;
+        void updateScreen(sf::Vector2f mouseWorld);
+        void render(Renderer& window) const override;
+        
+
+        void initializeButtons();
+
+       
+
+
+        Button::state getPlayState();
+        Button::state getQuitState();
+
+
+
     private:
+        
+      Button* playButton;
+      Button* quitButton;
+      
+      sf::Font helpMe{"assets/fonts/HelpMe.ttf"};
+      sf::Text playText{helpMe, "PLAY", 40};
+      sf::Text quitText{helpMe, "QUIT", 40};
+
+      
+      sf::Texture backgroundTexture{"assets/art/menu/main_menu.png"};
+      sf::Sprite background{backgroundTexture};
+
+
 
 };
