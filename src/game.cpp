@@ -66,6 +66,7 @@ void Game::loadAssets() {}
 
 void Game::mainMenuRun()
 {
+    // is it a power thing?
     
     menuOn = true;
     while(menuOn == true && menu->getPlayState() != Button::state::clicked)
@@ -82,6 +83,14 @@ void Game::mainMenuRun()
         menu->draw(window);
         // THEN DISPLAY
         window.display();
+        // any time you have a draw loop inside a function you need this or apparently windows will crash the game.
+    while (const std::optional event = window.pollEvent())
+    {
+        // Close window: exit
+        if (event->is<sf::Event::Closed>()) {
+            window.close();
+        }
+    }
 
 
 
