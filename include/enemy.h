@@ -7,7 +7,7 @@
 
 #include "enemyData.h"
 #include "skeleton.h"
-#include "skeletonTempates.h"
+#include "skeletonTemplates.h"
 
 class Enemy {
     public:
@@ -15,7 +15,7 @@ class Enemy {
         // ------------------------
         // Constructors
 
-        Enemy(const sf::Vector2f& spawnpoint);
+        Enemy(const sf::Vector2f& spawnpoint, GameContext& context);
 
         // ------------------------
         // Temporary (until draw with texture)
@@ -68,6 +68,8 @@ class Enemy {
 
         void scaleForRound(int roundNumber);
         EnemyData& getData() {return data;}
+
+        const sf::Vector2f& getMoveDir() {return moveDir;}
         
     private:
         // Motion
@@ -90,4 +92,7 @@ class Enemy {
 
         // Animation
         Skeleton skeleton;
+
+        // Game context
+        GameContext& ctx;
 };

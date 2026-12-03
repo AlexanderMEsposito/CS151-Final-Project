@@ -1,5 +1,7 @@
 #include "../include/assetManager.h"
 
+#include <iostream>
+
 sf::Texture* AssetManager::requestTexture(const string& name)
 {
 
@@ -11,6 +13,11 @@ sf::Texture* AssetManager::requestTexture(const string& name)
     {
         // A failure does not need to be handled, GL natively renders failed textures as white
         bool success = t->loadFromFile(path_art + name);
+
+        if (!success)
+        {
+            std::cerr << "! Failed to load texture: " << name << '\n';
+        }
     }
 
     return t;

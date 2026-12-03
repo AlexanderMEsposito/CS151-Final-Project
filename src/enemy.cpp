@@ -2,9 +2,9 @@
 #include "constants.h"
 
 // Spawn at a specific location
-Enemy::Enemy(const sf::Vector2f& spawnpoint): pos(spawnpoint)
+Enemy::Enemy(const sf::Vector2f& spawnpoint, GameContext& context): pos(spawnpoint), ctx(context)
 {
-    setRadius(20);
+    setRadius(data.radius);
     healthBar.setSize(70, 8);
     temp_shape.setFillColor(sf::Color::Green);
 
@@ -37,10 +37,12 @@ void Enemy::update(float dt, Player& player)
     // This should later be calculated once, this line is just temporary
     sf::Vector2f screen_center = {Constants::WINDOW_WIDTH / 2, Constants::WINDOW_HEIGHT / 2};
 
-    temp_shape.setPosition(pos - player.getPos() + screen_center);
+    temp_shape.setPosition(pos - ctx.window.world_reference + screen_center);
     float ratio = data.health / maxHealth;
     healthBar.update(ratio, temp_shape.getPosition());
 
+
+    skeleton.update(pos, moveDir);
 }
 
 void Enemy::scaleForRound(int roundNumber)
@@ -70,7 +72,7 @@ void Enemy::friction(float dt)
 void Enemy::clampSpeed()
 {
     // Get ratio of current speed to desired speed
-    float rate = vel.lengthSquared() / data.speed;
+    float rate = vel.lengthSquared() / data.speed_sq;
 
     if (rate > 1)
     {
@@ -84,9 +86,10 @@ void Enemy::render(Renderer& window)
 {
 
     window.draw(temp_shape);
-    healthBar.render(window);
 
-    skeleton.draw(window, pos);
+    skeleton.draw(window);
+
+    healthBar.render(window);
 
 }
 
@@ -104,7 +107,7 @@ void Enemy::ai(float dt, Player& player)
         
 
     // Accelerate based on move direction
-    accelerate(moveDir, dt * data.acceleration);
+    accelerate(moveDir, dt * data.accel_sq);
 }
 
 /**
@@ -120,14 +123,14 @@ float Enemy::sqdist(const Enemy& other)
 
 void Enemy::collide(Enemy& other)
 {   
-    if (sqdist(other) < Constants::COLLISION_RADIUS * Constants::COLLISION_RADIUS)
+    if (sqdist(other) < data.radius * data.radius)
     {
         // Vector pointing from this enemy to the other enemy
         
         sf::Vector2f delta = {1.0f, 0.0f};
 
         if (other.pos != pos)
-            delta = (other.pos - pos).normalized() * (Constants::COLLISION_RADIUS / 2.0f);
+            delta = (other.pos - pos).normalized() * (data.radius / 2.0f);
 
             
 
@@ -150,10 +153,14 @@ bool Enemy::isDead() const{
 void Enemy::collidePlayer(Player& player)
 {
 
-    if ((player.getPos() - pos).lengthSquared() < Constants::COLLISION_RADIUS * Constants::COLLISION_RADIUS)
+    sf::Vector2f delta = player.getPos() - pos;
+
+    if (delta.lengthSquared() < data.radius * data.radius)
     {
+        if (delta.x == 0 && delta.y == 0) return;
+
         // Vector pointing from this enemy to the player
-        sf::Vector2f delta = (player.getPos() - pos).normalized() * (Constants::COLLISION_RADIUS / 2.0f);
+        sf::Vector2f delta = delta.normalized() * (data.radius / 2.0f);
 
         // Push the two entities apart
         vel -= delta;
@@ -174,5 +181,9 @@ void Enemy::setData(const EnemyData& enemyData)
 {
     data = enemyData;
     maxHealth = data.health;
-    skeleton = data.skeleton;
+    skeleton = *data.skeleton;
+
+    setRadius(data.radius);
+
+    skeleton.load(ctx);
 }

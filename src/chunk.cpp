@@ -72,12 +72,12 @@ void Chunk::generate()
     display.setFillColor({255, uint8_t(green), 255});
     display.setTexture(material);
 
-    // In one tenth of the chunks
-    if (chance(0.1f))
-    {
-        // Spawn 2 - 8 enemies in this chunk
-        game->spawnEnemies(randint(2, 8), corner_upper_left, corner_lower_right);
-    }
+    // // In one tenth of the chunks
+    // if (chance(0.1f))
+    // {
+    //     // Spawn 2 - 8 enemies in this chunk
+    //     game->spawnEnemies(randint(2, 8), corner_upper_left, corner_lower_right);
+    // }
 
     if (chance(0.5f))
     {

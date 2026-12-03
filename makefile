@@ -12,7 +12,7 @@ OBJS = main.o game.o menuscreen.o player.o weapon.o bullet.o enemy.o timer.o rou
 PLAYER_H = include/player.h $(WEAPON_H) include/timer.h include/healthbar.h include/renderer.h
 WEAPON_H = include/weapon.h include/weaponData.h include/weaponTemplates.h include/assetManager.h
 OBJECT_H = include/object.h include/objectData.h include/objectTemplates.h include/assetManager.h
-SKELETON_H = include/skeleton.h include/bone.h
+SKELETON_H = include/skeleton.h include/bone.h include/skeletonTemplates.h
 ENEMY_H  = include/enemy.h include/enemyData.h include/enemyTemplates.h $(PLAYER_H) include/renderer.h $(SKELETON_H)
 GAME_H   = include/game.h $(ENEMY_H) include/menuscreen.h include/screen.h include/constants.h include/world.h include/hud.h include/twister.h include/bullet.h include/roundManager.h
 

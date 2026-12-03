@@ -33,6 +33,9 @@ Game::Game()
 
     seed_random();
 
+    // test
+    enemies.emplace_back(sf::Vector2f(100.0f,100.0f), context);
+    enemies.back().setData(EnemyTypes::drone);
 }
 
 // ------------------------ ------------------------ ------------------------ ------------------------
@@ -107,11 +110,12 @@ void Game::spawnEnemies(int quantity, const sf::Vector2f& bound_a, const sf::Vec
     for (int i {}; i < quantity; i++)
     {
         // randomizes enemy position through rand
-        enemies.push_back(
-            Enemy({
+        enemies.emplace_back(
+            sf::Vector2f(
                 bound_a.x + delta.x * randomf(),
                 bound_a.y + delta.y * randomf()
-            })
+            ),
+            context
         );
 
         float enemyKey = randomf();
@@ -124,7 +128,7 @@ void Game::spawnEnemies(int quantity, const sf::Vector2f& bound_a, const sf::Vec
             }
             else 
             {
-                if (enemyKey > .625f)
+                if (enemyKey > .55f)
                 {
                     enemies.back().setData(EnemyTypes::injured);
                 }
@@ -200,7 +204,7 @@ void Game::updateEnemies()
     }
 
     //Loops through list and removes enemy if isDead returns true
-    enemies.erase(std::remove_if(enemies.begin(), enemies.end(), [](const Enemy& e) { return e.isDead(); }), enemies.end());
+    enemies.remove_if([](const Enemy& e) { return e.isDead(); });
 }
 
 
