@@ -22,6 +22,10 @@ GAME_H   = include/game.h $(ENEMY_H) include/menuscreen.h include/screen.h inclu
 game: $(OBJS)
 	$(CC) $^ -o $@ $(LDFLAGS) $(LDLIBS)
 
+
+gameDebug: $(OBJS)
+	$(CC) $^ -o $@ $(LDFLAGS) $(LDLIBS) -g
+
 main.o: src/main.cpp $(GAME_H)
 
 game.o: src/game.cpp $(GAME_H)
@@ -64,3 +68,6 @@ bone.o: src/bone.cpp include/bone.h
 
 run: game
 	.\game.exe
+
+debug: gameDebug
+	.\gameDebug.exe

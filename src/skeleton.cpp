@@ -45,20 +45,21 @@ void Skeleton::update(const sf::Vector2f& position, const sf::Vector2f& directio
 
 void Skeleton::quadrupedal_handling()
 {
-    if (bones.size() < 9) return;
+    if (bones.size() < 13) return;
 
-    // Assume each leg takes up bones (i + 1, i + 5)
+    // Assume each leg takes up bones (i + 1, i + 5, i + 9)
     for (int idx {0}; idx < 4; idx++)
     {
         Bone& thigh = bones[idx + 1];
         Bone& foreleg = bones[idx + 5];
+        Bone& foot = bones[idx + 9];
 
 
         // Get a target pos in world space
-        sf::Vector2f target = thigh.getData().anchor * 3.f + pos + foreleg.getData().target_offset + rot * 300.f;
+        sf::Vector2f target = thigh.getData().anchor * 4.f + pos + foot.getData().target_offset + rot * 300.f;
         
         // Find the location of the foot in world space
-        sf::Vector2f foot_pos = foreleg.end();
+        sf::Vector2f foot_pos = foot.end();
 
         // Get difference from foot to target
         sf::Vector2f delta = target - foot_pos;
@@ -68,25 +69,34 @@ void Skeleton::quadrupedal_handling()
 
         thigh.setPos(pos + thigh.getData().anchor);
 
-        if (dist > 200.0f)
+        if (dist > 400.0f)
         {
-            // The foreleg should move to the new target position
-            foreleg.moving = true;
+            // The foot should move to the new target position
+            foot.moving = true;
         }
         else if (dist < 10.0f)
         {
-            // The foreleg no longer needs to move
-            foreleg.moving = false;
+            // The foot no longer needs to move
+            foot.moving = false;
         }
 
-        if (foreleg.moving)
+        if (foot.moving)
         {
             // Reposition the foreleg so it is in optimal position to step on target
-            foreleg.force_connect_to(target, .4f);
+            foot.force_connect_to(target, .4f);
         }
+
+        // Reposition thigh so it connects to the foreleg
+        foreleg.force_connect_to(foot.getPos());
 
         // Now reposition thigh so it connects to the foreleg
         thigh.force_connect_to(foreleg.getPos());
+
+        // Now force the thigh to be anchored to the body
+        thigh.setPos(pos + thigh.getData().anchor);
+
+        // Now the foreleg is likely off, so reposition it too
+        foreleg.setPos(thigh.end());
 
 
     }

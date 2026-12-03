@@ -157,10 +157,10 @@ void Enemy::collidePlayer(Player& player)
 
     if (delta.lengthSquared() < data.radius * data.radius)
     {
-        if (delta.x == 0 && delta.y == 0) return;
+        if (delta.lengthSquared() < 1) return;
 
         // Vector pointing from this enemy to the player
-        sf::Vector2f delta = delta.normalized() * (data.radius / 2.0f);
+        delta = delta.normalized() * (data.radius / 2.0f);
 
         // Push the two entities apart
         vel -= delta;
