@@ -85,8 +85,11 @@ void Enemy::clampSpeed()
 void Enemy::render(Renderer& window)
 {
 
-    window.draw(temp_shape);
-
+    if (data.draw_shape)
+    {
+        window.draw(temp_shape);
+    }
+    
     skeleton.draw(window);
 
     healthBar.render(window);

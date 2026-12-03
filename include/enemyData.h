@@ -32,6 +32,8 @@ struct EnemyData
 
     const Skeleton* skeleton {&Skeletons::normal};
 
+    bool draw_shape = true;
+
     
 };
 
