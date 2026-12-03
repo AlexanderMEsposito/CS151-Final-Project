@@ -11,12 +11,13 @@
 
 #pragma once
 #include <SFML/Graphics.hpp>
+#include "../include/renderer.h"
 
 class Screen {
     public:
         virtual void handleEvent(const sf::Event& event) = 0;
         virtual void update(float dt) = 0;
-        virtual void draw(sf::RenderWindow& window) const = 0;
+        virtual void render(Renderer& window) const = 0;
 
         virtual ~Screen() = default;
     private:

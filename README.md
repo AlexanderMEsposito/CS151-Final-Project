@@ -76,7 +76,8 @@ CS151-Final-Project/
 | `Timer` | `timer.h/.cpp` | Small countdown helper (used for the weapon's firing flash). |
 | `World` / `Chunk` | `world.h/.cpp`, `chunk.h/.cpp` | Splits the map into 1000×1000 chunks and only loads and draws the ones near the player, so the world can be endless. |
 | `Screen` | `screen.h` | Abstract base class for game screens (pure virtual `handleEvent`, `update`, `draw`). |
-| `MenuScreen` | `menuscreen.h/.cpp` | Main menu screen, derived from `Screen` (in progress). |
+| `MenuScreen` | `menuscreen.h/.cpp` | Main menu screen, derived from `Screen`. |
+| `button` | `button.h/.cpp` | Has constructors to make and customize a button that is interactive |
 
 Shared tuning values (window size, player speed, acceleration, friction, enemy stats, chunk size) live in `include/constants.h` under the `Constants` namespace.
 
@@ -96,7 +97,6 @@ Shared tuning values (window size, player speed, acceleration, friction, enemy s
 - [x] Hit detection: projectile hitboxes damage zombies they hit
 
 ## To do
-- [ ] Player taking damage from zombies
 - [ ] Screen system: menu → gameplay → game over (using `Screen`)
 - [ ] Move menu and game music into their screens
 - [ ] Replace placeholder circles with art
