@@ -88,8 +88,9 @@ class Game {
         
         Renderer window;
         AssetManager assets;
+        std::list<Enemy> enemies; // List of all enemies in the world
 
-        GameContext context {assets, window};
+        GameContext context {assets, window, enemies};
         
         sf::Clock clock;
 
@@ -105,7 +106,6 @@ class Game {
 
         Player player {context};
 
-        std::list<Enemy> enemies; // List of all enemies in the world
         RoundManager roundManager;
 
         //HUD

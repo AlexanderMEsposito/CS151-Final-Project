@@ -70,6 +70,8 @@ class Enemy {
         EnemyData& getData() {return data;}
 
         const sf::Vector2f& getMoveDir() {return moveDir;}
+
+        void damage(float amt) {data.health -= amt;}
         
     private:
         // Motion
