@@ -146,6 +146,9 @@ void Game::spawnEnemies(int quantity, const sf::Vector2f& bound_a, const sf::Vec
 
     for (int i {}; i < quantity; i++)
     {
+
+        //if (enemies.size() > 0) return; // Debug code for testing 1 enemy at a time
+
         // randomizes enemy position through rand
         enemies.emplace_back(
             sf::Vector2f(

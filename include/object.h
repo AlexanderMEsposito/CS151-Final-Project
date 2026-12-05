@@ -8,6 +8,7 @@
 #include "player.h"
 
 #include "GameContext.h"
+#include "Enemy.h"
 
 class Object
 {
@@ -23,6 +24,8 @@ public:
 
     void remove();
     bool shouldRemove() const {return removed;}
+
+    bool entity_within(float range);
 
     ObjectData data;
 
