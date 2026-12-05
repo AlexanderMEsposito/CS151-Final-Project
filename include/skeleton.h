@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include "bone.h"
 #include "renderer.h"
+#include "timer.h"
 
 
 class Skeleton
@@ -32,6 +33,9 @@ private:
     std::vector<Bone> bones;
 
     void quadrupedal_handling();
+
+    Timer walk_timer {.15};
+    int walk_idx = 0;
 
 };
 
