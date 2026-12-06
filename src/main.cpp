@@ -27,7 +27,7 @@ int main () {
     sf::Music gameBg("assets/music/Night-Stalker-2.ogg");
 
     //TODO THIS SHOULD BE MOVED TO MENU GAME STATE NOT IN MAIN LOOP
-    menu.play();
+    // menu.play();
 
 
     while (game.running())

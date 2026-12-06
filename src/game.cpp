@@ -37,12 +37,33 @@ Game::Game()
 
     seed_random();
 
+    loadAssets();
+
 }
 
 // ------------------------ ------------------------ ------------------------ ------------------------
 // ------------------------ ------------------------ ------------------------ ------------------------
 
-void Game::loadAssets() {}
+void Game::loadAssets() 
+{
+    // zombie animation
+
+    
+    
+    
+
+    zombieRun = Animation(4.0f, {
+        animFrame(3.0f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run2.png"))),
+        animFrame(2.0f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run3.png"))),
+        animFrame(1.0f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run2.png"))),
+        animFrame(0.0f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run1.png")))
+    });
+
+
+
+
+
+}
 
 
 // ------------------------ ------------------------ ------------------------ ------------------------
@@ -51,7 +72,7 @@ void Game::loadAssets() {}
 
 void Game::mainMenuRun()
 {
-    // is it a power thing?
+   
     
     menuOn = true;
     while(menuOn == true && menu->getPlayState() != Button::state::clicked)
@@ -198,7 +219,11 @@ void Game::updateEnemies()
 {
     for (Enemy& e : enemies)
     {
+        
         e.update(dt, player);
+        zombieRun.update(dt);
+        e.getShape().setTexture(&zombieRun.getTexture());
+
     }
 
     std::vector<Bullet>& bullets = player.weapon.getBullets();

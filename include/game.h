@@ -18,8 +18,9 @@
 #include "menuscreen.h"
 #include "hud.h"
 #include "constants.h"
-#include "../include/button.h"
+#include "button.h"
 #include "roundManager.h"
+#include "animation.h"
 
 #include "world.h"
 
@@ -72,6 +73,10 @@ class Game {
 
         void drawEnemies();
 
+
+        // ------------------------
+        // animation
+
         // ------------------------
         // Initialization / assets
 
@@ -93,6 +98,11 @@ class Game {
         GameContext context {assets, window, enemies};
         
         sf::Clock clock;
+
+
+        //ANIMATION [game owns the zombie animation instead of the enemy object so we do not have a ton of copies of frames per zombie]
+        Animation zombieRun;
+        // Animation zombieAttack
 
    
 
