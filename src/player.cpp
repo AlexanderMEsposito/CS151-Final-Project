@@ -19,7 +19,7 @@ Player::Player(GameContext& context): weapon(2, context), ctx(context)
 {
     playerHealth = 100;
     setRadius(30);
-    playerShape.setFillColor(sf::Color::Blue);
+
     vel = {0, 0};
     playerShape.setPosition({(Constants::WINDOW_WIDTH)/2, (Constants::WINDOW_HEIGHT)/2});
 
@@ -30,22 +30,38 @@ Player::Player(GameContext& context): weapon(2, context), ctx(context)
     
     reloadBar.setFillColor(sf::Color::White);
     reloadBar.setOrigin({0, reloadBar.getSize().y / 2});
+
+
+    readyAnimations();
 }
+
+
 void Player::setRadius(float r) {
     playerShape.setRadius(r);
     playerShape.setOrigin(playerShape.getGeometricCenter());
 }
+
+
 void Player::setVel(sf::Vector2f v) {
     vel = v;
 }
+
+
 void Player::update(float dt) {
 
     if (inputDir.x != 0 || inputDir.y != 0) // Only check if there is player input
     {
         inputDir = inputDir.normalized();
         inputDir *= Constants::PLAYER_ACCEL * dt;
+
+        // // moving animation
+        runAnimation.update(dt);
+        this->playerShape.setTexture(&(runAnimation.getTexture()));
     }
-    
+
+    // update idle animation
+    idleAnimation.update(dt);
+
 
     accel(inputDir); // Accelerate from the player input
     friction(dt); // Apply friction every update
@@ -57,10 +73,22 @@ void Player::update(float dt) {
     weapon.updateMag(dt, reloadBar);
     //update reloadBar position after updated length
     reloadBar.setPosition(playerShape.getPosition() + reloadBarOffset);
+
+  
+
 }
+
+
+
 void Player::handleInput(const sf::Vector2f &mousePos, float &dt) {
     //reset input dir per tick
     inputDir = {0, 0};
+
+    // // idle animation
+    // write test!!!!!!!! how do we even know if current has anything in it?????
+   
+    this->playerShape.setTexture(&idleAnimation.getTexture());
+
     //Process input
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
         // Dir Up
@@ -73,10 +101,18 @@ void Player::handleInput(const sf::Vector2f &mousePos, float &dt) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) {
         // Dir Left
         inputDir += {-1, 0};
+
+        // flip the player left
+        this->playerShape.setScale({-1.f, 1.f});
+        
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
         // Dir Right
         inputDir += {1, 0};
+
+        // flip the player right
+        this->playerShape.setScale({1.f, 1.f});
+ 
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::R)) {
         //player.animate(reload)
@@ -137,4 +173,61 @@ void Player::render(Renderer& window)
 void Player::damage(float amount)
 {
     playerHealth -= amount;
+}
+
+
+
+
+
+/**
+ * @brief to be used in the constructor to instantiate and prepare all animations at the game's beginning, uses
+ * src/assetManager to prepare
+ * 
+ */
+void Player::readyAnimations()
+{
+    
+
+    // idle
+    int xCounter = 0;
+    std::vector<sf::Texture> idleFrames;
+    for(int counter = 0; counter < 6; counter++)
+    {
+        sf::Texture frame("assets/art/spritesheets/player_idle.png", false, sf::IntRect({xCounter, 0}, {16, 16}));
+        xCounter += 16;
+        idleFrames.push_back(frame);
+    }
+
+
+    idleAnimation = Animation(0.96f, {
+        animFrame(0.80f, idleFrames[5]),
+        animFrame(0.64f, idleFrames[4]),
+        animFrame(0.48f, idleFrames[3]),
+        animFrame(0.32f, idleFrames[2]),
+        animFrame(0.16f, idleFrames[1]),
+        animFrame(0.0f, idleFrames[0])});
+
+
+
+    // run
+    
+    xCounter = 0;
+    std::vector<sf::Texture> runFrames;
+    for(int counter = 0; counter < 4; counter++)
+    {
+        sf::Texture frame("assets/art/spritesheets/player_run.png", false, sf::IntRect({xCounter, 0}, {16, 16}));
+        xCounter += 16;
+        runFrames.push_back(frame);
+    }
+
+
+    runAnimation = Animation(0.64f, {
+        animFrame(0.48f, runFrames[3]),
+        animFrame(0.32f, runFrames[2]),
+        animFrame(0.16f, runFrames[1]),
+        animFrame(0.0f, runFrames[0])});
+
+
+
+
 }

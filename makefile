@@ -7,10 +7,10 @@ LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
 
 
 
-OBJS = main.o game.o menuscreen.o player.o weapon.o bullet.o enemy.o timer.o roundManager.o healthbar.o world.o chunk.o hud.o noise.o twister.o object.o renderer.o assetManager.o button.o skeleton.o bone.o
+OBJS = main.o game.o menuscreen.o player.o weapon.o bullet.o enemy.o timer.o roundManager.o healthbar.o world.o chunk.o hud.o noise.o twister.o object.o renderer.o assetManager.o button.o skeleton.o bone.o animation.o
 
 # Header groups: each lists a header plus every header it includes (directly or indirectly)
-PLAYER_H = include/player.h $(WEAPON_H) include/timer.h include/healthbar.h include/renderer.h
+PLAYER_H = include/player.h $(WEAPON_H) include/timer.h include/healthbar.h include/renderer.h include/assetManager.h include/animation.h
 WEAPON_H = include/weapon.h include/weaponData.h include/weaponTemplates.h include/assetManager.h
 OBJECT_H = include/object.h include/objectData.h include/objectTemplates.h include/assetManager.h
 
@@ -44,6 +44,8 @@ bullet.o: src/bullet.cpp include/bullet.h
 enemy.o: src/enemy.cpp $(ENEMY_H) include/constants.h
 
 timer.o: src/timer.cpp include/timer.h
+
+animation.o: src/animation.cpp include/animation.h
 
 roundManager.o: src/roundManager.cpp include/roundManager.h include/timer.h
 

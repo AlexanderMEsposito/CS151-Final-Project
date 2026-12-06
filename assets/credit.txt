@@ -1,2 +1,3 @@
 Bullets Icon https://www.flaticon.com/free-icons/bullet" created by Smashicons - flaticon
 
+Joseph would like to credit the youtube channel "The Hello World Guy"'s tutorial "Animation System | SFML Advanced Game #17" for the animation code
