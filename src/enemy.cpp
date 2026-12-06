@@ -1,6 +1,8 @@
 #include "enemy.h"
 #include "constants.h"
 
+#include <iostream>
+
 // Spawn at a specific location
 Enemy::Enemy(const sf::Vector2f& spawnpoint, GameContext& context): pos(spawnpoint), ctx(context)
 {
@@ -20,7 +22,21 @@ void Enemy::setRadius(float r)
 
 void Enemy::accelerate(const sf::Vector2f& a, float dt)
 {
-    vel += a * dt;
+    // Compute new velocity by adding the acceleration
+    sf::Vector2f new_vel = vel + a * dt;
+
+    float new_speed = new_vel.lengthSquared();
+
+    // Check if velocity is less than max speed
+    if (new_speed <= data.speed_sq || new_speed < vel.lengthSquared())
+    {
+        // Velocity is acceptable, just be done with it
+        vel = new_vel;
+        return;
+    }
+
+    // Force same speed as before
+    vel = new_vel.normalized() * vel.length();
 }
 
 void Enemy::update(float dt, Player& player)
@@ -30,7 +46,7 @@ void Enemy::update(float dt, Player& player)
 
     friction(dt);
 
-    clampSpeed();
+    //clampSpeed();
 
     pos += vel * dt;
 
@@ -62,7 +78,7 @@ void Enemy::friction(float dt)
     else
     {
 
-        sf::Vector2f fricAmt = vel.normalized() * -1.0f; // Get a length 1 vector pointing in opposite direction of vel
+        sf::Vector2f fricAmt = vel.normalized(); // Get a length 1 vector pointing in same direction of vel
 
         vel -= fricAmt * Constants::FRICTION * dt;
     }
@@ -77,7 +93,7 @@ void Enemy::clampSpeed()
     if (rate > 1)
     {
         // Vel should become desired speed
-        vel /= rate;
+        vel /= (rate * .05f + .95f);
 
     }
 }
@@ -134,8 +150,6 @@ void Enemy::collide(Enemy& other)
 
         if (other.pos != pos)
             delta = (other.pos - pos).normalized() * (data.radius / 2.0f);
-
-            
 
         // Push the two enemies apart
         vel -= delta;

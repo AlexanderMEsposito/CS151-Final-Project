@@ -81,12 +81,16 @@ void Chunk::generate()
 
     if (chance(0.5f))
     {
-        if (chance(.5f))
+        if (chance(.1f))
         {
-            // Spawn random landmine in the chunk
-            objects.emplace_back(
-                randpoint(corner_upper_left, corner_lower_right), ObjectTemplates::landmine, game->getContext()
-            );
+            // Spawn mine field
+            for (int i = randint(1, 12); i > 0; i--)
+            {
+                // Spawn random landmine in the chunk
+                objects.emplace_back(
+                    randpoint(corner_upper_left, corner_lower_right), ObjectTemplates::landmine, game->getContext()
+                );
+            }
         }
         else
         {

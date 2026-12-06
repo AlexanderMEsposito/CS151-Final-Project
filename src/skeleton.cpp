@@ -47,8 +47,15 @@ void Skeleton::quadrupedal_handling()
 {
     if (bones.size() < 13) return;
 
+    // Cycle left / right foot walking
+    if (walk_timer.done()) 
+    {
+        walk_timer.restart();
+        walk_idx = (walk_idx + 1) % 4;
+    }    
+
     // Assume each leg takes up bones (i + 1, i + 5, i + 9)
-    for (int idx {0}; idx < 4; idx++)
+    for (int idx {0}; idx < 4; idx ++)
     {
         Bone& thigh = bones[idx + 1];
         Bone& foreleg = bones[idx + 5];
@@ -69,7 +76,7 @@ void Skeleton::quadrupedal_handling()
 
         thigh.setPos(pos + thigh.getData().anchor);
 
-        if (dist > 400.0f)
+        if (dist > 400.0f && idx == walk_idx)
         {
             // The foot should move to the new target position
             foot.moving = true;
