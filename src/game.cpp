@@ -48,14 +48,11 @@ void Game::loadAssets()
 {
     // zombie animation
 
-    
-    
-    
-
-    zombieRun = Animation(4.0f, {
-        animFrame(3.0f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run2.png"))),
-        animFrame(2.0f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run3.png"))),
-        animFrame(1.0f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run2.png"))),
+    // load frames into the zombie run animation
+    zombieRun = Animation(0.64f, {
+        animFrame(0.48f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run2.png"))), // two is loaded twice as it is needed twice
+        animFrame(0.32f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run3.png"))),
+        animFrame(0.16f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run2.png"))),
         animFrame(0.0f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run1.png")))
     });
 
@@ -105,6 +102,7 @@ void Game::mainMenuRun()
 
 void Game::handleInput() {
     
+    
     window.handleInput();
 
     mainMenuRun();
@@ -129,6 +127,8 @@ bool Game::running() const
 void Game::update() {
     // Get time between frames
     dt = clock.restart().asSeconds();
+
+    zombieRun.update(dt);
 
     // Update objects
     player.update(dt);
@@ -221,7 +221,7 @@ void Game::updateEnemies()
     {
         
         e.update(dt, player);
-        zombieRun.update(dt);
+
         e.getShape().setTexture(&zombieRun.getTexture());
 
     }
