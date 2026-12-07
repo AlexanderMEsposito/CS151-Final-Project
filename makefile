@@ -26,8 +26,8 @@ game: $(OBJS)
 	$(CC) $^ -o $@ $(LDFLAGS) $(LDLIBS)
 
 
-gameDebug: $(OBJS)
-	$(CC) $^ -o $@ $(LDFLAGS) $(LDLIBS) -g
+debug: $(OBJS)
+	$(CC) $^ -o gameDebug.exe $(LDFLAGS) $(LDLIBS) -g -D_GLIBCXX_DEBUG
 
 main.o: src/main.cpp $(GAME_H)
 
@@ -75,6 +75,3 @@ button.o: src/button.cpp include/button.h
 
 run: game
 	.\game.exe
-
-debug: gameDebug
-	.\gameDebug.exe
