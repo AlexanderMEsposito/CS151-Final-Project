@@ -34,6 +34,7 @@ struct EnemyData
 
     bool draw_shape = true;
 
+    bool boss_ai = false;
     
 };
 

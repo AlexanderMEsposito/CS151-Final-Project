@@ -22,4 +22,10 @@ struct WeaponData {
 
     int burst_size {1};
 
+    float bullet_speed {900.f};
+
+    float spread {20.f};
+
+    float bullet_size {4.f};
+
 };

@@ -1,5 +1,6 @@
 #include "enemy.h"
 #include "constants.h"
+#include "twister.h"
 
 #include <iostream>
 
@@ -117,21 +118,139 @@ void Enemy::render(Renderer& window)
 
 }
 
+void Enemy::point_to(const sf::Vector2f& loc)
+{
+    if (loc == pos) return;
+    moveDir = (loc - pos).normalized();
+}
+
 void Enemy::ai(float dt, Player& player)
 {
-    // Calculate direction to move in
-    if (pos != player.getPos())
+    if (data.boss_ai) 
+    {
+        if (!tick_boss_ai(dt, player)) return;
+    }
+    else 
+    {
+        target = player.getPos();
+    }
 
-        // Point towards the player
-        moveDir = (player.getPos() - pos).normalized();
-    
+    // Calculate direction to move in
+    if ((pos - target).lengthSquared() > 100.f)
+    {
+        // Face the target
+        point_to(target);
+
+        // Accelerate based on move direction
+        accelerate(moveDir, dt * data.accel_sq);
+    }    
     else
-        // Point nowhere
-        moveDir = {0, 0};
+    {
+        
+    }
         
 
-    // Accelerate based on move direction
-    accelerate(moveDir, dt * data.accel_sq);
+    
+}
+
+
+bool Enemy::tick_boss_ai(float dt, Player& player)
+{
+    sf::Vector2f delta = player.getPos() - pos;
+    float dist = delta.length();
+
+    if (ai_mode == AI::SEARCHING)
+    {
+        target = player.getPos();
+
+        if (dist < 1000)
+        {
+            ai_mode = AI::CIRCLING;
+            target = randpoint(player.getPos() - sf::Vector2(800.f, 800.f), player.getPos() + sf::Vector2(800.f, 800.f));
+        }
+
+        return true;
+    }
+
+    if (ai_mode == AI::CIRCLING)
+    {
+        if (chance(dt))
+        {
+            ai_mode = AI::WAITING;
+        }
+
+        return true;
+    }
+
+    if (ai_mode == AI::WAITING)
+    {
+        if (chance(dt * .6))
+        {
+            
+
+            if (chance(.333f))
+            {
+                ai_mode = AI::FIRING1;
+            }
+            else if (chance(.5f))
+            {
+                ai_mode = AI::FIRING2;
+            }
+            else
+            {
+                ai_mode = AI::CHARGING;
+            }
+
+        }
+
+        return false;
+    }
+
+    if (ai_mode == AI::FIRING1)
+    {
+        target = player.getPos();
+        point_to(target);
+
+        if (weapon.fire_timer.done())
+        {
+            weapon.fire_npc(pos, moveDir, 300.f);
+            weapon.fire_timer.restart();
+        }
+
+        if (chance(dt * .2))
+        {
+            ai_mode = AI::SEARCHING;
+        }
+
+        return false;
+    }
+
+    if (ai_mode == AI::FIRING2)
+    {
+
+        target = player.getPos();
+        point_to(target);
+
+        // Fire once
+        weapon2.fire_npc(pos, moveDir, 300.f);
+        ai_mode = AI::SEARCHING;
+
+        return false;
+    }
+
+    if (ai_mode == AI::CHARGING)
+    {
+        target = player.getPos();
+        point_to(target);
+
+        if (chance(dt * .2))
+        {
+            ai_mode = AI::SEARCHING;
+        }
+        return true;
+    }
+
+    return true;
 }
 
 /**

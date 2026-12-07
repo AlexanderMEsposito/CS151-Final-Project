@@ -49,3 +49,12 @@ float randrange(float a, float b);
  * @return sf::Vector2f 
  */
 sf::Vector2f randpoint(const sf::Vector2f& a, const sf::Vector2f& b);
+
+/**
+ * @brief Returns a sf::Vector2f at a random offset from 'a'
+ * 
+ * @param a 
+ * @param amount
+ * @return sf::Vector2f 
+ */
+sf::Vector2f randnudge(const sf::Vector2f& a, float amount);

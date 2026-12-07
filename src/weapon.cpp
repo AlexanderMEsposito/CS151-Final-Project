@@ -4,6 +4,7 @@
 #include "../include/player.h"
 
 #include "weaponTemplates.h"
+#include "twister.h"
 
 //testing
 #include <iostream>
@@ -32,21 +33,49 @@ bool Weapon::fire(Player& player, sf::Vector2f mousePos)
             isReload = false;
         }
 
-        //beam.setPosition(playerPos);
-        //beam.setRotation(diff.angle());
         sf::Vector2f diff = (mousePos - player.playerShape.getPosition());
         if (diff.lengthSquared() > 0.f)
         {
             diff = diff.normalized();
 
-            constexpr float bulletSpeed = 900.f;
-            bullets.emplace_back(player.getPos() + player.getVel() * .1f + diff * 30.0f, diff * bulletSpeed);
+            create_bullet(player.getPos() + player.getVel() * .1f, diff, 40.f);
         }
         ammo -= 1;
         return true;
     } else return false;
 
 }
+
+bool Weapon::fire_npc(const sf::Vector2f& location, const sf::Vector2f& direction, float offset)
+{
+
+    if (direction.x == 0 && direction.y == 0) return false;
+
+    if (ammo > 0 && reloadTimer.done()) {
+        create_bullet(location, direction, offset);
+        
+        ammo -= 1;
+
+        if (ammo < 1)
+        {
+            reloadTimer.restart();
+            ammo = data.magazine_size;
+        }
+        return true;
+    } else return false;
+
+}
+
+void Weapon::create_bullet(const sf::Vector2f& location, const sf::Vector2f& direction, float offset)
+{
+
+    bullets.emplace_back(location + direction * offset, randnudge(direction * data.bullet_speed, data.spread));
+    bullets.back().damage = data.damage;
+    bullets.back().setRadius(data.bullet_size);
+    ctx.assets.playSound(sfx_fire);
+
+}
+
 int Weapon::getAmmo() const{
     return ammo;
 }
@@ -78,7 +107,6 @@ void Weapon::update(bool left_click, Player& player, sf::Vector2f mousePos)
         const auto recordShot = [this]()
         {
             firing = true;
-            ctx.assets.playSound(sfx_fire);
             fire_timer.restart();
             cooldownTimer.restart();
         };

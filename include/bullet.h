@@ -24,6 +24,9 @@ public:
     bool colliding(const sf::Vector2f& target_pos, float target_radius);
     
     float getRadius() const;
+    void setRadius(float amt);
+
+    float damage {1.f};
 
 private:
     sf::CircleShape shape;

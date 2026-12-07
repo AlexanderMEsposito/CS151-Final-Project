@@ -67,6 +67,7 @@ class Game {
         void updateTestUI();
         void handleCollisions();
         void cleanup();
+        void tick_bullets(std::vector<Bullet>& bullets);
 
         // ------------------------
 
@@ -74,9 +75,11 @@ class Game {
 
         void drawEnemies();
 
+        void drawBullets();
 
         // ------------------------
         // animation
+
 
         // ------------------------
         // Initialization / assets

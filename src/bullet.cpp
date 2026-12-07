@@ -45,6 +45,11 @@ float Bullet::getRadius() const
     return shape.getRadius();
 }
 
+void Bullet::setRadius(float r)
+{
+    shape.setRadius(r);
+}
+
 bool Bullet::colliding(const sf::Vector2f& target_pos, float target_radius)
 {
     // Get two deltas

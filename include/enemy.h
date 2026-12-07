@@ -5,6 +5,8 @@
 
 #include "renderer.h"
 
+#include "weapon.h"
+
 #include "enemyData.h"
 #include "skeleton.h"
 #include "skeletonTemplates.h"
@@ -49,6 +51,17 @@ class Enemy {
 
         // Tracks the player and moves in that direction
         void ai(float dt, Player& player);
+        bool tick_boss_ai(float dt, Player& player);
+
+        enum AI
+        {
+            SEARCHING,
+            WAITING,
+            FIRING1,
+            FIRING2,
+            CHARGING,
+            CIRCLING
+        };
 
         // ------------------------
         // Rendering
@@ -74,13 +87,15 @@ class Enemy {
         void changeDirection();
 
         void damage(float amt) {data.health -= amt;}
+
+        void point_to(const sf::Vector2f& loc);
         
     private:
         // Motion
         sf::Vector2f vel;
         sf::Vector2f pos; // Will default to (0, 0)
 
-        sf::Vector2f moveDir; // Direction that enemy is moving in
+        sf::Vector2f moveDir {1.f, 0.f}; // Direction that enemy is moving in
         
         // Data
         EnemyData data;
@@ -99,4 +114,13 @@ class Enemy {
 
         // Game context
         GameContext& ctx;
+
+        // Track behavior
+        int ai_mode = AI::SEARCHING;
+        sf::Vector2f target = {0.f, 0.f};
+
+public:
+        // Weapon, if enemy uses one
+        Weapon weapon {4, ctx};
+        Weapon weapon2 {3, ctx};
 };
