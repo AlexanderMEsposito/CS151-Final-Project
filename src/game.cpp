@@ -100,7 +100,10 @@ void Game::MenuRun(MenuScreen& menu, bool on)
 
 
     }
+    
+    
     on = false;
+    
     
  
 
@@ -410,6 +413,11 @@ void Game::playerDeath()
     {
         gameOver = true;
         MenuRun(*gameover, gameOver);
+        if(gameover->getPlayState() == Button::state::clicked)
+        {
+            reset();
+            // gameover->playButton->setState(Button::state::unclicked);
+        }
 
     }
 
@@ -424,9 +432,12 @@ void Game::reset()
 {
     // reset player health
     player.resetHealth();
+    player.weapon.reload();
     
     // empty out enemies
-    // roundManager.reset();
+
+
+    roundManager.reset();
     // enemies.reset();
     // ammo.reset();
  

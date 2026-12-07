@@ -12,6 +12,8 @@ public:
     bool isIntermission() const { return intermission; }
     int getIntermissionSecondsRemaining() const;
 
+    void reset();
+
 private:
     static constexpr int spawnBatchSize {5};
     static constexpr int maxLivingEnemies {20};
