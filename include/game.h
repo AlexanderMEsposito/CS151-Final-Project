@@ -18,8 +18,9 @@
 #include "menuscreen.h"
 #include "hud.h"
 #include "constants.h"
-#include "../include/button.h"
+#include "button.h"
 #include "roundManager.h"
+#include "animation.h"
 
 #include "world.h"
 
@@ -38,7 +39,8 @@ class Game {
 
         // ------------------------
         Game();
-        ~Game(){ delete menu;};
+        ~Game(){ delete menu;
+                 delete gameover;};
 
         // ------------------------
         // Input
@@ -51,7 +53,7 @@ class Game {
 
         // ------------------------
         // Menu
-        void mainMenuRun();
+        void MenuRun(MenuScreen& menu, bool on);
 
 
         // ------------------------
@@ -76,6 +78,10 @@ class Game {
         void drawBullets();
 
         // ------------------------
+        // animation
+
+
+        // ------------------------
         // Initialization / assets
 
         void loadAssets();
@@ -87,6 +93,14 @@ class Game {
         // Getter
         GameContext& getContext() {return context;}
 
+
+        // ------------------------
+        void playerDeath();
+
+        bool gameOver = false;
+
+        void reset();
+
     private:
         
         Renderer window;
@@ -97,6 +111,11 @@ class Game {
         
         sf::Clock clock;
 
+
+        //ANIMATION [game owns the zombie animation instead of the enemy object so we do not have a ton of copies of frames per zombie]
+        Animation zombieRun;
+        // Animation zombieAttack
+
    
 
         float dt;
@@ -105,7 +124,9 @@ class Game {
 
         //MENU
         MenuScreen* menu;
-        bool menuOn;
+        MenuScreen* gameover;
+        bool menuOn = true;
+
 
         Player player {context};
 

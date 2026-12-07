@@ -3,6 +3,8 @@
 #include "../include/weapon.h"
 #include "../include/healthbar.h"
 #include "../include/renderer.h"
+#include "../include/assetManager.h"
+#include "../include/animation.h"
 
 
 class Player {
@@ -11,6 +13,7 @@ class Player {
         //Setters
         void setRadius(float r);
         void setVel(sf::Vector2f vel);
+        void readyAnimations();
 
         //Updates
         void handleInput(const sf::Vector2f &mousePos, float &dt);
@@ -26,6 +29,8 @@ class Player {
         sf::Vector2f getVel();
         const sf::Vector2f& getPos() const;
         float getPlayerHealth() const;
+
+        void resetHealth();
 
 
         void damage(float amount);
@@ -44,6 +49,20 @@ class Player {
 
         sf::RectangleShape reloadBar;
         sf::Vector2f reloadBarOffset;
+
+
+        // ANIMATION
+
+        bool facingLeft;
+        Animation runAnimation;
+        Animation idleAnimation;
+        Animation shootAnimation;
+
+        // line below is just for testing please delete if i forget!
+        sf::Texture frame = sf::Texture("assets/art/spritesheets/player_idle.png", false, sf::IntRect({0, 0}, {16, 16}));
+
+
+
 
         GameContext& ctx;
         

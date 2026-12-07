@@ -33,52 +33,75 @@ Game::Game()
     text_vel.setPosition({0, 200});
 
     menu = new MenuScreen(window);
+    gameover = new MenuScreen(window);
+
 
 
     seed_random();
 
-    //enemies.emplace_back(sf::Vector2f(500.f, 500.f), context);
-    //enemies.back().setData(EnemyTypes::drone);
+
+    loadAssets();
 
 }
 
 // ------------------------ ------------------------ ------------------------ ------------------------
 // ------------------------ ------------------------ ------------------------ ------------------------
 
-void Game::loadAssets() {}
-
-
-// ------------------------ ------------------------ ------------------------ ------------------------
-// ------------------------ ------------------------ ------------------------ ------------------------
-
-
-void Game::mainMenuRun()
+void Game::loadAssets() 
 {
-    // is it a power thing?
+    // zombie animation
+
+    // load frames into the zombie run animation
+    zombieRun = Animation(0.64f, {
+        animFrame(0.48f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run2.png"))), // two is loaded twice as it is needed twice
+        animFrame(0.32f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run3.png"))),
+        animFrame(0.16f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run2.png"))),
+        animFrame(0.0f, *(assets.requestTexture("spritesheets/zombie_run/zombie_run1.png")))
+    });
+
+
+    gameover->setBackgroundTexture(*(assets.requestTexture("menu/GameOver.png")));
+
+
+
+
+
+}
+
+
+// ------------------------ ------------------------ ------------------------ ------------------------
+// ------------------------ ------------------------ ------------------------ ------------------------
+
+
+void Game::MenuRun(MenuScreen& menu, bool on)
+{
+   
     
-    menuOn = true;
-    while(menuOn == true && menu->getPlayState() != Button::state::clicked)
+    
+    while(on == true && menu.getPlayState() != Button::state::clicked)
     {
         sf::Vector2f mouseWorld = window.mouse_pos;
 
-        if(menu->getQuitState() == Button::state::clicked)
+        if(menu.getQuitState() == Button::state::clicked)
         {
             menuOn = false;
             exit(1);
         }
-        menu->updateScreen(mouseWorld);
+        menu.updateScreen(mouseWorld);
         window.clear(sf::Color::Black);
-        menu->render(window);
+        menu.render(window);
         // THEN DISPLAY
         window.display();
         // any time you have a draw loop inside a function you need the event loop or apparently windows will crash the game.
         window.handleInput(); 
+        
 
 
 
 
     }
-
+    on = false;
+ 
 
 }
 
@@ -87,9 +110,10 @@ void Game::mainMenuRun()
 
 void Game::handleInput() {
     
+    
     window.handleInput();
 
-    mainMenuRun();
+    MenuRun(*menu, menuOn);
 
     // Handle input on player
     player.handleInput(window.mouse_pos, dt);
@@ -111,6 +135,10 @@ bool Game::running() const
 void Game::update() {
     // Get time between frames
     dt = clock.restart().asSeconds();
+
+    playerDeath();
+
+    zombieRun.update(dt);
 
     // Update objects
     player.update(dt);
@@ -201,9 +229,13 @@ void Game::updateEnemies()
 {
     for (Enemy& e : enemies)
     {
+        
         e.update(dt, player);
+        e.getShape().setTexture(&zombieRun.getTexture());
+
         tick_bullets(e.weapon.getBullets());
         tick_bullets(e.weapon2.getBullets());
+
     }
 
     tick_bullets(player.weapon.getBullets());
@@ -395,4 +427,39 @@ void Game::cleanup()
 
     world.cleanup();
 
+}
+
+
+
+
+
+
+void Game::playerDeath()
+{
+    if(player.getPlayerHealth() <=0)
+    {
+        gameOver = true;
+        MenuRun(*gameover, gameOver);
+
+    }
+
+
+}
+
+
+
+
+
+void Game::reset()
+{
+    // reset player health
+    player.resetHealth();
+    
+    // empty out enemies
+ 
+    
+
+    // refill ammo
+
+    
 }

@@ -84,6 +84,8 @@ class Enemy {
 
         const sf::Vector2f& getMoveDir() {return moveDir;}
 
+        void changeDirection();
+
         void damage(float amt) {data.health -= amt;}
 
         void point_to(const sf::Vector2f& loc);

@@ -34,6 +34,7 @@ class MenuScreen: public Screen {
         Button::state getPlayState();
         Button::state getQuitState();
 
+        void setBackgroundTexture(sf::Texture &text);
 
 
     private:
