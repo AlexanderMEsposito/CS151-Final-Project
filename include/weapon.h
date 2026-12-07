@@ -35,6 +35,9 @@ public:
     void updateMag(float dt, sf::RectangleShape& reloadBar);
 
     bool fire(Player& player, sf::Vector2f mousePos);
+    bool fire_npc(const sf::Vector2f& location, const sf::Vector2f& direction, float offset);
+
+    void create_bullet(const sf::Vector2f& location, const sf::Vector2f& direction, float offset);
 
     void update(bool left_click, Player& player, sf::Vector2f mousePos);
 

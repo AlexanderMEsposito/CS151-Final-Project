@@ -24,12 +24,13 @@ namespace EnemyTypes
     constexpr EnemyData drone
     {
         .health = 2000.f,
-        .speed = 400.f,
+        .speed = 200.f,
         .acceleration = 5.f,
         .level = 2,
         .radius = 140.f,
         .skeleton = &Skeletons::drone,
-        .draw_shape = false
+        .draw_shape = false,
+        .boss_ai = true
     };
 
     constexpr EnemyData all[] = {

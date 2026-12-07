@@ -34,7 +34,7 @@ void Skeleton::update(const sf::Vector2f& position, const sf::Vector2f& directio
     if (bones.empty()) return;
 
     bones.front().setPos(pos);
-    bones.front().set_rot(rot.perpendicular().angle());
+    bones.front().set_rot(rot.perpendicular().angle() + sf::degrees(180));
 
     // Handle bones
     if (type == 0)
@@ -45,7 +45,7 @@ void Skeleton::update(const sf::Vector2f& position, const sf::Vector2f& directio
 
 void Skeleton::quadrupedal_handling()
 {
-    if (bones.size() < 13) return;
+    if (bones.size() < 14) return;
 
     // Cycle left / right foot walking
     if (walk_timer.done()) 
@@ -107,6 +107,10 @@ void Skeleton::quadrupedal_handling()
 
 
     }
+
+    bones[13].set_rot(bones.front().get_rot());
+    bones[13].setPos(bones[0].end() + bones[13].getData().anchor.rotatedBy(sf::degrees(bones[13].get_rot())));
+    
 
 }
 

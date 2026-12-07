@@ -37,6 +37,9 @@ Game::Game()
 
     seed_random();
 
+    //enemies.emplace_back(sf::Vector2f(500.f, 500.f), context);
+    //enemies.back().setData(EnemyTypes::drone);
+
 }
 
 // ------------------------ ------------------------ ------------------------ ------------------------
@@ -199,12 +202,21 @@ void Game::updateEnemies()
     for (Enemy& e : enemies)
     {
         e.update(dt, player);
+        tick_bullets(e.weapon.getBullets());
+        tick_bullets(e.weapon2.getBullets());
     }
 
-    std::vector<Bullet>& bullets = player.weapon.getBullets();
+    tick_bullets(player.weapon.getBullets());
+    
+
+    //Loops through list and removes enemy if isDead returns true
+    enemies.remove_if([](const Enemy& e) { return e.isDead(); });
+}
+
+
+void Game::tick_bullets(std::vector<Bullet>& bullets)
+{
     std::size_t bulletIndex = 0;
-
-
 
     while (bulletIndex < bullets.size())
     {
@@ -217,13 +229,19 @@ void Game::updateEnemies()
         {
             if (bullet.colliding(e.getPos(), e.getShape().getRadius()))
             {
-                e.getData().health -= player.weapon.data.damage;
+                e.damage(bullet.damage);
                 e.getShape().setFillColor(sf::Color::Red);
                 context.assets.playSound(sfx_bullet_hit);
 
                 hit = true;
                 break;
             }
+        }
+
+        if (bullet.colliding(player.getPos() + player.getVel() * .1f, player.playerShape.getRadius()))
+        {
+            player.damage(bullet.damage);
+            hit = true;
         }
 
         const sf::Vector2f position = bullet.getPosition();
@@ -242,11 +260,7 @@ void Game::updateEnemies()
             ++bulletIndex;
         }
     }
-
-    //Loops through list and removes enemy if isDead returns true
-    enemies.remove_if([](const Enemy& e) { return e.isDead(); });
 }
-
 
 // ------------------------ ------------------------ ------------------------
 
@@ -335,10 +349,9 @@ void Game::render() {
     window.draw(test_text);
     window.draw(text_vel);
     player.render(window);
-    for (Bullet& bullet : player.weapon.getBullets())
-    {
-        bullet.render(window);
-    }
+    
+    drawBullets();
+
     drawEnemies();
     hud.render(window);
     
@@ -357,6 +370,25 @@ void Game::drawEnemies()
     }
 }
 
+void Game::drawBullets()
+{
+    for (Bullet& bullet : player.weapon.getBullets())
+    {
+        bullet.render(window);
+    }
+
+    for (Enemy& e : enemies)
+    {
+        for (Bullet& bullet : e.weapon.getBullets())
+        {
+            bullet.render(window);
+        }
+        for (Bullet& bullet : e.weapon2.getBullets())
+        {
+            bullet.render(window);
+        }
+    }
+}
 
 void Game::cleanup()
 {

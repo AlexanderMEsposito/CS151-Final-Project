@@ -51,14 +51,31 @@ namespace WeaponTemplates
         1,
         1,
         5.0f,
-        500.0f
+        500.0f,
+        .bullet_speed = 3600.f,
+        .bullet_size = 10.f
+    };
+
+    constexpr WeaponData vulcan {
+        10,
+        1000,
+        .05f,
+        .06f,
+        true,
+        250,
+        250,
+        5.0f,
+        20.0f,
+        .bullet_speed = 1800.f,
+        .spread = 100.f
     };
 
     constexpr WeaponData all[] = {
         pistol,     // type 0
         rifle,    // type 1
         machineGun, // type 2
-        cannon // type 3
+        cannon, // type 3
+        vulcan // type 4
     };
 };
 

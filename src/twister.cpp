@@ -56,4 +56,7 @@ sf::Vector2f randpoint(const sf::Vector2f& a, const sf::Vector2f& b)
     return {randrange(a.x, b.x), randrange(a.y, b.y)};
 }
 
-
+sf::Vector2f randnudge(const sf::Vector2f& a, float amount)
+{
+    return a + sf::Vector2f(randrange(-amount, amount), randrange(-amount, amount));
+}
