@@ -21,7 +21,7 @@
 #include "button.h"
 #include "roundManager.h"
 #include "animation.h"
-
+#include "dialogueBox.h"
 #include "world.h"
 
 #include "renderer.h"
@@ -111,6 +111,7 @@ class Game {
         
         sf::Clock clock;
 
+        DialogueBox dialogueBox;
 
         //ANIMATION [game owns the zombie animation instead of the enemy object so we do not have a ton of copies of frames per zombie]
         Animation zombieRun;
