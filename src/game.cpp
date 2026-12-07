@@ -101,6 +101,7 @@ void Game::MenuRun(MenuScreen& menu, bool on)
 
     }
     on = false;
+    
  
 
 }
@@ -456,6 +457,9 @@ void Game::reset()
     player.resetHealth();
     
     // empty out enemies
+    // roundManager.reset();
+    // enemies.reset();
+    // ammo.reset();
  
     
 
