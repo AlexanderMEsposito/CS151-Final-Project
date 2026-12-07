@@ -258,3 +258,15 @@ void Button::render(Renderer& window)
     window.draw(text);
 
 }
+
+
+
+/**
+ * @brief change the state of a button
+ * 
+ * @param state 
+ */
+void Button::setState(Button::state state)
+{
+    this->currentState = state;
+}

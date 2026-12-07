@@ -416,7 +416,7 @@ void Game::playerDeath()
         if(gameover->getPlayState() == Button::state::clicked)
         {
             reset();
-            // gameover->playButton->setState(Button::state::unclicked);
+            // gameover->setButtonState(gameover->playButton, Button::state::idle);
         }
 
     }

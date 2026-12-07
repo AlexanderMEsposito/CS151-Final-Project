@@ -28,6 +28,8 @@ class MenuScreen: public Screen {
 
         void initializeButtons();
 
+        // Button getButtonState(Button& button, Button::state state) {button.setState(state);}
+
        
 
 
