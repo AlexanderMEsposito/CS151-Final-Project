@@ -36,6 +36,8 @@ public:
     void prepareDraw();
 
     void draw(const sf::Drawable& drawable);
+    
+    void draw_verts(const sf::Vertex *vertices, std::size_t vertexCount, sf::PrimitiveType type);
 
     void display();
 

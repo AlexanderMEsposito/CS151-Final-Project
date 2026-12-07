@@ -14,8 +14,14 @@ Bullet::Bullet(sf::Vector2f position, sf::Vector2f velocity)
     : shape(4.f), previousPosition(position), velocity(velocity)
 {
     pos = position;
+    trail_end = pos;
     shape.setOrigin(shape.getGeometricCenter());
     shape.setFillColor(sf::Color::Yellow);
+
+    // Create trail blend
+    trail[0].color = sf::Color::Yellow;
+    trail[1].color = sf::Color::Yellow;
+    trail[2].color = sf::Color(0xffff0020);
 }
 
 void Bullet::update(float deltaTime)
@@ -23,15 +29,34 @@ void Bullet::update(float deltaTime)
     // Add velocity
     previousPosition = pos;
     pos += velocity * deltaTime;
+
+    direction = pos - previousPosition;
+
+    if (direction.lengthSquared() > 1.f)
+    {
+        direction = direction.normalized();
+    }
+
+    trail_end = pos * .1f + trail_end * .9f;
 }
 
 void Bullet::render(Renderer& window)
 {
 
-    // Update shape position
-    shape.setPosition(pos + window.screen_center - window.world_reference);
+    sf::Vector2f bullet_world_pos = pos + window.screen_center - window.world_reference;
 
+    // Update shape position
+    shape.setPosition(bullet_world_pos);
     window.draw(shape);
+
+    sf::Vector2f tangent = direction.perpendicular() * shape.getRadius();
+
+    trail[0].position = bullet_world_pos + tangent;
+    trail[1].position = bullet_world_pos - tangent;
+    
+    trail[2].position = trail_end + window.screen_center - window.world_reference;
+
+    window.draw_verts(trail.data(), 3, sf::PrimitiveType::TriangleStrip);
 }
 
 sf::Vector2f Bullet::getPosition() const
@@ -54,7 +79,6 @@ bool Bullet::colliding(const sf::Vector2f& target_pos, float target_radius)
 {
     // Get two deltas
     sf::Vector2f to_target = target_pos - pos;
-    sf::Vector2f direction = (previousPosition - pos).normalized();
 
     // Use dot product (cosine) to determine the dist the enemy is along the bullet's path
     float dist_colinear = to_target.dot(direction);

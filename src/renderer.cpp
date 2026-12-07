@@ -97,6 +97,11 @@ void Renderer::draw(const sf::Drawable& drawable)
     window.draw(drawable, states);
 }
 
+void Renderer::draw_verts(const sf::Vertex *vertices, std::size_t vertexCount, sf::PrimitiveType type)
+{
+    window.draw(vertices, vertexCount, type, states);
+}
+
 void Renderer::display()
 {
     window.display();
