@@ -188,12 +188,12 @@ void Weapon::render(Renderer& window, sf::RectangleShape& reloadBar)
     }
 }
 
-std::vector<Bullet>& Weapon::getBullets()
+std::list<Bullet>& Weapon::getBullets()
 {
     return bullets;
 }
 
-const std::vector<Bullet>& Weapon::getBullets() const
+const std::list<Bullet>& Weapon::getBullets() const
 {
     return bullets;
 }

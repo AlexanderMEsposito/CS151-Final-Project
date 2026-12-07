@@ -229,30 +229,24 @@ void Game::updateEnemies()
 {
     for (Enemy& e : enemies)
     {
-        
         e.update(dt, player);
         e.getShape().setTexture(&zombieRun.getTexture());
 
         tick_bullets(e.weapon.getBullets());
         tick_bullets(e.weapon2.getBullets());
-
     }
 
     tick_bullets(player.weapon.getBullets());
-    
 
     //Loops through list and removes enemy if isDead returns true
     enemies.remove_if([](const Enemy& e) { return e.isDead(); });
 }
 
 
-void Game::tick_bullets(std::vector<Bullet>& bullets)
+void Game::tick_bullets(std::list<Bullet>& bullets)
 {
-    std::size_t bulletIndex = 0;
-
-    while (bulletIndex < bullets.size())
+    for (Bullet& bullet : bullets)
     {
-        Bullet& bullet = bullets[bulletIndex];
         bullet.update(dt);
 
         bool hit = false;
@@ -276,49 +270,24 @@ void Game::tick_bullets(std::vector<Bullet>& bullets)
             hit = true;
         }
 
-        const sf::Vector2f position = bullet.getPosition();
-        const float margin = bullet.getRadius();
+        // const sf::Vector2f position = bullet.getPosition();
+        // const float margin = bullet.getRadius();
 
         const bool offscreen =
-            position.x + margin < 0.f || position.x - margin > Constants::WINDOW_WIDTH ||
-            position.y + margin < 0.f || position.y - margin > Constants::WINDOW_HEIGHT;
+            (bullet.getPos() - context.window.world_reference - context.window.screen_center).lengthSquared() > 100000000.f;
+            // position.x + margin < 0.f || position.x - margin > Constants::WINDOW_WIDTH ||
+            // position.y + margin < 0.f || position.y - margin > Constants::WINDOW_HEIGHT;
 
         if (hit || offscreen)
         {
-            bullets.erase(bullets.begin() + bulletIndex);
-        }
-        else
-        {
-            ++bulletIndex;
+            bullet.remove = true;
         }
     }
+
+    bullets.remove_if([](const Bullet& b){ return b.remove; });
 }
 
 // ------------------------ ------------------------ ------------------------
-
-// Called in updateEnemies(), checks when the fire button is pressed
-// if there is collision between the enemy and the player weapon beam
-// if so, changes the color and subtracts from the enemies health
-// void Game::beamCollision(Enemy& e)
-// {
-
-//     if(player.weapon.firing == true)
-//     {
-//         // checks if beam and enemy are intersecting and if the gun is being fired 
-//         if(e.getShape().getGlobalBounds().findIntersection(player.weapon.beam.getGlobalBounds()))
-//         {
-//             e.getData().health -= player.weapon.damage;
-//             juicyImpact.play();
-//             e.getShape().setFillColor(sf::Color::Red);
-            
-            
-            
-//         }
-//     }
-
-
-// }
-
 
 // ------------------------ ------------------------ ------------------------
 

@@ -3,7 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include <string>
-#include <vector>
+#include <list>
 
 #include "bullet.h"
 #include "timer.h"
@@ -43,8 +43,8 @@ public:
 
     void render(Renderer& window, sf::RectangleShape& reloadBar);
 
-    std::vector<Bullet>& getBullets();
-    const std::vector<Bullet>& getBullets() const;
+    std::list<Bullet>& getBullets();
+    const std::list<Bullet>& getBullets() const;
 
     WeaponData data;
     
@@ -66,7 +66,7 @@ private:
     bool isReload = false;
     int ammo {0};
     int burstShotsRemaining {0};
-    std::vector<Bullet> bullets;
+    std::list<Bullet> bullets;
 
     GameContext& ctx;
 
