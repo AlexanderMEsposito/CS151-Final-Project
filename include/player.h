@@ -30,6 +30,8 @@ class Player {
         const sf::Vector2f& getPos() const;
         float getPlayerHealth() const;
 
+        void resetHealth();
+
 
         void damage(float amount);
 

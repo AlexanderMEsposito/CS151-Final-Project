@@ -231,3 +231,13 @@ void Player::readyAnimations()
 
 
 }
+
+
+
+
+
+
+void Player::resetHealth()
+{
+    playerHealth = 100;
+}

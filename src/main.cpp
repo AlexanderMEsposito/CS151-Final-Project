@@ -35,5 +35,9 @@ int main () {
         game.handleInput();
         game.update();
         game.render();
+
+
+
+
     }
 }

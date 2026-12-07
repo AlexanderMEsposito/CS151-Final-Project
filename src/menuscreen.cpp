@@ -127,4 +127,12 @@ void MenuScreen::initializeButtons()
 
 
 
+void MenuScreen::setBackgroundTexture(sf::Texture &text)
+{
+    background.setTexture(text);
+}
+
+
+
+
 

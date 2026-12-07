@@ -33,6 +33,8 @@ Game::Game()
     text_vel.setPosition({0, 200});
 
     menu = new MenuScreen(window);
+    gameover = new MenuScreen(window);
+
 
 
     seed_random();
@@ -57,6 +59,9 @@ void Game::loadAssets()
     });
 
 
+    gameover->setBackgroundTexture(*(assets.requestTexture("menu/GameOver.png")));
+
+
 
 
 
@@ -67,33 +72,35 @@ void Game::loadAssets()
 // ------------------------ ------------------------ ------------------------ ------------------------
 
 
-void Game::mainMenuRun()
+void Game::MenuRun(MenuScreen& menu, bool on)
 {
    
     
-    menuOn = true;
-    while(menuOn == true && menu->getPlayState() != Button::state::clicked)
+    
+    while(on == true && menu.getPlayState() != Button::state::clicked)
     {
         sf::Vector2f mouseWorld = window.mouse_pos;
 
-        if(menu->getQuitState() == Button::state::clicked)
+        if(menu.getQuitState() == Button::state::clicked)
         {
             menuOn = false;
             exit(1);
         }
-        menu->updateScreen(mouseWorld);
+        menu.updateScreen(mouseWorld);
         window.clear(sf::Color::Black);
-        menu->render(window);
+        menu.render(window);
         // THEN DISPLAY
         window.display();
         // any time you have a draw loop inside a function you need the event loop or apparently windows will crash the game.
         window.handleInput(); 
+        
 
 
 
 
     }
-
+    on = false;
+ 
 
 }
 
@@ -105,7 +112,7 @@ void Game::handleInput() {
     
     window.handleInput();
 
-    mainMenuRun();
+    MenuRun(*menu, menuOn);
 
     // Handle input on player
     player.handleInput(window.mouse_pos, dt);
@@ -127,6 +134,8 @@ bool Game::running() const
 void Game::update() {
     // Get time between frames
     dt = clock.restart().asSeconds();
+
+    playerDeath();
 
     zombieRun.update(dt);
 
@@ -388,4 +397,39 @@ void Game::cleanup()
 
     world.cleanup();
 
+}
+
+
+
+
+
+
+void Game::playerDeath()
+{
+    if(player.getPlayerHealth() <=0)
+    {
+        gameOver = true;
+        MenuRun(*gameover, gameOver);
+
+    }
+
+
+}
+
+
+
+
+
+void Game::reset()
+{
+    // reset player health
+    player.resetHealth();
+    
+    // empty out enemies
+ 
+    
+
+    // refill ammo
+
+    
 }

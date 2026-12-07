@@ -39,7 +39,8 @@ class Game {
 
         // ------------------------
         Game();
-        ~Game(){ delete menu;};
+        ~Game(){ delete menu;
+                 delete gameover;};
 
         // ------------------------
         // Input
@@ -52,7 +53,7 @@ class Game {
 
         // ------------------------
         // Menu
-        void mainMenuRun();
+        void MenuRun(MenuScreen& menu, bool on);
 
 
         // ------------------------
@@ -89,6 +90,14 @@ class Game {
         // Getter
         GameContext& getContext() {return context;}
 
+
+        // ------------------------
+        void playerDeath();
+
+        bool gameOver = false;
+
+        void reset();
+
     private:
         
         Renderer window;
@@ -112,7 +121,9 @@ class Game {
 
         //MENU
         MenuScreen* menu;
-        bool menuOn;
+        MenuScreen* gameover;
+        bool menuOn = true;
+
 
         Player player {context};
 
