@@ -284,7 +284,7 @@ void Player::dash()
         allowDash = false;
         playerShape.setFillColor(sf::Color::Green);
         dashTimer = 0.0f;
-        sf::Vector2f delta = {getVel().x * 1.15f, getVel().y * 1.15f};
+        sf::Vector2f delta = {getVel().x * 1.0f, getVel().y * 1.0f};
         setVel({getVel() + delta});
     }
 
