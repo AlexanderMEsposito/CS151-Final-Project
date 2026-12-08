@@ -30,6 +30,8 @@ class Button
         void textSize(unsigned int size);
 
 
+        void setState(Button::state state);
+
         
         sf::Vector2f getSize();
         state getState();

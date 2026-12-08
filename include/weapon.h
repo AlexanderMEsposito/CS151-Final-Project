@@ -41,6 +41,8 @@ public:
 
     void update(bool left_click, Player& player, sf::Vector2f mousePos);
 
+    void fillAmmo(); // used just for reset;
+
     void render(Renderer& window, sf::RectangleShape& reloadBar);
 
     std::list<Bullet>& getBullets();
@@ -56,6 +58,9 @@ public:
     
     bool firing {false};
     bool ready {true};
+
+
+
 
 private:
     //per bullet

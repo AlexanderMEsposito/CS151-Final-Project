@@ -48,3 +48,18 @@ int RoundManager::getIntermissionSecondsRemaining() const
     const float secondsRemaining = intermissionTimer.getDuration() - intermissionTimer.delta();
     return static_cast<int>(std::ceil(std::max(0.0f, secondsRemaining)));
 }
+
+
+
+
+void RoundManager::reset()
+{
+    firstBatch = true;
+
+    roundNumber = 1;
+    remainingToSpawn = 10;
+    firstBatch = true;
+    intermission = false;
+    spawnTimer = spawnIntervalSeconds;
+    intermissionTimer = intermissionDurationSeconds;
+}

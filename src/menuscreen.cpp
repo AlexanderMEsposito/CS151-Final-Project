@@ -26,8 +26,8 @@ MenuScreen::MenuScreen(Renderer& window)
 
     quitButton = new Button(sf::Vector2f(windowX / 8, windowY / 10), sf::Vector2f(windowX/ 6, windowY - 300), sf::Color::Cyan, sf::Color::Black, sf::Color::Magenta, quitText);
 
-    
-    
+    // protects against any dynamic scaling from windows, even though the textures are exactly 1920 x 1080
+    background.setScale({Constants::WINDOW_WIDTH / backgroundTexture.getSize().x, Constants::WINDOW_HEIGHT / backgroundTexture.getSize().y});
 
 
 }
@@ -90,14 +90,7 @@ void MenuScreen::updateScreen(sf::Vector2f mouseWorld)
 
 
 
-// void MenuScreen::draw(sf::RenderWindow& window) const {
 
-//     window.draw(background);
-//     playButton->render(window);
-//     quitButton->render(window);
-
-
-// }
 
 void MenuScreen::render(Renderer &window) const {
     window.draw(background);

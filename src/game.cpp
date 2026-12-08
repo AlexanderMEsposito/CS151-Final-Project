@@ -14,7 +14,6 @@
 #include "../include/player.h"
 #include "../include/enemyTemplates.h"
 #include "../include/twister.h"
-#include "../include/dialogueBox.h"
 
 
 #include <algorithm>
@@ -75,6 +74,7 @@ void Game::loadAssets()
 
 
     gameover->setBackgroundTexture(*(assets.requestTexture("menu/GameOver.png")));
+    
 
 
 
@@ -114,7 +114,10 @@ void Game::MenuRun(MenuScreen& menu, bool on)
 
 
     }
+    
+    
     on = false;
+    
     
  
 
@@ -155,8 +158,6 @@ bool Game::running() const
 // ------------------------ ------------------------ ------------------------ ------------------------
 
 void Game::update() {
-    //hides OS cursor while in game (could be put somewhere else i just dont know where and am too lazy thanks)
-    window.setMouseCursorVisible(false);
     // Get time between frames
     dt = clock.restart().asSeconds();
 
@@ -330,14 +331,14 @@ void Game::updateTestUI()
 {
     if (roundManager.isIntermission())
     {
-        round_text.setString(
+        test_text.setString(
             "Next round: " + std::to_string(roundManager.getRoundNumber() + 1) +
             " in " + std::to_string(roundManager.getIntermissionSecondsRemaining()) + "s"
         );
     }
     else
     {
-        round_text.setString(
+        test_text.setString(
             "Round: " + std::to_string(roundManager.getRoundNumber()) +
             " | Alive: " + std::to_string(enemies.size()) +
             " | To spawn: " + std::to_string(roundManager.getRemainingToSpawn())
@@ -386,7 +387,7 @@ void Game::render() {
     world.renderObjects(window);
 
     // THEN DRAW
-    window.draw(round_text);
+    window.draw(test_text);
     window.draw(text_vel);
     player.render(window);
     
@@ -455,6 +456,12 @@ void Game::playerDeath()
     {
         gameOver = true;
         MenuRun(*gameover, gameOver);
+        if(gameover->getPlayState() == Button::state::clicked)
+        {
+            gameover->changePlayButton().setState(Button::state::idle);
+            reset();
+            
+        }
 
     }
 
@@ -464,20 +471,24 @@ void Game::playerDeath()
 
 
 
-
+/**
+ * @brief resets all pertinent aspects of the game
+ * 
+ */
 void Game::reset()
 {
     // reset player health
     player.resetHealth();
     
-    // empty out enemies
-    // roundManager.reset();
-    // enemies.reset();
-    // ammo.reset();
- 
+    // refill magazine
+    player.weapon.fillAmmo();
     
+    // empty out enemies
+    enemies.clear();
 
-    // refill ammo
+
+    roundManager.reset();
+
 
     
 }
