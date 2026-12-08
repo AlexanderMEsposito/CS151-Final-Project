@@ -20,7 +20,7 @@ public:
 
     sf::Texture* requestTexture(const string& name);
 
-    bool playSound(const string& name);
+    bool playSound(string name);
 
 
 private:

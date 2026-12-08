@@ -42,6 +42,9 @@ Game::Game()
 
     loadAssets();
 
+    enemies.emplace_back(sf::Vector2f(100.f, 200.f), context);
+    enemies.back().setData(EnemyTypes::drone);
+
 }
 
 // ------------------------ ------------------------ ------------------------ ------------------------

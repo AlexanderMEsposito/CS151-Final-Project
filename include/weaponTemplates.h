@@ -52,7 +52,7 @@ namespace WeaponTemplates
         1,
         5.0f,
         100.0f,
-        .bullet_speed = 3600.f,
+        .bullet_speed = 900.f,
         .bullet_size = 10.f
     };
 

@@ -37,6 +37,7 @@ private:
     Timer walk_timer {.15};
     int walk_idx = 0;
 
+    GameContext* context;
 };
 
 

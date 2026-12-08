@@ -1,6 +1,9 @@
 #include "../include/assetManager.h"
 
 #include <iostream>
+#include <filesystem>
+#include <vector>
+#include "twister.h"
 
 sf::Texture* AssetManager::requestTexture(const string& name)
 {
@@ -24,8 +27,39 @@ sf::Texture* AssetManager::requestTexture(const string& name)
 
 }
 
-bool AssetManager::playSound(const string& name)
+bool AssetManager::playSound(string name)
 {
+
+    if (! std::filesystem::exists(path_sfx + name))
+    {
+        std::cerr << "File does not exist :: " << name << '\n';
+        return false;
+    }
+
+    bool add_prefix = true;
+
+    // First, check if 'name' points to a folder instead of a file
+    if (name.back() == '/')
+    {
+
+        // Get child file names
+        std::filesystem::directory_iterator iter {path_sfx + name};
+
+        std::vector<std::string> files;
+        int num_files = 0;
+        
+        for (const std::filesystem::directory_entry& entry : iter)
+        {
+            files.push_back(entry.path().string());
+            num_files++;
+
+        }
+
+        // Pick one of the files
+        name = files[randint(0, num_files - 1)];
+        add_prefix = false;
+
+    }
 
     // Get list of all sound objects with the given name
     list<sf::Sound>& slist = sounds[name];
@@ -35,7 +69,7 @@ bool AssetManager::playSound(const string& name)
     {
         // Create a new sound buffer
         sf::SoundBuffer& buf = soundBuffers[name];
-        bool success = buf.loadFromFile(path_sfx + name);
+        bool success = buf.loadFromFile((add_prefix ? path_sfx : "") + name);
 
         // Could not find the file specified
         if (!success) return false;
