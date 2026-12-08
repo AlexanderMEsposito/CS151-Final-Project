@@ -32,6 +32,9 @@ class Player {
 
         void resetHealth();
 
+        void dashUpdate(float &dt);
+        void dash();
+
 
         void damage(float amount);
 
@@ -50,6 +53,9 @@ class Player {
         sf::RectangleShape reloadBar;
         sf::Vector2f reloadBarOffset;
 
+        float dashTimer = 0.0f;
+        float dashWait = 3.0f;
+        bool allowDash = false;
 
         // ANIMATION
 

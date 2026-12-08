@@ -58,6 +58,7 @@ void Player::update(float dt) {
         runAnimation.update(dt);
         this->playerShape.setTexture(&(runAnimation.getTexture()));
     }
+    dashUpdate(dt);
 
     // update idle animation
     idleAnimation.update(dt);
@@ -118,7 +119,13 @@ void Player::handleInput(const sf::Vector2f &mousePos, float &dt) {
         //player.animate(reload)
         weapon.reload();
     }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
+    {
+        dash();
+    }
+
     weapon.update(sf::Mouse::isButtonPressed(sf::Mouse::Button::Left), *this, mousePos);
+    
 }
 void Player::friction(float dt)
 {
@@ -236,8 +243,49 @@ void Player::readyAnimations()
 
 
 
-
+// in the name
 void Player::resetHealth()
 {
     playerHealth = 100;
+}
+
+
+/**
+ * @brief checks if player can dash
+ * 
+ */
+void Player::dashUpdate(float& dt)
+{
+    dashTimer += dt;
+
+    if(dashTimer >= dashWait)
+    {
+        allowDash = true;
+        playerShape.setFillColor(sf::Color::Red);
+        
+    }
+    else
+    {
+        allowDash = false;
+    }
+
+
+}
+
+/**
+ * @brief shunts the player in their current direction, allowing them to dodge
+ * 
+ */
+void Player::dash()
+{
+
+    if(allowDash == true)
+    {
+        allowDash = false;
+        playerShape.setFillColor(sf::Color::Green);
+        dashTimer = 0.0f;
+        sf::Vector2f delta = {getVel().x * 1.15f, getVel().y * 1.15f};
+        setVel({getVel() + delta});
+    }
+
 }
