@@ -26,10 +26,14 @@ Player::Player(GameContext& context): weapon(0, context), ctx(context)
     //RELOAD BAR
     //100 good width for max
     reloadBar.setSize(Constants::DEFAULT_RELOAD_SIZE);
+    dashBar.setSize({5, 4});
     reloadBarOffset = {-1 * (reloadBar.getSize().x / 2.f), Constants::RELOAD_BAR_Y_MARGIN};
+    dashBarOffset = {-15, -20};
     
     reloadBar.setFillColor(sf::Color::White);
     reloadBar.setOrigin({0, reloadBar.getSize().y / 2});
+
+    dashBar.setFillColor(sf::Color::White);
 
 
     readyAnimations();
@@ -74,6 +78,7 @@ void Player::update(float dt) {
     weapon.updateMag(dt, reloadBar);
     //update reloadBar position after updated length
     reloadBar.setPosition(playerShape.getPosition() + reloadBarOffset);
+    dashBar.setPosition(playerShape.getPosition() + dashBarOffset);
 
   
 
@@ -174,6 +179,11 @@ float Player::getPlayerHealth() const{
 void Player::render(Renderer& window)
 {
     window.draw(playerShape);
+    if(allowDash == true)
+    {
+        window.draw(dashBar);
+    }
+    
     weapon.render(window, reloadBar);
 }
 
@@ -261,7 +271,8 @@ void Player::dashUpdate(float& dt)
     if(dashTimer >= dashWait)
     {
         allowDash = true;
-        playerShape.setFillColor(sf::Color::Red);
+
+        // playerShape.setFillColor(sf::Color::Red);
         
     }
     else
@@ -282,7 +293,7 @@ void Player::dash()
     if(allowDash == true)
     {
         allowDash = false;
-        playerShape.setFillColor(sf::Color::Green);
+        // playerShape.setFillColor(sf::Color::Green); just for testing
         dashTimer = 0.0f;
         sf::Vector2f delta = {getVel().x * 1.0f, getVel().y * 1.0f};
         setVel({getVel() + delta});

@@ -53,6 +53,9 @@ class Player {
         sf::RectangleShape reloadBar;
         sf::Vector2f reloadBarOffset;
 
+        sf::RectangleShape dashBar;
+        sf::Vector2f dashBarOffset;
+
         float dashTimer = 0.0f;
         float dashWait = 3.0f;
         bool allowDash = false;

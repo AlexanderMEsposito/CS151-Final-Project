@@ -111,7 +111,7 @@ class Game {
         
         sf::Clock clock;
 
-        DialogueBox dialogueBox;
+        // DialogueBox dialogueBox;
 
         //ANIMATION [game owns the zombie animation instead of the enemy object so we do not have a ton of copies of frames per zombie]
         Animation zombieRun;
