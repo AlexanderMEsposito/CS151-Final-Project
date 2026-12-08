@@ -462,9 +462,6 @@ void Game::playerDeath()
 }
 
 
-
-
-
 void Game::reset()
 {
     // reset player health
