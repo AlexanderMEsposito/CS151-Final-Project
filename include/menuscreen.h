@@ -12,6 +12,7 @@
 #include "../include/screen.h"
 #include "../include/button.h"
 #include "../include/renderer.h"
+#include "../include/constants.h"
 
 
 class MenuScreen: public Screen {
@@ -24,9 +25,13 @@ class MenuScreen: public Screen {
         virtual void update(float dt) override;
         void updateScreen(sf::Vector2f mouseWorld);
         void render(Renderer& window) const override;
+
+        Button& changePlayButton() {return *playButton;};
         
 
         void initializeButtons();
+
+        // Button getButtonState(Button& button, Button::state state) {button.setState(state);}
 
        
 

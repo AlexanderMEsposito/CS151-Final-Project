@@ -17,6 +17,7 @@ public:
     World(Game* owner): game(owner) {};
 
     void setOrigin(sf::Vector2f origin);
+    sf::Vector2f getOrigin() {return sf::Vector2f(origin_x, origin_y);};
 
     void updateChunks();
 

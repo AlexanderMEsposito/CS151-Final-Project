@@ -8,7 +8,7 @@
 Enemy::Enemy(const sf::Vector2f& spawnpoint, GameContext& context): pos(spawnpoint), ctx(context)
 {
     setRadius(data.radius);
-    healthBar.setSize(70, 8);
+    healthBar.setSize(data.radius * 1.4, 0.16*data.radius);
     // temp_shape.setFillColor(sf::Color::Green);
 
     attackTimer.setDuration(data.attackInterval);
@@ -20,6 +20,7 @@ Enemy::Enemy(const sf::Vector2f& spawnpoint, GameContext& context): pos(spawnpoi
 void Enemy::setRadius(float r)
 {
     temp_shape.setRadius(r);
+    healthBar.setSize(data.radius * 1.4, 0.16*data.radius);
     temp_shape.setOrigin(temp_shape.getGeometricCenter());
 }
 
@@ -46,9 +47,12 @@ void Enemy::update(float dt, Player& player)
 {
 
     ai(dt, player);
+
     friction(dt);
+
     changeDirection();
     
+
     //clampSpeed();
 
     pos += vel * dt;
@@ -58,8 +62,10 @@ void Enemy::update(float dt, Player& player)
 
     temp_shape.setPosition(pos - ctx.window.world_reference + screen_center);
     float ratio = data.health / maxHealth;
+    healthBar.update(ratio, temp_shape.getPosition());
 
-    healthBar.update(ratio, temp_shape.getPosition(), 60);
+
+    healthBar.update(ratio, temp_shape.getPosition(), data.radius + 20);
     skeleton.update(pos, moveDir);
 }
 

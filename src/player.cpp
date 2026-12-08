@@ -15,7 +15,7 @@
 #include <cmath>
 using std::abs;
 
-Player::Player(GameContext& context): weapon(2, context), ctx(context)
+Player::Player(GameContext& context): weapon(4, context), ctx(context)
 {
     playerHealth = 100;
     setRadius(30);
@@ -26,10 +26,14 @@ Player::Player(GameContext& context): weapon(2, context), ctx(context)
     //RELOAD BAR
     //100 good width for max
     reloadBar.setSize(Constants::DEFAULT_RELOAD_SIZE);
+    dashBar.setSize({5, 4});
     reloadBarOffset = {-1 * (reloadBar.getSize().x / 2.f), Constants::RELOAD_BAR_Y_MARGIN};
+    dashBarOffset = {-15, -20};
     
     reloadBar.setFillColor(sf::Color::White);
     reloadBar.setOrigin({0, reloadBar.getSize().y / 2});
+
+    dashBar.setFillColor(sf::Color::White);
 
 
     readyAnimations();
@@ -58,6 +62,7 @@ void Player::update(float dt) {
         runAnimation.update(dt);
         this->playerShape.setTexture(&(runAnimation.getTexture()));
     }
+    dashUpdate(dt);
 
     // update idle animation
     idleAnimation.update(dt);
@@ -73,6 +78,7 @@ void Player::update(float dt) {
     weapon.updateMag(dt, reloadBar);
     //update reloadBar position after updated length
     reloadBar.setPosition(playerShape.getPosition() + reloadBarOffset);
+    dashBar.setPosition(playerShape.getPosition() + dashBarOffset);
 
   
 
@@ -118,7 +124,13 @@ void Player::handleInput(const sf::Vector2f &mousePos, float &dt) {
         //player.animate(reload)
         weapon.reload();
     }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
+    {
+        dash();
+    }
+
     weapon.update(sf::Mouse::isButtonPressed(sf::Mouse::Button::Left), *this, mousePos);
+    
 }
 void Player::friction(float dt)
 {
@@ -167,6 +179,11 @@ float Player::getPlayerHealth() const{
 void Player::render(Renderer& window)
 {
     window.draw(playerShape);
+    if(allowDash == true)
+    {
+        window.draw(dashBar);
+    }
+    
     weapon.render(window, reloadBar);
 }
 
@@ -236,8 +253,50 @@ void Player::readyAnimations()
 
 
 
-
+// in the name
 void Player::resetHealth()
 {
     playerHealth = 100;
+}
+
+
+/**
+ * @brief checks if player can dash
+ * 
+ */
+void Player::dashUpdate(float& dt)
+{
+    dashTimer += dt;
+
+    if(dashTimer >= dashWait)
+    {
+        allowDash = true;
+
+        // playerShape.setFillColor(sf::Color::Red);
+        
+    }
+    else
+    {
+        allowDash = false;
+    }
+
+
+}
+
+/**
+ * @brief shunts the player in their current direction, allowing them to dodge
+ * 
+ */
+void Player::dash()
+{
+
+    if(allowDash == true)
+    {
+        allowDash = false;
+        // playerShape.setFillColor(sf::Color::Green); just for testing
+        dashTimer = 0.0f;
+        sf::Vector2f delta = {getVel().x * 1.0f, getVel().y * 1.0f};
+        setVel({getVel() + delta});
+    }
+
 }
