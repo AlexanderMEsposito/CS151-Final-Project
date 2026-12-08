@@ -77,3 +77,11 @@ void World::update(Player& player)
         }
     }
 }
+
+
+
+
+void Weapon::fillAmmo()
+{
+    ammo = data.magazine_size;
+}

@@ -415,8 +415,9 @@ void Game::playerDeath()
         MenuRun(*gameover, gameOver);
         if(gameover->getPlayState() == Button::state::clicked)
         {
+            gameover->changePlayButton().setState(Button::state::idle);
             reset();
-            // gameover->setButtonState(gameover->playButton, Button::state::idle);
+            
         }
 
     }
@@ -427,23 +428,24 @@ void Game::playerDeath()
 
 
 
-
+/**
+ * @brief resets all pertinent aspects of the game
+ * 
+ */
 void Game::reset()
 {
     // reset player health
     player.resetHealth();
-    player.weapon.reload();
+    
+    // refill magazine
+    player.weapon.fillAmmo();
     
     // empty out enemies
+    enemies.clear();
 
 
     roundManager.reset();
-    // enemies.reset();
-    // ammo.reset();
- 
-    
 
-    // refill ammo
 
     
 }

@@ -90,14 +90,7 @@ void MenuScreen::updateScreen(sf::Vector2f mouseWorld)
 
 
 
-// void MenuScreen::draw(sf::RenderWindow& window) const {
 
-//     window.draw(background);
-//     playButton->render(window);
-//     quitButton->render(window);
-
-
-// }
 
 void MenuScreen::render(Renderer &window) const {
     window.draw(background);

@@ -24,6 +24,8 @@ class MenuScreen: public Screen {
         virtual void update(float dt) override;
         void updateScreen(sf::Vector2f mouseWorld);
         void render(Renderer& window) const override;
+
+        Button& changePlayButton() {return *playButton;};
         
 
         void initializeButtons();
