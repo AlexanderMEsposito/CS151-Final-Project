@@ -8,7 +8,7 @@
 Enemy::Enemy(const sf::Vector2f& spawnpoint, GameContext& context): pos(spawnpoint), ctx(context)
 {
     setRadius(data.radius);
-    healthBar.setSize(70, 8);
+    healthBar.setSize(data.radius * 1.4, 0.16*data.radius);
     // temp_shape.setFillColor(sf::Color::Green);
 
     attackTimer.setDuration(data.attackInterval);
@@ -20,6 +20,7 @@ Enemy::Enemy(const sf::Vector2f& spawnpoint, GameContext& context): pos(spawnpoi
 void Enemy::setRadius(float r)
 {
     temp_shape.setRadius(r);
+    healthBar.setSize(data.radius * 1.4, 0.16*data.radius);
     temp_shape.setOrigin(temp_shape.getGeometricCenter());
 }
 
@@ -64,6 +65,7 @@ void Enemy::update(float dt, Player& player)
     healthBar.update(ratio, temp_shape.getPosition());
 
 
+    healthBar.update(ratio, temp_shape.getPosition(), data.radius + 20);
     skeleton.update(pos, moveDir);
 }
 
@@ -291,6 +293,7 @@ void Enemy::collide(Enemy& other)
 }
 bool Enemy::isDead() const{
     if (data.health <= 0) {
+        remove();
         return true;
     } else return false;
 }
@@ -367,5 +370,14 @@ void Enemy::playsound(const std::string& name)
     {
         sfx_timer.restart();
         ctx.assets.playSound(name);
+    }
+}
+
+
+void Enemy::remove() const
+{
+    if (data.boss_ai)
+    {
+        ctx.boss_spawned = false;
     }
 }

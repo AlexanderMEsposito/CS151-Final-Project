@@ -80,6 +80,8 @@ bool Bullet::colliding(const sf::Vector2f& target_pos, float target_radius)
     // Get two deltas
     sf::Vector2f to_target = target_pos - pos;
 
+    if (to_target.lengthSquared() < (target_radius + shape.getRadius()) * (target_radius + shape.getRadius())) return true;
+
     // Use dot product (cosine) to determine the dist the enemy is along the bullet's path
     float dist_colinear = to_target.dot(direction);
 

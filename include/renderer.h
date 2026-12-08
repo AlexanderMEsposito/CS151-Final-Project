@@ -17,6 +17,7 @@ public:
     void close();
 
     bool isOpen() const {return window.isOpen();}
+    bool spacePressed() const {return m_space_pressed;}
 
     // Vector references
     const sf::Vector2f& mouse_pos = m_mouse_pos;
@@ -57,6 +58,8 @@ private:
 
         // Mouse location
     sf::Vector2f m_mouse_pos;
+
+    bool m_space_pressed{false};
 
         // The point to compare to when drawing world objects
     sf::Vector2f m_world_reference;

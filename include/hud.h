@@ -11,10 +11,10 @@ class HUD {
         void render(Renderer &window);
     private:
         HealthBar healthBar;
-        sf::Texture bullets{"assets/art/hud/bullets.png"};
+        sf::Texture bullets{"assets/art/hud/ammo.png"};
         sf::Sprite bulletsIcon{bullets};
-        sf::Font Oswald{"assets/fonts/Oswald/Oswald-Medium.ttf"};
-        sf::Text hpStr{Oswald, "-- / --", 50};
-        sf::Text ammoStr{Oswald, "-- / --", 50};
+        sf::Font pixelFont{"assets/fonts/ZombiePixel.ttf"};
+        sf::Text hpStr{pixelFont, "-- / --", 40};
+        sf::Text ammoStr{pixelFont, "-- / --", 40};
 
 };

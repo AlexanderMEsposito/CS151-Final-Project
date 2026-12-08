@@ -15,7 +15,7 @@
 #include <cmath>
 using std::abs;
 
-Player::Player(GameContext& context): weapon(0, context), ctx(context)
+Player::Player(GameContext& context): weapon(4, context), ctx(context)
 {
     playerHealth = 100;
     setRadius(30);

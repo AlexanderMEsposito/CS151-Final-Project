@@ -7,7 +7,7 @@ LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
 
 
 
-OBJS = main.o game.o menuscreen.o player.o weapon.o bullet.o enemy.o timer.o roundManager.o healthbar.o world.o chunk.o hud.o noise.o twister.o object.o renderer.o assetManager.o button.o skeleton.o bone.o animation.o
+OBJS = main.o game.o menuscreen.o player.o weapon.o bullet.o enemy.o timer.o roundManager.o healthbar.o world.o chunk.o hud.o noise.o twister.o object.o renderer.o assetManager.o button.o skeleton.o bone.o animation.o dialogueBox.p
 
 # Header groups: each lists a header plus every header it includes (directly or indirectly)
 PLAYER_H = include/player.h $(WEAPON_H) include/timer.h include/healthbar.h include/renderer.h include/assetManager.h include/animation.h
@@ -58,6 +58,8 @@ chunk.o: src/chunk.cpp include/chunk.h include/noise.h include/constants.h $(GAM
 noise.o: src/noise.cpp include/noise.h
 
 hud.o: src/hud.cpp include/hud.h include/healthbar.h
+
+dialogueBox.o: src/dialogueBox.cpp include/dialogueBox.h include/renderer.h include/constants.h
 
 twister.o: src/twister.cpp include/twister.h
 
