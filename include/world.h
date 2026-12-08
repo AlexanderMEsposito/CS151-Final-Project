@@ -5,7 +5,7 @@
 #include <SFML/Graphics.hpp>
 #include "../include/renderer.h"
 
-#include <map>
+#include <unordered_map>
 
 class Game; // Forward declaration
 
@@ -28,6 +28,7 @@ public:
     void cleanup();
 
     Chunk& access_chunk_at(int row, int column);
+    bool chunk_exists(int row, int column);
 
 private:
 
@@ -44,7 +45,7 @@ private:
     // Radius around the player in which chunks are loaded
     int load_dist = 2;
 
-    std::map<int, std::map<int, Chunk>> chunk_data;
+    std::unordered_map<int, std::unordered_map<int, Chunk>> chunk_data;
 
     // World should know about the Game object (for enemy spawning, etc.)
     Game* game {};

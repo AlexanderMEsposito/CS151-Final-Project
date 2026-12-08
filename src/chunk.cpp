@@ -6,17 +6,19 @@
 #include "../include/game.h"
 #include "../include/twister.h"
 #include "../include/objectTemplates.h"
+#include "../include/world.h"
 
-Chunk::Chunk(int U, int V, Game* owner)
+Chunk::Chunk(int U, int V, Game* owner, World* wrld)
 {
-    initialize(U, V, owner);
+    initialize(U, V, owner, wrld);
 }
 
-Chunk& Chunk::initialize(int U, int V, Game* owner)
+Chunk& Chunk::initialize(int U, int V, Game* owner, World* wrld)
 {
     if (initialized) return *this;
 
     game = owner;
+    world = wrld;
 
     material = owner->getContext().assets.requestTexture("world/grass.png");
 
@@ -41,9 +43,16 @@ Chunk& Chunk::initialize(int U, int V, Game* owner)
 
 void Chunk::render(Renderer& window)
 {
-    display.setPosition(corner_upper_left - window.world_reference);
+    display.setPosition(corner_upper_left - window.world_reference + window.screen_center);
 
     window.draw(display);
+
+
+    if (!has_foreground) return;
+
+    display_fg.setPosition(corner_upper_left - window.world_reference + window.screen_center);
+
+    window.draw(display_fg);
 }
 
 void Chunk::renderObjects(Renderer& window)
@@ -79,6 +88,16 @@ void Chunk::generate()
     //     game->spawnEnemies(randint(2, 8), corner_upper_left, corner_lower_right);
     // }
 
+
+    if (world != 0) check_roads();
+
+    if (road_data != 0) {has_foreground = true;}
+
+    if (has_foreground)
+    {
+        display_fg.setTexture(foreground);
+    }
+
     if (chance(0.5f))
     {
         if (chance(.1f))
@@ -99,6 +118,85 @@ void Chunk::generate()
                 randpoint(corner_upper_left, corner_lower_right), ObjectTemplates::tree, game->getContext()
             );
         }
+    }
+}
+
+
+int hammingweight(uint8_t x)
+{
+    if (x == 0) return 0;
+    if (x == 1) return 1;
+
+    return hammingweight(x / 2) + x % 2;
+}
+
+
+void Chunk::check_roads()
+{
+    // Check four adjacent chunks
+
+    // Up
+    if (world->chunk_exists(u, v - 1))
+    {
+        road_data += world->access_chunk_at(u, v - 1).road_data & 0b0100;
+    }
+    // Down
+    if (world->chunk_exists(u, v + 1))
+    {
+        road_data += world->access_chunk_at(u, v + 1).road_data & 0b0001;
+    }
+    // Left
+    if (world->chunk_exists(u - 1, v))
+    {
+        road_data += world->access_chunk_at(u - 1, v).road_data & 0b0010;
+    }
+    // Right
+    if (world->chunk_exists(u + 1, v))
+    {
+        road_data += world->access_chunk_at(u + 1, v).road_data & 0b1000;
+    }
+    
+    // Potentially add new road data
+    if (chance(.2f))
+    {
+        road_data += 1 << randint(0, 3);
+    }
+
+    int road_type = hammingweight(road_data);
+
+    // Ensure no road that does not lead somewhere
+    if (road_type == 1)
+    {
+        int i = 1 << randint(0, 3);
+
+        while (i == road_data)
+        {
+            i = 1 << randint(0, 3);
+        }
+
+        road_data += i;
+
+        road_type = hammingweight(road_data);
+    }
+
+    // Set texture based on road type
+    if (road_type == 4)
+    {
+        // Plus shape (no rotation, fully symmetric)
+        foreground = game->getContext().assets.requestTexture("world/road/plus.png");
+        return;
+    }
+
+    if (road_type == 3)
+    {
+        // T shape
+        foreground = game->getContext().assets.requestTexture("world/road/tshape.png");
+    }
+
+    if (road_type == 2)
+    {
+        // Could be straight or elbow
+        foreground = game->getContext().assets.requestTexture("world/road/straight.png");
     }
 }
 
