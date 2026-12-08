@@ -44,6 +44,9 @@ public:
 
     void addScreenShake(float amount);
 
+    void setMouseCursorVisible(bool change);
+    sf::Vector2f mapPixelToCoords(sf::Vector2i pixelPos);
+
     unsigned int getWindowSizeX();
     unsigned int getWindowSizeY();
 

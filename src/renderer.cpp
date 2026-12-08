@@ -3,19 +3,15 @@
 #include "../include/twister.h"
 
 
-
-
 Renderer::Renderer(): 
 window(
     sf::VideoMode({
         static_cast<unsigned>(Constants::WINDOW_WIDTH), 
         static_cast<unsigned>(Constants::WINDOW_HEIGHT)
     }), 
-    "Zombie Game 2"
+    "Unfinished Zombie Game 2"
     )
 {
-
-
 
     m_screen_center = {Constants::WINDOW_WIDTH / 2, Constants::WINDOW_HEIGHT / 2};
     window.setKeyRepeatEnabled(false);
@@ -57,7 +53,13 @@ void Renderer::close()
     window.close();
 }
 
+void Renderer::setMouseCursorVisible(bool change) {
+    window.setMouseCursorVisible(change);
+}
 
+sf::Vector2f Renderer::mapPixelToCoords(sf::Vector2i pixelPos) {
+    window.mapPixelToCoords(pixelPos);
+}
 
 // Transform
 void Renderer::setPosition(const sf::Vector2i& pos)

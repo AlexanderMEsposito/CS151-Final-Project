@@ -21,7 +21,8 @@ HUD::HUD() {
 }
 void HUD::update(float health, float maxHealth, int ammo, int maxAmmo) {
     float ratio = health / maxHealth;
-    healthBar.update(ratio, {130, 900});
+    healthBar.setPosition({90,950});
+    healthBar.updateHealth(ratio);
 
     std::string temp;
     temp = std::to_string(static_cast<int>(health));
