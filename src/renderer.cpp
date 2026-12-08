@@ -46,7 +46,13 @@ void Renderer::close()
     window.close();
 }
 
+void Renderer::setMouseCursorVisible(bool change) {
+    window.setMouseCursorVisible(change);
+}
 
+sf::Vector2f Renderer::mapPixelToCoords(sf::Vector2i pixelPos) {
+    window.mapPixelToCoords(pixelPos);
+}
 
 // Transform
 void Renderer::setPosition(const sf::Vector2i& pos)
