@@ -12,6 +12,7 @@
 #include "../include/screen.h"
 #include "../include/button.h"
 #include "../include/renderer.h"
+#include "../include/constants.h"
 
 
 class MenuScreen: public Screen {

@@ -64,6 +64,7 @@ void Game::loadAssets()
 
 
     gameover->setBackgroundTexture(*(assets.requestTexture("menu/GameOver.png")));
+    
 
 
 

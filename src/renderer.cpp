@@ -3,15 +3,19 @@
 #include "../include/twister.h"
 
 
+
+
 Renderer::Renderer(): 
 window(
     sf::VideoMode({
         static_cast<unsigned>(Constants::WINDOW_WIDTH), 
         static_cast<unsigned>(Constants::WINDOW_HEIGHT)
     }), 
-    "Unfinished Zombie Game 2"
+    "Zombie Game 2"
     )
 {
+
+
 
     m_screen_center = {Constants::WINDOW_WIDTH / 2, Constants::WINDOW_HEIGHT / 2};
 
