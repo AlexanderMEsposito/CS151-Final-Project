@@ -63,6 +63,9 @@ class Enemy {
             CIRCLING
         };
 
+
+        void playsound(const std::string& name);
+
         // ------------------------
         // Rendering
 
@@ -108,6 +111,7 @@ class Enemy {
         HealthBar healthBar;
 
         Timer attackTimer;
+        Timer sfx_timer {.5f};
 
         // Animation
         Skeleton skeleton;
