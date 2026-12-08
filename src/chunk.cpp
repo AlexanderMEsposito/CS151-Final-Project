@@ -8,6 +8,8 @@
 #include "../include/objectTemplates.h"
 #include "../include/world.h"
 
+#include <iostream>
+
 Chunk::Chunk(int U, int V, Game* owner, World* wrld)
 {
     initialize(U, V, owner, wrld);
@@ -96,6 +98,7 @@ void Chunk::generate()
     if (has_foreground)
     {
         display_fg.setTexture(foreground);
+        std::cout << "setting fg texture\n";
     }
 
     if (chance(0.5f))

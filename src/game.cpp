@@ -30,11 +30,16 @@ Game::Game()
     //Setup cursor
     // Hide the default OS cursor
     window.setMouseCursorVisible(true);
+    // crosshair.png is 17x17, so 8.5 is its center
+    cursorSprite.setOrigin({8.5f, 8.5f});
+    cursorSprite.setScale({4.f, 4.f});
 
     window.setPosition({50, 50});
     window.setFramerateLimit(120);
 
 
+    pixelFont.setSmooth(false);
+    round_text.setFillColor(sf::Color(230, 226, 211));
     round_text.setPosition({0.f, 100.f});
     text_vel.setPosition({0, 200});
 
@@ -47,9 +52,9 @@ Game::Game()
 
 
     loadAssets();
-
-    enemies.emplace_back(sf::Vector2f(100.f, 200.f), context);
-    enemies.back().setData(EnemyTypes::drone);
+    
+    //TEST DIALOGUE BOX
+    dialogueBox.start({"You might be wondering what I'm doing here.", "AI took all of our jobs.", "Then they poisoned us with a virus and built mega robot spider freaks to kill us.", "We have to fight back."});
 
 }
 
@@ -125,6 +130,13 @@ void Game::handleInput() {
 
     MenuRun(*menu, menuOn);
 
+    if(dialogueBox.isActive()) {
+        if(window.spacePressed() == true) {
+            dialogueBox.advance();
+        }
+        return;
+    }
+
     // Handle input on player
     player.handleInput(window.mouse_pos, dt);
 }
@@ -147,6 +159,11 @@ void Game::update() {
     window.setMouseCursorVisible(false);
     // Get time between frames
     dt = clock.restart().asSeconds();
+
+    if(dialogueBox.isActive()) {
+        dialogueBox.update(dt);
+        return;
+    }
 
     playerDeath();
 
@@ -217,7 +234,16 @@ void Game::spawnEnemies(int quantity, const sf::Vector2f& bound_a, const sf::Vec
                 }
                 else
                 {
-                    enemies.back().setData(EnemyTypes::drone);
+                    if (roundManager.getRoundNumber() > 2 && !context.boss_spawned)
+                    {
+                        enemies.back().setData(EnemyTypes::drone);
+                        context.boss_spawned = true;
+                    }
+                    else
+                    {
+                        enemies.back().setData(EnemyTypes::strong);
+                    }
+                    
                 }
             }
         }
@@ -227,10 +253,6 @@ void Game::spawnEnemies(int quantity, const sf::Vector2f& bound_a, const sf::Vec
     }
 
 }
-
-
-
-
 
 
 
@@ -352,6 +374,7 @@ void Game::render() {
 
     window.update(player.getPos());
     
+    //DONT DELETE THESE LINES
     //sf::Vector2i pixelPos = window.mouse_pos;
     //sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
     cursorSprite.setPosition(window.mouse_pos);
@@ -370,8 +393,15 @@ void Game::render() {
     drawBullets();
 
     drawEnemies();
-    hud.render(window);
+
+    //If no dialogue active, then draw HUD
+    if (!dialogueBox.isActive()) {
+        hud.render(window);
+    }
+    
     window.draw(cursorSprite);
+
+    dialogueBox.render(window);
 
     // THEN DISPLAY
     window.display();

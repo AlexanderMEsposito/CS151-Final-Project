@@ -59,7 +59,7 @@ noise.o: src/noise.cpp include/noise.h
 
 hud.o: src/hud.cpp include/hud.h include/healthbar.h
 
-dialogueBox.o: src/dialogueBox.cpp include/dialogueBox.h include/renderer.h
+dialogueBox.o: src/dialogueBox.cpp include/dialogueBox.h include/renderer.h include/constants.h
 
 twister.o: src/twister.cpp include/twister.h
 

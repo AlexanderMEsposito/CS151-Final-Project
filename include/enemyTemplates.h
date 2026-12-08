@@ -33,10 +33,14 @@ namespace EnemyTypes
         .boss_ai = true
     };
 
-    constexpr EnemyData all[] = {
-        normal,     // type 0
-        injured,    // type 1
-        sprinter    // type 2
+    constexpr EnemyData strong
+    {
+        .health = 200.f,
+        .speed = 200.f,
+        .acceleration = 5.f,
+        .level = 2,
+        .damage = 50.f,
+        .radius = 30.f
     };
 };
 

@@ -14,18 +14,25 @@ window(
 {
 
     m_screen_center = {Constants::WINDOW_WIDTH / 2, Constants::WINDOW_HEIGHT / 2};
+    window.setKeyRepeatEnabled(false);
 
 }
 
 
 void Renderer::handleInput()
 {
+    m_space_pressed = false;
     // Process events
     while (const std::optional event = window.pollEvent())
     {
         // Close window: exit
         if (event->is<sf::Event::Closed>()) {
             window.close();
+        }
+        if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
+            if (key->code == sf::Keyboard::Key::Space) {
+                m_space_pressed = true;
+            }
         }
     }
 
