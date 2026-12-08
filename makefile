@@ -7,7 +7,7 @@ LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
 
 
 
-OBJS = main.o game.o menuscreen.o player.o weapon.o bullet.o enemy.o timer.o roundManager.o healthbar.o world.o chunk.o hud.o noise.o twister.o object.o renderer.o assetManager.o button.o skeleton.o bone.o animation.o dialogueBox.o
+OBJS = main.o game.o menuscreen.o player.o weapon.o bullet.o enemy.o timer.o roundManager.o healthbar.o world.o chunk.o hud.o noise.o twister.o object.o renderer.o assetManager.o button.o skeleton.o bone.o animation.o
 
 # Header groups: each lists a header plus every header it includes (directly or indirectly)
 PLAYER_H = include/player.h $(WEAPON_H) include/timer.h include/healthbar.h include/renderer.h include/assetManager.h include/animation.h
@@ -16,7 +16,7 @@ OBJECT_H = include/object.h include/objectData.h include/objectTemplates.h inclu
 
 SKELETON_H = include/skeleton.h include/bone.h include/skeletonTemplates.h
 ENEMY_H  = include/enemy.h include/enemyData.h include/enemyTemplates.h $(PLAYER_H) include/renderer.h $(SKELETON_H)
-GAME_H   = include/game.h $(ENEMY_H) include/menuscreen.h include/screen.h include/constants.h include/world.h include/hud.h include/twister.h include/bullet.h include/roundManager.h include/button.h include/dialogueBox.h
+GAME_H   = include/game.h $(ENEMY_H) include/menuscreen.h include/screen.h include/constants.h include/world.h include/hud.h include/twister.h include/bullet.h include/roundManager.h include/button.h
 
 
 %.o:
@@ -58,8 +58,6 @@ chunk.o: src/chunk.cpp include/chunk.h include/noise.h include/constants.h $(GAM
 noise.o: src/noise.cpp include/noise.h
 
 hud.o: src/hud.cpp include/hud.h include/healthbar.h
-
-dialogueBox.o: src/dialogueBox.cpp include/dialogueBox.h include/renderer.h
 
 twister.o: src/twister.cpp include/twister.h
 

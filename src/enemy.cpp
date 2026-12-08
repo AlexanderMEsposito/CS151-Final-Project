@@ -46,9 +46,12 @@ void Enemy::update(float dt, Player& player)
 {
 
     ai(dt, player);
+
     friction(dt);
+
     changeDirection();
     
+
     //clampSpeed();
 
     pos += vel * dt;
@@ -58,8 +61,9 @@ void Enemy::update(float dt, Player& player)
 
     temp_shape.setPosition(pos - ctx.window.world_reference + screen_center);
     float ratio = data.health / maxHealth;
+    healthBar.update(ratio, temp_shape.getPosition());
 
-    healthBar.update(ratio, temp_shape.getPosition(), 60);
+
     skeleton.update(pos, moveDir);
 }
 
