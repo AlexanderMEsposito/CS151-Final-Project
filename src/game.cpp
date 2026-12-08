@@ -14,6 +14,7 @@
 #include "../include/player.h"
 #include "../include/enemyTemplates.h"
 #include "../include/twister.h"
+#include "../include/dialogueBox.h"
 
 
 #include <algorithm>
@@ -25,11 +26,16 @@
 
 Game::Game()
 {
+
+    //Setup cursor
+    // Hide the default OS cursor
+    window.setMouseCursorVisible(true);
+
     window.setPosition({50, 50});
     window.setFramerateLimit(120);
 
 
-    test_text.setPosition({0.f, 100.f});
+    round_text.setPosition({0.f, 100.f});
     text_vel.setPosition({0, 200});
 
     menu = new MenuScreen(window);
@@ -137,6 +143,8 @@ bool Game::running() const
 // ------------------------ ------------------------ ------------------------ ------------------------
 
 void Game::update() {
+    //hides OS cursor while in game (could be put somewhere else i just dont know where and am too lazy thanks)
+    window.setMouseCursorVisible(false);
     // Get time between frames
     dt = clock.restart().asSeconds();
 
@@ -300,14 +308,14 @@ void Game::updateTestUI()
 {
     if (roundManager.isIntermission())
     {
-        test_text.setString(
+        round_text.setString(
             "Next round: " + std::to_string(roundManager.getRoundNumber() + 1) +
             " in " + std::to_string(roundManager.getIntermissionSecondsRemaining()) + "s"
         );
     }
     else
     {
-        test_text.setString(
+        round_text.setString(
             "Round: " + std::to_string(roundManager.getRoundNumber()) +
             " | Alive: " + std::to_string(enemies.size()) +
             " | To spawn: " + std::to_string(roundManager.getRemainingToSpawn())
@@ -343,6 +351,10 @@ void Game::render() {
     window.clear(sf::Color::Black);
 
     window.update(player.getPos());
+    
+    //sf::Vector2i pixelPos = window.mouse_pos;
+    //sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
+    cursorSprite.setPosition(window.mouse_pos);
 
     window.prepareDraw();
 
@@ -351,7 +363,7 @@ void Game::render() {
     world.renderObjects(window);
 
     // THEN DRAW
-    window.draw(test_text);
+    window.draw(round_text);
     window.draw(text_vel);
     player.render(window);
     
@@ -359,8 +371,8 @@ void Game::render() {
 
     drawEnemies();
     hud.render(window);
-    
-    
+    window.draw(cursorSprite);
+
     // THEN DISPLAY
     window.display();
 }
