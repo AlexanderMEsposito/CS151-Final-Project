@@ -92,6 +92,8 @@ class Enemy {
         void damage(float amt) {data.health -= amt;}
 
         void point_to(const sf::Vector2f& loc);
+
+        void remove() const;
         
     private:
         // Motion

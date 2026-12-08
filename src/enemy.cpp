@@ -287,6 +287,7 @@ void Enemy::collide(Enemy& other)
 }
 bool Enemy::isDead() const{
     if (data.health <= 0) {
+        remove();
         return true;
     } else return false;
 }
@@ -363,5 +364,14 @@ void Enemy::playsound(const std::string& name)
     {
         sfx_timer.restart();
         ctx.assets.playSound(name);
+    }
+}
+
+
+void Enemy::remove() const
+{
+    if (data.boss_ai)
+    {
+        ctx.boss_spawned = false;
     }
 }
