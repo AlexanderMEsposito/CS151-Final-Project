@@ -111,14 +111,14 @@ class Game {
         
         sf::Clock clock;
 
-        DialogueBox dialogueBox{{200, 50}, {400, 400}, sf::Color::White};
+        DialogueBox dialogueBox{};
 
         //ANIMATION [game owns the zombie animation instead of the enemy object so we do not have a ton of copies of frames per zombie]
         Animation zombieRun;
         // Animation zombieAttack
 
         // Load texture and setup sprite
-        sf::Texture cursorTexture{"assets/art/hud/focus.png"};
+        sf::Texture cursorTexture{"assets/art/hud/crosshair.png"};
         sf::Sprite cursorSprite{cursorTexture};
 
         float dt;
@@ -142,7 +142,7 @@ class Game {
 
         // Assets, these are likely to move somewhere else
         const sf::Font CaveatBrush {"assets/fonts/CaveatBrush-Regular.ttf"};
-        const sf::Font OswaldBold {"assets/fonts/Oswald/Oswald-Bold.ttf"};
+        sf::Font pixelFont {"assets/fonts/ZombiePixel.ttf"};
 
         // SFX
         std::string sfx_bullet_hit = "juicy-bullet-impact.mp3";
@@ -158,6 +158,6 @@ class Game {
         // Temp test ui
         //RIP TEST FONT YOU SERVED WELL
         //sf::Text test_text {CaveatBrush, "Hey this is CaveatBrush", 50};
-        sf::Text round_text {OswaldBold, "RoundRoundRound", 50};
+        sf::Text round_text {pixelFont, "RoundRoundRound", 40};
         sf::Text text_vel {CaveatBrush, "---", 30};
 };
