@@ -85,6 +85,11 @@ void Skeleton::quadrupedal_handling()
         {
             // The foot no longer needs to move
             foot.moving = false;
+            // Play step sound
+            if (context != 0)
+            {
+                context->assets.playSound("drone/steps/");
+            }
         }
 
         if (foot.moving)
@@ -128,6 +133,9 @@ void Skeleton::draw(Renderer& window)
 
 void Skeleton::load(GameContext& ctx)
 {
+
+    context = &ctx;
+
     for (Bone& b : bones)
     {
         b.load(ctx);

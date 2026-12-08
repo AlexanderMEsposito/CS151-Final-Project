@@ -46,12 +46,9 @@ void Enemy::update(float dt, Player& player)
 {
 
     ai(dt, player);
-
     friction(dt);
-
     changeDirection();
     
-
     //clampSpeed();
 
     pos += vel * dt;
@@ -61,9 +58,8 @@ void Enemy::update(float dt, Player& player)
 
     temp_shape.setPosition(pos - ctx.window.world_reference + screen_center);
     float ratio = data.health / maxHealth;
-    healthBar.update(ratio, temp_shape.getPosition());
 
-
+    healthBar.update(ratio, temp_shape.getPosition(), 60);
     skeleton.update(pos, moveDir);
 }
 
@@ -167,6 +163,7 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
         {
             ai_mode = AI::CIRCLING;
             target = randpoint(player.getPos() - sf::Vector2(800.f, 800.f), player.getPos() + sf::Vector2(800.f, 800.f));
+            playsound("drone/think.mp3");
         }
 
         return true;
@@ -174,9 +171,12 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
 
     if (ai_mode == AI::CIRCLING)
     {
+        
+
         if (chance(dt))
         {
             ai_mode = AI::WAITING;
+            playsound("drone/warn.mp3");
         }
 
         return true;
@@ -199,6 +199,7 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
             else
             {
                 ai_mode = AI::CHARGING;
+                data.speed_sq = 160000.f;
             }
 
         }
@@ -220,6 +221,7 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
         if (chance(dt * .2))
         {
             ai_mode = AI::SEARCHING;
+            playsound("drone/beep.mp3");
         }
 
         return false;
@@ -234,6 +236,7 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
         // Fire once
         weapon2.fire_npc(pos, moveDir, 300.f);
         ai_mode = AI::SEARCHING;
+        playsound("drone/beep.mp3");
 
         return false;
     }
@@ -246,6 +249,8 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
         if (chance(dt * .2))
         {
             ai_mode = AI::SEARCHING;
+            data.speed_sq = data.speed * data.speed;
+            playsound("drone/beep.mp3");
         }
         return true;
     }
@@ -349,4 +354,14 @@ void Enemy::changeDirection()
     }
 
 
+}
+
+
+void Enemy::playsound(const std::string& name)
+{
+    if (sfx_timer.done())
+    {
+        sfx_timer.restart();
+        ctx.assets.playSound(name);
+    }
 }
