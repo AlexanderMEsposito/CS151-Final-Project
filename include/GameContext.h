@@ -12,6 +12,8 @@ struct GameContext
     AssetManager& assets;
     Renderer& window;
     std::list<Enemy>& enemies;
+
+    bool boss_spawned = false;
     
 };
 
