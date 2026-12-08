@@ -161,6 +161,8 @@ void Game::update() {
     // Get time between frames
     dt = clock.restart().asSeconds();
 
+    window.setMouseCursorVisible(false);
+
     if(dialogueBox.isActive()) {
         dialogueBox.update(dt);
         return;
@@ -331,14 +333,14 @@ void Game::updateTestUI()
 {
     if (roundManager.isIntermission())
     {
-        test_text.setString(
+        round_text.setString(
             "Next round: " + std::to_string(roundManager.getRoundNumber() + 1) +
             " in " + std::to_string(roundManager.getIntermissionSecondsRemaining()) + "s"
         );
     }
     else
     {
-        test_text.setString(
+        round_text.setString(
             "Round: " + std::to_string(roundManager.getRoundNumber()) +
             " | Alive: " + std::to_string(enemies.size()) +
             " | To spawn: " + std::to_string(roundManager.getRemainingToSpawn())
@@ -387,7 +389,7 @@ void Game::render() {
     world.renderObjects(window);
 
     // THEN DRAW
-    window.draw(test_text);
+    window.draw(round_text);
     window.draw(text_vel);
     player.render(window);
     
@@ -455,6 +457,7 @@ void Game::playerDeath()
     if(player.getPlayerHealth() <=0)
     {
         gameOver = true;
+        window.setMouseCursorVisible(true);
         MenuRun(*gameover, gameOver);
         if(gameover->getPlayState() == Button::state::clicked)
         {

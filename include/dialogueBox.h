@@ -7,6 +7,7 @@
 
 class DialogueBox {
     public:
+        DialogueBox();
         DialogueBox(sf::Vector2f boxSize, sf::Vector2f boxPos, sf::Color boxColor);
         void start(const std::vector<std::string>& v);
         void update(float dt);
