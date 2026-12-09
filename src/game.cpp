@@ -55,6 +55,8 @@ Game::Game()
     //TEST DIALOGUE BOX
     dialogueBox.start({"You might be wondering what I'm doing here.", "AI took all of our jobs.", "Then they poisoned us with a virus and built mega robot spider freaks to kill us.", "We have to fight back."});
 
+    tracker.setTexture(assets.requestTexture("hud/tracker.png"));
+    tracker.setSize({50.f, 50.f});
 
     // enemies.emplace_back(sf::Vector2f(500.0f, 500.0f), context);
     // enemies.back().setData(EnemyTypes::drone);
@@ -226,6 +228,7 @@ void Game::update() {
 
     hud.update(player.getPlayerHealth(), player.getMaxHealth(), player.weapon.getAmmo(), player.weapon.data.magazine_size, player.money);
     //updateTestUI();
+    update_tracker();
 
     cleanup();
 
@@ -378,6 +381,52 @@ void Game::tick_bullets(std::list<Bullet>& bullets)
     bullets.remove_if([](const Bullet& b){ return b.remove; });
 }
 
+
+void Game::update_tracker()
+{
+    if (enemies.empty()) return;
+    
+    enemy_centroid = {0.f, 0.f};
+
+    for (Enemy& e : enemies)
+    {
+        enemy_centroid += e.getPos();
+    }
+
+    enemy_centroid /= float(enemies.size());
+
+    sf::Vector2f tpos = enemy_centroid - window.world_reference + window.screen_center;
+
+    show_tracker = false;
+
+    if (tpos.x > 2 * window.screen_center.x - 100.f)
+    {
+        tpos.x = 2 * window.screen_center.x - 100.f;
+        show_tracker = true;
+    }
+
+    if (tpos.x < 50.f)
+    {
+        tpos.x = 50.f;
+        show_tracker = true;
+    }
+
+    if (tpos.y > 2 * window.screen_center.y - 100.f)
+    {
+        tpos.y = 2 * window.screen_center.y - 100.f;
+        show_tracker = true;
+    }
+
+    if (tpos.y < 50.f)
+    {
+        tpos.y = 50.f;
+        show_tracker = true;
+    }
+
+    tracker.setPosition(tpos);
+
+}
+
 // ------------------------ ------------------------ ------------------------
 
 // ------------------------ ------------------------ ------------------------
@@ -440,6 +489,7 @@ void Game::render() {
     window.draw(cursorSprite);
 
     dialogueBox.render(window);
+    drawTracker();
 
     // THEN DISPLAY
     window.display();
@@ -520,7 +570,7 @@ void Game::reset()
     player.resetHealth();
     
     // refill magazine
-    player.weapon.setType(2);
+    player.weapon.setType(0);
 
     // lose the magnet upgrades and reset the shop
     player.magnetRange = Player::BASE_MAGNET;
@@ -688,4 +738,15 @@ int Game::magnetWeight()
 {
     if (player.magnetRange > 0) return 1;
     return (roundManager.getRoundNumber() <= 3) ? 3 : 2;
+}
+
+
+
+void Game::drawTracker()
+{
+
+    if (!show_tracker) return;
+
+    window.draw(tracker);
+
 }

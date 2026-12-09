@@ -68,6 +68,7 @@ class Game {
         void handleCollisions();
         void cleanup();
         void tick_bullets(std::list<Bullet>& bullets);
+        void update_tracker();
 
         // ------------------------
 
@@ -82,6 +83,8 @@ class Game {
         void drawEnemies();
 
         void drawBullets();
+
+        void drawTracker();
 
         // ------------------------
         // animation
@@ -171,4 +174,8 @@ class Game {
         //sf::Text test_text {CaveatBrush, "Hey this is CaveatBrush", 50};
         //sf::Text round_text {pixelFont, "RoundRoundRound", 40};
         //sf::Text text_vel {CaveatBrush, "---", 30};
+
+        sf::RectangleShape tracker;
+        sf::Vector2f enemy_centroid;
+        bool show_tracker = false;
 };

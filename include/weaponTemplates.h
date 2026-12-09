@@ -75,7 +75,7 @@ namespace WeaponTemplates
         250,                  // magazine size
         250,                  // bullets added per reload
         5.0f,                 // reload time in seconds
-        20.0f,                // screen shake when firing
+        10.0f,                // screen shake when firing
         .bullet_speed = 2400.f, // bullet speed
         .spread = 100.f       // random spread of bullets
     };
