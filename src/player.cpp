@@ -13,6 +13,8 @@
 #include "../include/healthbar.h"
 #include "../include/constants.h"
 #include <algorithm>
+#include <cstdint>
+#include <vector>
 #include <cmath>
 using std::abs;
 
@@ -20,7 +22,8 @@ using std::abs;
 Player::Player(GameContext& context): weapon(0, context), ctx(context)
 {
     playerHealth = MAX_HEALTH;
-    setRadius(30);
+    setRadius(36);
+    playerShape.setScale({DRAW_SCALE, DRAW_SCALE});
 
     vel = {0, 0};
     playerShape.setPosition({(Constants::WINDOW_WIDTH)/2, (Constants::WINDOW_HEIGHT)/2});
@@ -39,6 +42,10 @@ Player::Player(GameContext& context): weapon(0, context), ctx(context)
 
 
     readyAnimations();
+
+    // Give the shape a texture right away. Otherwise it stays a white circle until
+    // handleInput() runs, which doesn't happen while the first dialogue is up.
+    playerShape.setTexture(&idleAnimation.getTexture());
 }
 
 
@@ -70,12 +77,32 @@ void Player::update(float dt) {
     idleAnimation.update(dt);
 
 
-    accel(inputDir); // Accelerate from the player input
-    friction(dt); // Apply friction every update
+    if (dashing)
+    {
+        updateDash(dt);
+    }
+    else
+    {
+        accel(inputDir); // Accelerate from the player input
+        friction(dt); // Apply friction every update
+    }
 
     pos += vel * dt;
 
-    playerShape.setPosition({(Constants::WINDOW_WIDTH)/2 + vel.x / 10, (Constants::WINDOW_HEIGHT)/2 + vel.y / 10});
+    // camera lean: capped at normal max speed so the dash doesn't jerk the screen
+    sf::Vector2f lean = vel;
+    if (lean.lengthSquared() > Constants::MAX_SPEED_SQ)
+    {
+        lean = lean.normalized() * Constants::MAX_SPEED;
+    }
+    playerShape.setPosition({(Constants::WINDOW_WIDTH)/2 + lean.x / 10, (Constants::WINDOW_HEIGHT)/2 + lean.y / 10});
+
+    // fade out the trail
+    for (Ghost& g : trail)
+    {
+        g.life -= dt;
+    }
+    trail.erase(std::remove_if(trail.begin(), trail.end(), [](const Ghost& g) {return g.life <= 0;}), trail.end());
     //updates mag and reloadBar
     weapon.updateMag(dt, reloadBar);
     //update reloadBar position after updated length
@@ -111,7 +138,7 @@ void Player::handleInput(const sf::Vector2f &mousePos, float &dt) {
         inputDir += {-1, 0};
 
         // flip the player left
-        this->playerShape.setScale({-1.f, 1.f});
+        this->playerShape.setScale({-DRAW_SCALE, DRAW_SCALE});
         
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
@@ -119,7 +146,7 @@ void Player::handleInput(const sf::Vector2f &mousePos, float &dt) {
         inputDir += {1, 0};
 
         // flip the player right
-        this->playerShape.setScale({1.f, 1.f});
+        this->playerShape.setScale({DRAW_SCALE, DRAW_SCALE});
  
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::R)) {
@@ -180,6 +207,17 @@ float Player::getPlayerHealth() const{
 }
 void Player::render(Renderer& window)
 {
+    // draw the trail first so it's behind the player
+    for (const Ghost& g : trail)
+    {
+        sf::CircleShape ghost = playerShape;
+        ghost.setPosition(ctx.window.screen_center + g.offset + (g.worldPos - pos));
+        ghost.setScale(g.scale);
+        float fade = g.life / ghostLife;
+        ghost.setFillColor(sf::Color(140, 200, 255, static_cast<std::uint8_t>(150 * fade)));
+        window.draw(ghost);
+    }
+
     window.draw(playerShape);
     if(allowDash == true)
     {
@@ -193,15 +231,15 @@ void Player::damage(float amount)
 {
     playerHealth -= amount;
 
-    if (playerHealth > MAX_HEALTH)
+    if (playerHealth > maxHealth)
     {
-        playerHealth = MAX_HEALTH;
+        playerHealth = maxHealth;
     }
 }
 
 void Player::heal(float amount)
 {
-    playerHealth = std::min(MAX_HEALTH, playerHealth + amount);
+    playerHealth = std::min(maxHealth, playerHealth + amount);
 }
 
 
@@ -279,9 +317,12 @@ void Player::resetHealth()
  */
 void Player::dashUpdate(float& dt)
 {
-    dashTimer += dt;
+    if (!dashing)
+    {
+        dashTimer += dt;
+    }
 
-    if(dashTimer >= dashWait)
+    if(dashTimer >= dashWait && !dashing)
     {
         allowDash = true;
 
@@ -303,15 +344,63 @@ void Player::dashUpdate(float& dt)
 void Player::dash()
 {
 
-    if(allowDash == true)
+    if(allowDash == true && !dashing)
     {
+        // dash the way the player is pressing; if nothing is pressed, the way they're moving;
+        // if they're standing still, the way they're facing
+        if (inputDir.x != 0 || inputDir.y != 0)
+        {
+            dashDir = inputDir.normalized();
+        }
+        else if (vel.lengthSquared() > 1.f)
+        {
+            dashDir = vel.normalized();
+        }
+        else
+        {
+            dashDir = {playerShape.getScale().x < 0 ? -1.f : 1.f, 0.f};
+        }
+
         allowDash = false;
-        // playerShape.setFillColor(sf::Color::Green); just for testing
+        dashing = true;
+        dashTime = 0.0f;
         dashTimer = 0.0f;
-        sf::Vector2f delta = {getVel().x * 1.0f, getVel().y * 1.0f};
-        setVel({getVel() + delta});
+        ghostTimer = 0.0f;
+        dashVel = {0, 0};
     }
 
+}
+
+/**
+ * @brief moves the player during a dash: starts fast and eases down to normal max speed
+ * 
+ */
+void Player::updateDash(float dt)
+{
+    dashTime += dt;
+    float t = std::min(dashTime / dashDuration, 1.f);
+
+    // ease out: fast at the start, slows smoothly to normal top speed
+    float ease = (1.f - t) * (1.f - t);
+    float speed = Constants::MAX_SPEED + (dashSpeed - Constants::MAX_SPEED) * ease;
+
+    // keep any push from enemies or trees that happened since last frame
+    sf::Vector2f push = vel - dashVel;
+    dashVel = dashDir * speed;
+    vel = dashVel + push;
+
+    // leave a ghost behind every few frames
+    ghostTimer -= dt;
+    if (ghostTimer <= 0)
+    {
+        ghostTimer = ghostSpacing;
+        trail.push_back({pos, playerShape.getPosition() - ctx.window.screen_center, playerShape.getScale(), ghostLife});
+    }
+
+    if (t >= 1.f)
+    {
+        dashing = false;
+    }
 }
 
 void Player::increaseMaxHealth(float amount)

@@ -22,6 +22,7 @@ public:
     void check_roads();
     void build_road();
     void check_house();
+    void try_spawn_merchant();
 
     // Render functions
     void render(Renderer& window);
@@ -60,6 +61,10 @@ private:
     bool road_r {false};
     bool road_u {false};
     bool road_d {false};
+
+    // Merchant stall in this chunk (null if there isn't one)
+    Object* merchant {};
+    bool straight_road() const;
 
     // Generation Data
     int biome {0};

@@ -73,6 +73,12 @@ class Game {
 
         void render();
         void applyUpgrade(UpgradeType type);
+        bool canGetNewGun();
+        int magnetWeight();
+
+        // Press E near the vulcan or the merchant
+        void interact(Object& target);
+        void drawInteractPrompt();
         void drawEnemies();
 
         void drawBullets();
@@ -114,6 +120,11 @@ class Game {
 
         DialogueBox dialogueBox{};
         UpgradeScreen upgradeScreen{getContext()};
+
+        // The object the player is close enough to press E on (nullptr if none)
+        Object* interactTarget {nullptr};
+        int shopPrice {8}; // goes up each time you buy something
+        int droneRound {0}; // last round a drone was spawned in
 
         //ANIMATION [game owns the zombie animation instead of the enemy object so we do not have a ton of copies of frames per zombie]
         Animation zombieRun;
@@ -158,6 +169,6 @@ class Game {
         // Temp test ui
         //RIP TEST FONT YOU SERVED WELL
         //sf::Text test_text {CaveatBrush, "Hey this is CaveatBrush", 50};
-        sf::Text round_text {pixelFont, "RoundRoundRound", 40};
-        sf::Text text_vel {CaveatBrush, "---", 30};
+        //sf::Text round_text {pixelFont, "RoundRoundRound", 40};
+        //sf::Text text_vel {CaveatBrush, "---", 30};
 };

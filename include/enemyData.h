@@ -28,7 +28,7 @@ struct EnemyData
     // How long the enemy waits before attacking
     float attackInterval {.8f};
 
-    float radius {20.f};
+    float radius {24.f};
 
     const Skeleton* skeleton {&Skeletons::normal};
 

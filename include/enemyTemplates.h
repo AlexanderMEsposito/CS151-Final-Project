@@ -27,7 +27,7 @@ namespace EnemyTypes
         .speed = 200.f,
         .acceleration = 5.f,
         .level = 2,
-        .radius = 140.f,
+        .radius = 154.f,
         .skeleton = &Skeletons::drone,
         .draw_shape = false,
         .boss_ai = true
@@ -40,7 +40,7 @@ namespace EnemyTypes
         .acceleration = 5.f,
         .level = 2,
         .damage = 50.f,
-        .radius = 30.f
+        .radius = 36.f
     };
 };
 

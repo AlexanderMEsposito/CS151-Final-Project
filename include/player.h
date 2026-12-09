@@ -10,6 +10,8 @@
 class Player {
     public:
         static constexpr float MAX_HEALTH = 100.f;
+        // How much bigger the player is drawn than its hitbox (to match the merchant pixel size)
+        static constexpr float DRAW_SCALE = 1.4f;
 
         Player(GameContext& context);
         //Setters
@@ -49,6 +51,10 @@ class Player {
 
         int money {};
 
+        // Coins closer than this fly to the player. 0 = no magnet until you get the Magnet card
+        static constexpr float BASE_MAGNET = 0.f;
+        float magnetRange = BASE_MAGNET;
+
 
     private:
         //Vectors
@@ -65,9 +71,31 @@ class Player {
         sf::RectangleShape dashBar;
         sf::Vector2f dashBarOffset;
 
-        float dashTimer = 0.0f;
-        float dashWait = 3.0f;
+        // DASH
+        float dashTimer = 0.0f;     // counts up to dashWait (cooldown)
+        float dashWait = 3.0f;      // seconds between dashes
         bool allowDash = false;
+
+        bool dashing = false;
+        float dashTime = 0.0f;      // how long the current dash has lasted
+        float dashDuration = 0.18f; // how long a dash lasts
+        float dashSpeed = 1700.f;   // speed at the start of a dash
+        sf::Vector2f dashDir;       // direction of the current dash
+        sf::Vector2f dashVel;       // velocity the dash set last frame
+
+        void updateDash(float dt);
+
+        // TRAIL (faded copies of the player left behind while dashing)
+        struct Ghost {
+            sf::Vector2f worldPos;  // where the player was in the world
+            sf::Vector2f offset;    // where the shape was drawn compared to the screen center
+            sf::Vector2f scale;     // so it faces the same way
+            float life;             // seconds left before it disappears
+        };
+        std::vector<Ghost> trail;
+        float ghostTimer = 0.0f;
+        float ghostLife = 0.25f;
+        float ghostSpacing = 0.02f;
 
         // ANIMATION
 

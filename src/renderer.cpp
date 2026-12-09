@@ -22,6 +22,8 @@ window(
 void Renderer::handleInput()
 {
     m_space_pressed = false;
+    m_e_pressed = false;
+    m_escape_pressed = false;
     // Process events
     while (const std::optional event = window.pollEvent())
     {
@@ -33,6 +35,12 @@ void Renderer::handleInput()
         if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
             if (key->code == sf::Keyboard::Key::Space) {
                 m_space_pressed = true;
+            }
+            if (key->code == sf::Keyboard::Key::E) {
+                m_e_pressed = true;
+            }
+            if (key->code == sf::Keyboard::Key::Escape) {
+                m_escape_pressed = true;
             }
         }
     }

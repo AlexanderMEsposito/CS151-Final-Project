@@ -13,12 +13,12 @@ OBJS = $(addprefix $(OBJDIR)/, main.o game.o menuscreen.o player.o weapon.o bull
 
 # Header groups: each lists a header plus every header it includes (directly or indirectly)
 PLAYER_H = include/player.h $(WEAPON_H) include/timer.h include/healthbar.h include/renderer.h include/assetManager.h include/animation.h
-WEAPON_H = include/weapon.h include/weaponData.h include/weaponTemplates.h include/assetManager.h
+WEAPON_H = include/weapon.h include/weaponData.h include/weaponTemplates.h include/assetManager.h include/bullet.h
 OBJECT_H = include/object.h include/objectData.h include/objectTemplates.h include/assetManager.h
 
 SKELETON_H = include/skeleton.h include/bone.h include/skeletonTemplates.h
 ENEMY_H  = include/enemy.h include/enemyData.h include/enemyTemplates.h $(PLAYER_H) include/renderer.h $(SKELETON_H)
-GAME_H   = include/game.h $(ENEMY_H) include/menuscreen.h include/screen.h include/constants.h include/world.h include/hud.h include/twister.h include/bullet.h include/roundManager.h include/button.h include/dialogueBox.h include/upgradeScreen.h include/GameContext.h
+GAME_H   = include/game.h $(ENEMY_H) include/menuscreen.h include/screen.h include/constants.h include/world.h include/hud.h include/twister.h include/bullet.h include/roundManager.h include/button.h include/dialogueBox.h include/upgradeScreen.h include/GameContext.h include/chunk.h $(OBJECT_H)
 
 
 $(OBJDIR)/%.o: | $(OBJDIR)
@@ -67,7 +67,7 @@ $(OBJDIR)/upgradeScreen.o: src/upgradeScreen.cpp include/upgradeScreen.h include
 
 $(OBJDIR)/twister.o: src/twister.cpp include/twister.h
 
-$(OBJDIR)/object.o: src/object.cpp $(OBJECT_H)
+$(OBJDIR)/object.o: src/object.cpp $(OBJECT_H) $(PLAYER_H) include/weaponTemplates.h
 
 $(OBJDIR)/renderer.o: src/renderer.cpp include/renderer.h
 

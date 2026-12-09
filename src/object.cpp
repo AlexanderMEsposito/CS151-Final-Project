@@ -5,6 +5,8 @@
 #include "../include/twister.h"
 #include "../include/weaponTemplates.h"
 
+#include <algorithm>
+
 Object::Object(sf::Vector2f spawnpoint, const ObjectData& Template, GameContext& context): data(Template), pos(spawnpoint), ctx(context)
 {
 
@@ -22,11 +24,29 @@ Object::Object(sf::Vector2f spawnpoint, const ObjectData& Template, GameContext&
     shape.setTexture(texture);
     shape.setOrigin(shape.getGeometricCenter());
 
+    if (data.frames > 1)
+    {
+        anim_offset = randrange(0.0f, data.frames * data.frame_time);
+    }
+
 }
 
 
 void Object::update(Player& player)
 {
+    // Already used up, just waiting to be cleaned out of the list
+    if (removed) return;
+
+    // Seconds since this object last updated (capped, because far away chunks don't update)
+    float dt = std::min(moveClock.restart().asSeconds(), 0.05f);
+
+    // Pickups (coins, mushrooms, the vulcan) have their own, more forgiving check
+    if (data.on_step == 2)
+    {
+        updatePickup(player, dt);
+        return;
+    }
+
     if (data.on_step > 0)
     {
         // Check if player stepping on this object
@@ -36,24 +56,6 @@ void Object::update(Player& player)
             {
                 remove();
                 explode(player);
-            }
-
-            if (data.on_step == 2)
-            {
-                remove();
-                
-                if (data.on_pickup == 0)
-                {
-                    player.damage(-50);
-                }
-                else if (data.on_pickup == 1)
-                {
-                    player.weapon.setData(WeaponTemplates::vulcan);
-                }
-                else if (data.on_pickup == 2)
-                {
-                    player.money += 1;
-                }
             }
         }
 
@@ -75,6 +77,44 @@ void Object::update(Player& player)
 }
 
 
+/**
+ * @brief Pull coins toward the player and pick things up when the player touches them
+ */
+void Object::updatePickup(Player& player, float dt)
+{
+    // Where the player is actually drawn: the sprite leans ahead of getPos() by vel / 10
+    sf::Vector2f target = player.getPos() + player.getVel() * 0.1f + ctx.window.screen_center;
+    sf::Vector2f delta = target - pos;
+    float dist = delta.length();
+
+    // Coins fly toward the player once they're inside the magnet range (faster the closer they get)
+    if (data.on_pickup == 2 && dist > 0 && dist < player.magnetRange)
+    {
+        float speed = 400.f + 1200.f * (1.f - dist / player.magnetRange);
+        pos += (delta / dist) * std::min(speed * dt, dist);
+        dist = (target - pos).length();
+    }
+
+    // Picked up when it touches the edge of the player, not only the exact center
+    float pickupRange = player.playerShape.getRadius() + std::max(data.size.x, data.size.y) / 2.f;
+    if (dist > pickupRange) return;
+
+    remove();
+
+    if (data.on_pickup == 0)
+    {
+        player.damage(-50);
+    }
+    else if (data.on_pickup == 1)
+    {
+        player.weapon.setData(WeaponTemplates::vulcan);
+    }
+    else if (data.on_pickup == 2)
+    {
+        player.money += 1;
+    }
+}
+
 void Object::remove()
 {
     removed = true;
@@ -82,6 +122,16 @@ void Object::remove()
 
 void Object::render(Renderer& window)
 {   
+    // Animated objects: show one frame of the sprite sheet at a time
+    if (data.frames > 1 && texture != 0)
+    {
+        static sf::Clock animClock;
+        int frame = int((animClock.getElapsedTime().asSeconds() + anim_offset) / data.frame_time) % data.frames;
+        int w = int(texture->getSize().x) / data.frames;
+        int h = int(texture->getSize().y);
+        shape.setTextureRect(sf::IntRect({frame * w, 0}, {w, h}));
+    }
+
     shape.setPosition(pos - window.world_reference);
     window.draw(shape);
 }

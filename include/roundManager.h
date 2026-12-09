@@ -14,11 +14,18 @@ public:
 
     void reset();
 
+    // Every 3rd round (3, 6, 9...) has one drone boss
+    bool isDroneRound() const { return roundNumber >= 3 && roundNumber % 3 == 0; }
+
 private:
-    static constexpr int spawnBatchSize {5};
-    static constexpr int maxLivingEnemies {20};
-    static constexpr float spawnIntervalSeconds {10.0f};
-    static constexpr float intermissionDurationSeconds {12.0f};
+    // These all grow as the rounds go up, so later rounds get faster and bigger
+    int batchSize() const;        // zombies per wave
+    float spawnInterval() const;  // seconds between waves
+    int maxAlive() const;         // most zombies alive at once
+    int roundTotal() const;       // zombies in the whole round
+
+    static constexpr float spawnIntervalSeconds {8.0f};
+    static constexpr float intermissionDurationSeconds {10.0f};
 
     int roundNumber {1};
     int remainingToSpawn {10};

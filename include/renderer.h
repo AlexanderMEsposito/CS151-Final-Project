@@ -18,6 +18,8 @@ public:
 
     bool isOpen() const {return window.isOpen();}
     bool spacePressed() const {return m_space_pressed;}
+    bool ePressed() const {return m_e_pressed;}
+    bool escapePressed() const {return m_escape_pressed;}
 
     // Vector references
     const sf::Vector2f& mouse_pos = m_mouse_pos;
@@ -63,6 +65,8 @@ private:
     sf::Vector2f m_mouse_pos;
 
     bool m_space_pressed{false};
+    bool m_e_pressed{false};
+    bool m_escape_pressed{false};
 
         // The point to compare to when drawing world objects
     sf::Vector2f m_world_reference;

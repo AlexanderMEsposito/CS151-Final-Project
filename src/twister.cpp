@@ -1,6 +1,7 @@
 #include "../include/twister.h"
 #include <iostream>
 #include <random>
+#include <algorithm>
 
 unsigned int last = 0;
 int MAX = 0xFFFFFFFF;
@@ -29,7 +30,9 @@ unsigned int twist()
 
 int randint(int min, int max)
 {
-    return int(randomf() * float(max - min)) + min;
+    // + 1 so max can actually come up (the old version never returned max)
+    int value = int(randomf() * float(max - min + 1)) + min;
+    return std::min(value, max); // in case randomf() rounds up to exactly 1.0
 }
 
 
