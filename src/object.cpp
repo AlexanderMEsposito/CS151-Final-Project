@@ -45,6 +45,11 @@ void Object::update(Player& player)
                 if (data.on_pickup == 0)
                 {
                     player.damage(-50);
+
+                    if (chance(.5f))
+                    {
+                        ctx.assets.playSound("jason.mp3");
+                    }
                 }
                 else if (data.on_pickup == 1)
                 {
