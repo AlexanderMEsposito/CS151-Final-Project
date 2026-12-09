@@ -84,6 +84,8 @@ class Game {
 
         void drawBullets();
 
+        void drawTracker();
+
         // ------------------------
         // animation
 
@@ -175,4 +177,5 @@ class Game {
 
         sf::RectangleShape tracker;
         sf::Vector2f enemy_centroid;
+        bool show_tracker = false;
 };
