@@ -299,7 +299,15 @@ void Enemy::collide(Enemy& other)
         sf::Vector2f delta = {1.0f, 0.0f};
 
         if (other.pos != pos)
+        {
             delta = (other.pos - pos).normalized() * (data.radius / 2.0f);
+        }
+        else
+        {
+            // Without moving the enemies apart, they will stick together (velocity isn't enough)
+            pos -= delta;
+            other.pos += delta;
+        }
 
         // Push the two enemies apart
         vel -= delta;
