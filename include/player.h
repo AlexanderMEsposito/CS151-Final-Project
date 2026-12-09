@@ -9,6 +9,8 @@
 
 class Player {
     public:
+        static constexpr float MAX_HEALTH = 100.f;
+
         Player(GameContext& context);
         //Setters
         void setRadius(float r);
@@ -31,6 +33,7 @@ class Player {
         float getPlayerHealth() const;
 
         void resetHealth();
+        void heal(float amount);
 
         void dashUpdate(float &dt);
         void dash();
@@ -48,7 +51,7 @@ class Player {
         sf::Vector2f pos;
         sf::Vector2f inputDir;
         //Double
-        float playerHealth = 100;
+        float playerHealth = MAX_HEALTH;
 
         sf::RectangleShape reloadBar;
         sf::Vector2f reloadBarOffset;
