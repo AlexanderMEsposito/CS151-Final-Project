@@ -16,7 +16,7 @@
 #include <cmath>
 using std::abs;
 
-Player::Player(GameContext& context): weapon(4, context), ctx(context)
+Player::Player(GameContext& context): weapon(0, context), ctx(context)
 {
     playerHealth = MAX_HEALTH;
     setRadius(30);
@@ -262,7 +262,8 @@ void Player::readyAnimations()
 // in the name
 void Player::resetHealth()
 {
-    playerHealth = MAX_HEALTH;
+    maxHealth = 100;
+    playerHealth = maxHealth;
 }
 
 
@@ -305,4 +306,10 @@ void Player::dash()
         setVel({getVel() + delta});
     }
 
+}
+
+void Player::increaseMaxHealth(float amount)
+{
+    maxHealth += amount;
+    playerHealth += amount;
 }

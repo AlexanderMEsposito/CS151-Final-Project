@@ -23,7 +23,7 @@
 #include "animation.h"
 #include "dialogueBox.h"
 #include "world.h"
-
+#include "upgradeScreen.h"
 #include "renderer.h"
 #include "assetManager.h"
 #include "GameContext.h"
@@ -72,7 +72,7 @@ class Game {
         // ------------------------
 
         void render();
-
+        void applyUpgrade(UpgradeType type);
         void drawEnemies();
 
         void drawBullets();
@@ -112,6 +112,7 @@ class Game {
         sf::Clock clock;
 
         DialogueBox dialogueBox{};
+        UpgradeScreen upgradeScreen{getContext()};
 
         //ANIMATION [game owns the zombie animation instead of the enemy object so we do not have a ton of copies of frames per zombie]
         Animation zombieRun;

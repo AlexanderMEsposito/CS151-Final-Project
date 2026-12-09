@@ -14,8 +14,21 @@
 
 Weapon::Weapon(int type, GameContext& context): ctx(context)
 {
+    setType(type);
+}
+
+void Weapon::setType(int newType)
+{
+    type = newType;
     data = WeaponTemplates::all[type];
     ammo = data.magazine_size;
+    isReload = false;
+    burstShotsRemaining = 0;
+    refreshTimers();
+}
+
+void Weapon::refreshTimers()
+{
     fire_timer.setDuration(data.duration);
     cooldownTimer.setDuration(data.cooldown);
     reloadTimer.setDuration(data.reload_time);
@@ -42,7 +55,7 @@ bool Weapon::fire(Player& player, sf::Vector2f mousePos)
         }
         ammo -= 1;
         return true;
-    } else return false;
+    } else reload(); return false;
 
 }
 
