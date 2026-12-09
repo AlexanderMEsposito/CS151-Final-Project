@@ -8,7 +8,6 @@
 #include "../include/objectTemplates.h"
 #include "../include/world.h"
 
-#include <iostream>
 
 Chunk::Chunk(int U, int V, Game* owner, World* wrld)
 {
@@ -35,6 +34,10 @@ Chunk& Chunk::initialize(int U, int V, Game* owner, World* wrld)
 
     display.setSize({Constants::CHUNK_SIZE, Constants::CHUNK_SIZE});
     display.setFillColor({25, uint8_t(75 + 1 * ((u + v) % 2)), 25});
+    display.setOrigin(display.getGeometricCenter());
+
+    display_fg.setSize({Constants::CHUNK_SIZE, Constants::CHUNK_SIZE});
+    display_fg.setOrigin(display_fg.getGeometricCenter());
 
     generate();
 
@@ -93,14 +96,6 @@ void Chunk::generate()
 
     if (world != 0) check_roads();
 
-    if (road_data != 0) {has_foreground = true;}
-
-    if (has_foreground)
-    {
-        display_fg.setTexture(foreground);
-        std::cout << "setting fg texture\n";
-    }
-
     if (chance(0.5f))
     {
         if (chance(.1f))
@@ -136,50 +131,85 @@ int hammingweight(uint8_t x)
 
 void Chunk::check_roads()
 {
+
+
+    // Spawn a road at world center
+    if (u == 0 || v == 0)
+    {
+        road_l = true;
+    }
+
     // Check four adjacent chunks
 
+    bool c_up = world->chunk_exists(u, v - 1);
+    bool c_left = world->chunk_exists(u - 1, v);
+    bool c_right = world->chunk_exists(u + 1, v);
+    bool c_down = world->chunk_exists(u, v + 1);
+
     // Up
-    if (world->chunk_exists(u, v - 1))
+    if (c_up)
     {
-        road_data += world->access_chunk_at(u, v - 1).road_data & 0b0100;
+        road_u = world->access_chunk_at(u, v - 1).road_d;
     }
     // Down
-    if (world->chunk_exists(u, v + 1))
+    if (c_down)
     {
-        road_data += world->access_chunk_at(u, v + 1).road_data & 0b0001;
+        road_d = world->access_chunk_at(u, v + 1).road_u;
     }
     // Left
-    if (world->chunk_exists(u - 1, v))
+    if (c_left)
     {
-        road_data += world->access_chunk_at(u - 1, v).road_data & 0b0010;
+        road_l = world->access_chunk_at(u - 1, v).road_r;
     }
     // Right
-    if (world->chunk_exists(u + 1, v))
+    if (c_right)
     {
-        road_data += world->access_chunk_at(u + 1, v).road_data & 0b1000;
+        road_r = world->access_chunk_at(u + 1, v).road_l;
     }
     
     // Potentially add new road data
-    if (chance(.2f))
+    if (chance(.05f))
     {
-        road_data += 1 << randint(0, 3);
-    }
+        // road_data += 1 << randint(0, 3);
 
-    int road_type = hammingweight(road_data);
-
-    // Ensure no road that does not lead somewhere
-    if (road_type == 1)
-    {
-        int i = 1 << randint(0, 3);
-
-        while (i == road_data)
+        if (chance(.5f))
         {
-            i = 1 << randint(0, 3);
+            road_u = true;
+        }
+        if (chance(.5f))
+        {
+            road_d = true;
+        }
+        if (chance(.5f))
+        {
+            road_r = true;
+        }
+        if (chance(.5f))
+        {
+            road_l = true;
         }
 
-        road_data += i;
+        if (c_up) {world->access_chunk_at(u, v - 1).check_roads();}
+        if (c_down) {world->access_chunk_at(u, v + 1).check_roads();}
+        if (c_right) {world->access_chunk_at(u + 1, v).check_roads();}
+        if (c_left) {world->access_chunk_at(u - 1, v).check_roads();}
+    }
 
-        road_type = hammingweight(road_data);
+    build_road();
+}
+
+void Chunk::build_road()
+{
+    int road_type = road_l + road_r + road_u + road_d; //hammingweight(road_data);
+    
+    if (road_type == 1)
+    {
+        if (road_d) road_u = true;
+        else if (road_u) road_d = true;
+        else if (road_l) road_r = true;
+        else if (road_r) road_l = true;
+
+        road_type = 2;
     }
 
     // Set texture based on road type
@@ -187,19 +217,83 @@ void Chunk::check_roads()
     {
         // Plus shape (no rotation, fully symmetric)
         foreground = game->getContext().assets.requestTexture("world/road/plus.png");
-        return;
     }
 
-    if (road_type == 3)
+    else if (road_type == 3)
     {
         // T shape
         foreground = game->getContext().assets.requestTexture("world/road/tshape.png");
+
+        if (!road_l)
+        {
+            display_fg.setRotation(sf::degrees(90));
+        }
+        else if (!road_r)
+        {
+            display_fg.setRotation(sf::degrees(270));
+        }
+        else if (!road_u)
+        {
+            display_fg.setRotation(sf::degrees(180));
+        }
     }
 
-    if (road_type == 2)
+    else if (road_type == 2)
     {
         // Could be straight or elbow
-        foreground = game->getContext().assets.requestTexture("world/road/straight.png");
+        
+
+        if (road_l && road_r)
+        {
+            // Straight, horizontal
+            foreground = game->getContext().assets.requestTexture("world/road/straight.png");
+            display_fg.setRotation(sf::degrees(90));
+        }
+
+        else if (road_u && road_d)
+        {
+            // Straight, vertical
+            foreground = game->getContext().assets.requestTexture("world/road/straight.png");
+        }
+
+        // Check elbow
+        else if (road_l && road_u)
+        {
+            // Straight, horizontal
+            foreground = game->getContext().assets.requestTexture("world/road/elbow.png");
+        }
+
+        // Check elbow
+        else if (road_r && road_u)
+        {
+            // Straight, horizontal
+            foreground = game->getContext().assets.requestTexture("world/road/elbow.png");
+            display_fg.setRotation(sf::degrees(90));
+        }
+
+        // Check elbow
+        else if (road_r && road_d)
+        {
+            // Straight, horizontal
+            foreground = game->getContext().assets.requestTexture("world/road/elbow.png");
+            display_fg.setRotation(sf::degrees(180));
+        }
+
+        // Check elbow
+        else if (road_l && road_d)
+        {
+            // Straight, horizontal
+            foreground = game->getContext().assets.requestTexture("world/road/elbow.png");
+            display_fg.setRotation(sf::degrees(270));
+        }
+    }
+
+    if (road_type > 0)
+    {
+        has_foreground = true;
+        has_road = true;
+
+        display_fg.setTexture(foreground);
     }
 }
 

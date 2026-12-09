@@ -11,7 +11,7 @@ Chunk& World::access_chunk_at(int row, int column)
 bool World::chunk_exists(int row, int column)
 {
 
-    if (chunk_data.count(row == 0)) return false;
+    if (chunk_data.count(row) == 0) return false;
 
     return chunk_data[row].count(column);
 }

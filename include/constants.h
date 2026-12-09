@@ -29,7 +29,7 @@ namespace Constants {
 
     // ---------------------------------------------
         // WORLD
-        inline constexpr float CHUNK_SIZE = 200;
+        inline constexpr float CHUNK_SIZE = 1000;
 
     // ---------------------------------------------
     // ENEMIES
