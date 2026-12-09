@@ -4,6 +4,7 @@
 #include "bone.h"
 #include "renderer.h"
 #include "timer.h"
+#include "GameContext.h"
 
 
 class Skeleton
