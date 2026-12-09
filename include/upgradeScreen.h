@@ -4,7 +4,7 @@
 #include "assetManager.h"
 #include "GameContext.h"
 
-enum class UpgradeType { Damage, FireRate, Health, Magazine, Reload, NewGun };
+enum class UpgradeType { Damage, FireRate, Health, Magazine, Reload, NewGun, Magnet };
 
 struct Card {
     sf::Sprite mSprite;
@@ -17,7 +17,14 @@ struct Card {
 class UpgradeScreen {
     public:
         UpgradeScreen(GameContext& ctx);
-        void start(bool canGetNewGun);
+        // magnetWeight: how likely the Magnet card is compared to each other card (1 = same).
+        // 10 or more means it's always one of the 3 cards
+        void start(bool canGetNewGun, int magnetWeight = 1);
+        // Same cards, but they cost coins. E or Escape leaves without buying
+        void startShop(int& wallet, int price, bool canGetNewGun, int magnetWeight = 1);
+
+        bool madePick() const {return pickMade;}
+        bool isShop() const {return shopMode;}
         void update(float dt);
 
         bool isActive() const {return active;};
@@ -40,8 +47,19 @@ class UpgradeScreen {
         sf::Text reloadCardText {zombiePixel, "Reload mo bullets mo\nfasta!", 30};
         sf::Text magazineCardText {zombiePixel, "hold mo bullets\nin yo gun!", 30};
         sf::Text gunCardText {zombiePixel, "Get a new gun.", 30};
+        sf::Text magnetCardText {zombiePixel, "Pulls coins\nfrom farther!", 30};
 
         bool mouseReleased = false;
         bool active = false;
+
+        // Shop
+        bool pickMade = false;
+        bool shopMode = false;
+        int* wallet = nullptr;
+        int price = 0;
+        sf::Text shopTitle {zombiePixel, "MERCHANT", 50};
+        sf::Text shopHint {zombiePixel, "Click a card to buy it      E to leave", 30};
+        sf::Text priceTag {zombiePixel, "", 40};
+        sf::Clock brokeFlash; // flashes the prices red when you can't afford it
 
 };

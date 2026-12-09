@@ -337,6 +337,7 @@ void Enemy::collidePlayer(Player& player)
         if (attackTimer.done())
         {
             player.damage(data.damage);
+            ctx.assets.playSound("punch.mp3");
             attackTimer.restart();
         }
     }

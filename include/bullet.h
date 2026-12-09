@@ -10,6 +10,7 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
+#include <vector>
 #include "../include/renderer.h"
 
 class Bullet {
@@ -29,6 +30,11 @@ public:
 
     float damage {1.f};
     bool remove {false};
+
+    // Enemies this bullet can still go through, and the ones it already hit
+    // (so it doesn't hit the same enemy again on the next frame)
+    int pierce {0};
+    std::vector<const void*> alreadyHit;
 
 private:
     sf::CircleShape shape;

@@ -128,6 +128,6 @@ class Enemy {
 
 public:
         // Weapon, if enemy uses one
-        Weapon weapon {4, ctx};
-        Weapon weapon2 {3, ctx};
+        Weapon weapon {5, ctx};  // drone vulcan
+        Weapon weapon2 {6, ctx}; // drone cannon
 };

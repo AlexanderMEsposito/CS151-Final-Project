@@ -28,4 +28,7 @@ struct WeaponData {
 
     float bullet_size {4.f};
 
+    // How many enemies a bullet goes through before it stops (0 = stops at the first one)
+    int pierce {0};
+
 };

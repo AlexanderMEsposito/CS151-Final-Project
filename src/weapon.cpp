@@ -83,6 +83,7 @@ void Weapon::create_bullet(const sf::Vector2f& location, const sf::Vector2f& dir
 
     bullets.emplace_back(location + direction * offset, randnudge(direction * data.bullet_speed, data.spread));
     bullets.back().damage = data.damage;
+    bullets.back().pierce = data.pierce;
     bullets.back().setRadius(data.bullet_size);
     ctx.assets.playSound(sfx_fire, .2f);
 

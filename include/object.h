@@ -29,9 +29,19 @@ public:
 
     ObjectData data;
 
+    const sf::Vector2f& getPos() const {return pos;}
+
 private:
 
     bool removed = false;
+
+    // so objects with the same animation don't all move in sync
+    float anim_offset {0.0f};
+
+    // time between updates, for moving coins toward the player
+    sf::Clock moveClock;
+
+    void updatePickup(Player& player, float dt);
 
     sf::Vector2f pos;
     sf::Vector2f vel;

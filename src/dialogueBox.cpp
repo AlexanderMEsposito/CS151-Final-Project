@@ -1,6 +1,8 @@
 #include "dialogueBox.h"
 #include "constants.h"
 
+#include <algorithm>
+
 DialogueBox::DialogueBox() {
     // White means the texture is drawn in its normal colors
     box.setFillColor(sf::Color::White);
@@ -32,10 +34,27 @@ void DialogueBox::start(const std::vector<std::string>& v) {
     advance();
 }
 
+// Typewriter effect: reveal the line a few letters at a time
 void DialogueBox::update(float dt) {
+    if (!active || showingChars >= line.size()) {
+        return;
+    }
 
+    // Cap dt so a slow first frame (loading) doesn't dump the whole line at once
+    dt = std::min(dt, 0.05f);
+
+    showingChars = std::min(showingChars + charsPerSec * dt, float(line.size()));
+    dialogueText.setString(line.substr(0, static_cast<std::size_t>(showingChars)));
 }
+
 void DialogueBox::advance() {
+    // If the line is still typing, the first press finishes it instead of skipping it
+    if (active && showingChars < line.size()) {
+        showingChars = float(line.size());
+        dialogueText.setString(line);
+        return;
+    }
+
     if (lineQueue.empty()) {
         active = false;
         return;
@@ -43,7 +62,7 @@ void DialogueBox::advance() {
     line = lineQueue.front();
     lineQueue.pop();
     showingChars = 0;
-    dialogueText.setString(line);
+    dialogueText.setString("");
 }
 
 void DialogueBox::render(Renderer &r) {
