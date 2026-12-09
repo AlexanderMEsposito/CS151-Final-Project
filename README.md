@@ -1,4 +1,4 @@
-# Unfinished Zombie Game 2 (Name is still being voted on)
+# Cool Guy versus the Uncool Undead
 
 A top-down zombie survival game written in C++17 with [SFML 3](https://www.sfml-dev.org/), made as our CS151 final project by **The Cool Guys**.
 
