@@ -192,6 +192,11 @@ void Player::render(Renderer& window)
 void Player::damage(float amount)
 {
     playerHealth -= amount;
+
+    if (playerHealth > MAX_HEALTH)
+    {
+        playerHealth = MAX_HEALTH;
+    }
 }
 
 void Player::heal(float amount)
