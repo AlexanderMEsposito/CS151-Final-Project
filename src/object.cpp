@@ -50,6 +50,10 @@ void Object::update(Player& player)
                 {
                     player.weapon.setData(WeaponTemplates::vulcan);
                 }
+                else if (data.on_pickup == 2)
+                {
+                    player.money += 1;
+                }
             }
         }
 
