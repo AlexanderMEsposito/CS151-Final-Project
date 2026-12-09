@@ -8,7 +8,7 @@ namespace ObjectTemplates
 
     constexpr ObjectData tree {
         {200.0f, 200.0f},
-        "objects/tree.png",
+        "tree",
         0
     };
 
