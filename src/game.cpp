@@ -56,8 +56,8 @@ Game::Game()
     dialogueBox.start({"You might be wondering what I'm doing here.", "AI took all of our jobs.", "Then they poisoned us with a virus and built mega robot spider freaks to kill us.", "We have to fight back."});
 
 
-    // enemies.emplace_back(sf::Vector2f(500.0f, 500.0f), context);
-    // enemies.back().setData(EnemyTypes::drone);
+    enemies.emplace_back(sf::Vector2f(500.0f, 500.0f), context);
+    enemies.back().setData(EnemyTypes::drone);
 }
 
 // ------------------------ ------------------------ ------------------------ ------------------------
@@ -264,7 +264,7 @@ void Game::spawnEnemies(int quantity, const sf::Vector2f& bound_a, const sf::Vec
                 }
                 else
                 {
-                    if (roundManager.getRoundNumber() > 2 && !context.boss_spawned)
+                    if (roundManager.getRoundNumber() > 5 && !context.boss_spawned)
                     {
                         enemies.back().setData(EnemyTypes::drone);
                         context.boss_spawned = true;
