@@ -55,6 +55,8 @@ Game::Game()
     //TEST DIALOGUE BOX
     dialogueBox.start({"You might be wondering what I'm doing here.", "AI took all of our jobs.", "Then they poisoned us with a virus and built mega robot spider freaks to kill us.", "We have to fight back."});
 
+    tracker.setTexture("tracker.png");
+    tracker.setSize({20.f, 20.f});
 
     // enemies.emplace_back(sf::Vector2f(500.0f, 500.0f), context);
     // enemies.back().setData(EnemyTypes::drone);
@@ -376,6 +378,24 @@ void Game::tick_bullets(std::list<Bullet>& bullets)
     }
 
     bullets.remove_if([](const Bullet& b){ return b.remove; });
+}
+
+
+void Game::update_tracker()
+{
+    // if (enemies.empty()) return;
+    
+    // enemy_centroid = {0.f, 0.f};
+
+    // for (Enemy& e : enemies)
+    // {
+    //     enemy_centroid += e.getPos();
+    // }
+
+    // enemy_centroid /= enemies.size();
+
+    // // if (enemy_centroid.x > player.getPos().x && enemy_centroid.y > player.getPos().y &&
+    // //     enemy_centroid.x < player.getPos().x + Cnstants::win && enemy_centroid.x > player.getPos().x)
 }
 
 // ------------------------ ------------------------ ------------------------
