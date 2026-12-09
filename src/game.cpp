@@ -196,7 +196,7 @@ void Game::update() {
     const int spawnCount = roundManager.update(static_cast<int>(enemies.size()));
     if (!isIntermission && roundManager.isIntermission()) {
         player.weapon.firing = false;
-        player.heal(Player::MAX_HEALTH * 0.10f);
+        player.heal(player.getPlayerHealth() * 0.20f);
         //IF ROUND NUMBER IS 1 GREATER THAN WEAPON TYPE NUMBER THEN THE NEXT WEAPON CARD HAS CHANCE TO SHOW
         upgradeScreen.start(roundManager.getRoundNumber() > (player.weapon.getType()));
         //upgradeScreen.start(player.weapon.getType() != 4);
