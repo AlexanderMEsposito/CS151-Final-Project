@@ -12,7 +12,7 @@ Object::Object(sf::Vector2f spawnpoint, const ObjectData& Template, GameContext&
 
     if (tex_str == "tree")
     {
-        tex_str = "objects/trees/tree" + std::to_string(randint(1, 12)) + ".png";
+        tex_str = "trees/tree" + std::to_string(randint(1, 12)) + ".png";
     }
 
     texture = ctx.assets.requestTexture(tex_str);
