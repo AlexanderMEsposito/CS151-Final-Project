@@ -97,9 +97,7 @@ Shared tuning values (window size, player speed, acceleration, friction, enemy s
 - [x] Hit detection: projectile hitboxes damage zombies they hit
 
 ## To do
-- [ ] Screen system: menu → gameplay → game over (using `Screen`)
 - [ ] Move menu and game music into their screens
-- [ ] Replace placeholder circles with art
 - [ ] Multiple weapons (handgun, rifle, shotgun, knife) / Weapon wheel / Hotbar
 - [ ] Sound design
 
