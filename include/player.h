@@ -31,7 +31,9 @@ class Player {
         float getPlayerHealth() const;
 
         void resetHealth();
-
+        void increaseMaxHealth(float amount);
+        float getMaxHealth() const {return maxHealth;}
+        
         void dashUpdate(float &dt);
         void dash();
 
@@ -49,6 +51,7 @@ class Player {
         sf::Vector2f inputDir;
         //Double
         float playerHealth = 100;
+        float maxHealth = 100;
 
         sf::RectangleShape reloadBar;
         sf::Vector2f reloadBarOffset;

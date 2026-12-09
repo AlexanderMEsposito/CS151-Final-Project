@@ -14,7 +14,7 @@
 #include "../include/player.h"
 #include "../include/enemyTemplates.h"
 #include "../include/twister.h"
-
+#include "upgradeScreen.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -139,6 +139,9 @@ void Game::handleInput() {
         }
         return;
     }
+    if(upgradeScreen.isActive()) {
+        return;
+    }
 
     // Handle input on player
     player.handleInput(window.mouse_pos, dt);
@@ -167,7 +170,14 @@ void Game::update() {
         dialogueBox.update(dt);
         return;
     }
-
+    if(upgradeScreen.isActive()) {
+    upgradeScreen.update(dt);
+    // only runs on the frame a card gets picked
+    if (!upgradeScreen.isActive()) {
+        applyUpgrade(upgradeScreen.getPicked());
+    }
+    return;
+}
     playerDeath();
 
     zombieRun.update(dt);
@@ -182,13 +192,20 @@ void Game::update() {
     world.update(player);
 
     updateEnemies();
+    bool isIntermission = roundManager.isIntermission();
     const int spawnCount = roundManager.update(static_cast<int>(enemies.size()));
+    if (!isIntermission && roundManager.isIntermission()) {
+        player.weapon.firing = false;
+        //IF ROUND NUMBER IS 1 GREATER THAN WEAPON TYPE NUMBER THEN THE NEXT WEAPON CARD HAS CHANCE TO SHOW
+        upgradeScreen.start(roundManager.getRoundNumber() > (player.weapon.getType()));
+        //upgradeScreen.start(player.weapon.getType() != 4);
+    }
     if (spawnCount > 0)
     {
         spawnEnemies(spawnCount, {0, 0}, {Constants::CHUNK_SIZE, Constants::CHUNK_SIZE});
     }
 
-    hud.update(player.getPlayerHealth(), 100.f, player.weapon.getAmmo(), player.weapon.data.magazine_size);
+    hud.update(player.getPlayerHealth(), player.getMaxHealth(), player.weapon.getAmmo(), player.weapon.data.magazine_size);
     updateTestUI();
 
     cleanup();
@@ -401,7 +418,7 @@ void Game::render() {
     if (!dialogueBox.isActive()) {
         hud.render(window);
     }
-    
+    upgradeScreen.render(window);
     window.draw(cursorSprite);
 
     dialogueBox.render(window);
@@ -484,7 +501,7 @@ void Game::reset()
     player.resetHealth();
     
     // refill magazine
-    player.weapon.fillAmmo();
+    player.weapon.setType(2);
     
     // empty out enemies
     enemies.clear();
@@ -494,4 +511,36 @@ void Game::reset()
 
 
     
+}
+
+void Game::applyUpgrade(UpgradeType type)
+{
+    WeaponData& gun = player.weapon.data;
+
+    switch (type) {
+        case UpgradeType::Damage:
+            gun.damage *= 1.25f;
+            break;
+        case UpgradeType::FireRate:
+            gun.cooldown *= 0.8f;
+            if (gun.burst_size > 1) {
+                gun.burst_size += 1;
+            }
+            break;
+        case UpgradeType::Health:
+            player.increaseMaxHealth(25);
+            break;
+        case UpgradeType::Magazine:
+            gun.magazine_size += std::max(1, gun.magazine_size / 2);
+            gun.reload_amount = gun.magazine_size;
+            player.weapon.fillAmmo();
+            break;
+        case UpgradeType::Reload:
+            gun.reload_time *= 0.8f;
+            break;
+        case UpgradeType::NewGun:
+            player.weapon.setType(player.weapon.getType() + 1);
+            break;
+    }
+    player.weapon.refreshTimers();
 }
