@@ -185,7 +185,13 @@ void Game::update() {
     const int spawnCount = roundManager.update(static_cast<int>(enemies.size()));
     if (spawnCount > 0)
     {
-        spawnEnemies(spawnCount, {0, 0}, {Constants::CHUNK_SIZE, Constants::CHUNK_SIZE});
+
+        const Chunk& c = world.access_chunk_at(
+            int(player.getPos().x / Constants::CHUNK_SIZE) + randint(-2, 2),
+            int(player.getPos().y / Constants::CHUNK_SIZE) + randint(-2, 2)
+        );
+
+        spawnEnemies(spawnCount, c.get_ul_corner(), {Constants::CHUNK_SIZE, Constants::CHUNK_SIZE});
     }
 
     hud.update(player.getPlayerHealth(), 100.f, player.weapon.getAmmo(), player.weapon.data.magazine_size);

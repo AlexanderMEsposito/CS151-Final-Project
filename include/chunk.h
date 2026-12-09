@@ -31,6 +31,8 @@ public:
 
     void cleanup();
 
+    const sf::Vector2f& get_ul_corner() const {return corner_upper_left;}
+
     sf::Vector2i Twist2(int U, int V);
 
 private:
