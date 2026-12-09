@@ -46,6 +46,9 @@ public:
     void render(Renderer& window, sf::RectangleShape& reloadBar);
 
     void setData(const WeaponData& source);
+    void setType(int newType);
+    void refreshTimers();
+    int getType() const {return type;}
 
     std::list<Bullet>& getBullets();
     const std::list<Bullet>& getBullets() const;
@@ -71,6 +74,7 @@ private:
     Timer burstTimer {data.cooldown};
 
     bool isReload = false;
+    int type {0};
     int ammo {0};
     int burstShotsRemaining {0};
     std::list<Bullet> bullets;

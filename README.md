@@ -108,4 +108,4 @@ Shared tuning values (window size, player speed, acceleration, friction, enemy s
 ## Credits
 - **The Cool Guys**: Alex Pulsipher, Alexander Esposito, Joseph, Nick
 - Fonts: Oswald, Caveat Brush, Lacquer, Mansalva, Rubik Dirt, Rubik Wet Paint (Google Fonts, SIL Open Font License)
-- Art: >Cursor (<a href="https://www.flaticon.com/free-icons/crosshair" title="crosshair icons">Crosshair icons created by Vector Stall - Flaticon</a>)
+- Art: ALL Original

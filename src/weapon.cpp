@@ -14,9 +14,24 @@
 
 Weapon::Weapon(int type, GameContext& context): ctx(context)
 {
+    setType(type);
+}
+
+void Weapon::setType(int newType)
+{
+    type = newType;
     data = WeaponTemplates::all[type];
     
     setData(data);
+
+}
+
+void Weapon::refreshTimers()
+{
+    fire_timer.setDuration(data.duration);
+    cooldownTimer.setDuration(data.cooldown);
+    reloadTimer.setDuration(data.reload_time);
+    burstTimer.setDuration(data.cooldown);
 }
 
 
@@ -39,7 +54,7 @@ bool Weapon::fire(Player& player, sf::Vector2f mousePos)
         }
         ammo -= 1;
         return true;
-    } else return false;
+    } else reload(); return false;
 
 }
 
@@ -200,8 +215,5 @@ void Weapon::setData(const WeaponData& source)
     data = source;
 
     ammo = data.magazine_size;
-    fire_timer.setDuration(data.duration);
-    cooldownTimer.setDuration(data.cooldown);
-    reloadTimer.setDuration(data.reload_time);
-    burstTimer.setDuration(data.cooldown);
+    refreshTimers();
 }
