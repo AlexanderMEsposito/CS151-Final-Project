@@ -2,10 +2,20 @@
 #include "../include/objectData.h"
 
 #include "constants.h"
+#include "../include/twister.h"
 
 Object::Object(sf::Vector2f spawnpoint, const ObjectData& Template, GameContext& context): data(Template), pos(spawnpoint), ctx(context)
 {
-    texture = ctx.assets.requestTexture(std::string(data.texture));
+
+
+    std::string tex_str = std::string(data.texture);
+
+    if (tex_str == "tree")
+    {
+        tex_str = "trees/tree" + std::to_string(randint(1, 12)) + ".png";
+    }
+
+    texture = ctx.assets.requestTexture(tex_str);
 
     shape.setSize(data.size);
     shape.setTexture(texture);
@@ -62,16 +72,21 @@ void Object::explode(Player& player)
 {
 
     sf::Vector2f player_delta = (pos - player.getPos() - ctx.window.screen_center);
+    float pdlen = player_delta.length();
+
+    if (pdlen == 0) return;
 
     float explosion_radius = data.size.x * data.size.y * 49;
 
-    ctx.window.addScreenShake(30000 / (player_delta.length() + 10));
+    ctx.window.addScreenShake(30000 / (pdlen + 10));
 
-    if (player_delta.lengthSquared() < explosion_radius)
+    ctx.assets.playSound("boom.mp3", 100 / (pdlen + 10));
+
+    if (pdlen * pdlen < explosion_radius)
     {
-        player.damage(50);
+        player.damage(2000 / pdlen);
         player.setVel(
-            player.getVel() - player_delta.normalized() * 1410.f
+            player.getVel() - player_delta * (1410.f / pdlen)
         );
 
         
@@ -81,7 +96,7 @@ void Object::explode(Player& player)
     {
         if ((pos - e.getPos() - ctx.window.screen_center).lengthSquared() < explosion_radius)
         {
-            e.damage(50);
+            e.damage(150);
             e.setVel(
                 e.getVel() + (e.getPos() - pos + ctx.window.screen_center).normalized() * 2000.f
             );

@@ -27,7 +27,7 @@ sf::Texture* AssetManager::requestTexture(const string& name)
 
 }
 
-bool AssetManager::playSound(string name)
+bool AssetManager::playSound(string name, float volume)
 {
 
     if (! std::filesystem::exists(path_sfx + name))
@@ -76,6 +76,7 @@ bool AssetManager::playSound(string name)
 
         // Create a new sound in the list and play it
         slist.emplace_back(buf).play();
+        slist.back().setVolume(volume * 100.f);
     }
     else
     {
@@ -94,12 +95,14 @@ bool AssetManager::playSound(string name)
         if (idle)
         {
             // Play the sound
+            idle->setVolume(volume * 100.f);
             idle->play();
         }
         else
         {
             // Create a new sound and play it
             slist.emplace_back(soundBuffers[name]).play();
+            slist.back().setVolume(volume * 100.f);
         }
     }
 

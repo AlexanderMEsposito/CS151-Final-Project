@@ -12,12 +12,13 @@
 #include "../include/player.h"
 #include "../include/healthbar.h"
 #include "../include/constants.h"
+#include <algorithm>
 #include <cmath>
 using std::abs;
 
 Player::Player(GameContext& context): weapon(0, context), ctx(context)
 {
-    playerHealth = 100;
+    playerHealth = MAX_HEALTH;
     setRadius(30);
 
     vel = {0, 0};
@@ -190,6 +191,11 @@ void Player::render(Renderer& window)
 void Player::damage(float amount)
 {
     playerHealth -= amount;
+}
+
+void Player::heal(float amount)
+{
+    playerHealth = std::min(MAX_HEALTH, playerHealth + amount);
 }
 
 

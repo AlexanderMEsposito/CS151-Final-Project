@@ -5,7 +5,15 @@
 
 Chunk& World::access_chunk_at(int row, int column)
 {
-    return chunk_data[row][column].initialize(row, column, game);
+    return chunk_data[row][column].initialize(row, column, game, this);
+}
+
+bool World::chunk_exists(int row, int column)
+{
+
+    if (chunk_data.count(row) == 0) return false;
+
+    return chunk_data[row].count(column);
 }
 
 void World::setOrigin(sf::Vector2f origin)

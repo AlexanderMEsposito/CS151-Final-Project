@@ -9,6 +9,8 @@
 
 class Player {
     public:
+        static constexpr float MAX_HEALTH = 100.f;
+
         Player(GameContext& context);
         //Setters
         void setRadius(float r);
@@ -34,6 +36,8 @@ class Player {
         void increaseMaxHealth(float amount);
         float getMaxHealth() const {return maxHealth;}
         
+        void heal(float amount);
+
         void dashUpdate(float &dt);
         void dash();
 
