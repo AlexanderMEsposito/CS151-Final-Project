@@ -15,11 +15,8 @@
 Weapon::Weapon(int type, GameContext& context): ctx(context)
 {
     data = WeaponTemplates::all[type];
-    ammo = data.magazine_size;
-    fire_timer.setDuration(data.duration);
-    cooldownTimer.setDuration(data.cooldown);
-    reloadTimer.setDuration(data.reload_time);
-    burstTimer.setDuration(data.cooldown);
+    
+    setData(data);
 }
 
 
@@ -195,4 +192,16 @@ std::list<Bullet>& Weapon::getBullets()
 const std::list<Bullet>& Weapon::getBullets() const
 {
     return bullets;
+}
+
+void Weapon::setData(const WeaponData& source)
+{
+
+    data = source;
+
+    ammo = data.magazine_size;
+    fire_timer.setDuration(data.duration);
+    cooldownTimer.setDuration(data.cooldown);
+    reloadTimer.setDuration(data.reload_time);
+    burstTimer.setDuration(data.cooldown);
 }

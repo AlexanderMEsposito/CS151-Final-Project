@@ -106,8 +106,9 @@ class Game {
         Renderer window;
         AssetManager assets;
         std::list<Enemy> enemies; // List of all enemies in the world
+        World world {this};
 
-        GameContext context {assets, window, enemies};
+        GameContext context {assets, window, enemies, world};
         
         sf::Clock clock;
 
@@ -137,8 +138,6 @@ class Game {
 
         //HUD
         HUD hud;
-        // World
-        World world {this};
 
         // Assets, these are likely to move somewhere else
         const sf::Font CaveatBrush {"assets/fonts/CaveatBrush-Regular.ttf"};

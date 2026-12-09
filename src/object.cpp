@@ -3,6 +3,7 @@
 
 #include "constants.h"
 #include "../include/twister.h"
+#include "../include/weaponTemplates.h"
 
 Object::Object(sf::Vector2f spawnpoint, const ObjectData& Template, GameContext& context): data(Template), pos(spawnpoint), ctx(context)
 {
@@ -35,6 +36,20 @@ void Object::update(Player& player)
             {
                 remove();
                 explode(player);
+            }
+
+            if (data.on_step == 2)
+            {
+                remove();
+                
+                if (data.on_pickup == 0)
+                {
+                    player.damage(-50);
+                }
+                else if (data.on_pickup == 1)
+                {
+                    player.weapon.setData(WeaponTemplates::vulcan);
+                }
             }
         }
 

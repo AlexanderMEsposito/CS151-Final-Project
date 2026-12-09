@@ -121,6 +121,13 @@ void Chunk::generate()
             );
         }
     }
+
+    if (chance(0.2f))
+    {
+        objects.emplace_back(
+            randpoint(corner_upper_left, corner_lower_right), ObjectTemplates::mushroom, game->getContext()
+        );
+    }
 }
 
 
@@ -366,4 +373,9 @@ sf::Vector2i Chunk::Twist2(int U, int V){
 void Chunk::cleanup()
 {
     objects.remove_if([](const Object& o) { return o.shouldRemove(); });
+}
+
+std::list<Object>& Chunk::getObjects()
+{
+    return objects;
 }

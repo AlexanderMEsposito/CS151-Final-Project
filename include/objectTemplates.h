@@ -18,5 +18,18 @@ namespace ObjectTemplates
         1
     };
 
+    constexpr ObjectData mushroom {
+        {50.0f, 50.0f},
+        "objects/mushroom.png",
+        2
+    };
+
+    constexpr ObjectData vulcan {
+        {40.0f, 240.0f},
+        "skeleton/drone/weapon.png",
+        2,
+        .on_pickup = 1
+    };
+
 };
 

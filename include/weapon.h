@@ -45,6 +45,8 @@ public:
 
     void render(Renderer& window, sf::RectangleShape& reloadBar);
 
+    void setData(const WeaponData& source);
+
     std::list<Bullet>& getBullets();
     const std::list<Bullet>& getBullets() const;
 

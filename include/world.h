@@ -29,6 +29,7 @@ public:
     void cleanup();
 
     Chunk& access_chunk_at(int row, int column);
+    Chunk& access_chunk_at(const sf::Vector2f& loc);
     bool chunk_exists(int row, int column);
 
 private:
