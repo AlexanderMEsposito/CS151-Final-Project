@@ -2,10 +2,20 @@
 #include "../include/objectData.h"
 
 #include "constants.h"
+#include "../include/twister.h"
 
 Object::Object(sf::Vector2f spawnpoint, const ObjectData& Template, GameContext& context): data(Template), pos(spawnpoint), ctx(context)
 {
-    texture = ctx.assets.requestTexture(std::string(data.texture));
+
+
+    std::string tex_str = std::string(data.texture);
+
+    if (tex_str == "tree")
+    {
+        tex_str = "objects/trees/tree" + std::to_string(randint(1, 12)) + ".png";
+    }
+
+    texture = ctx.assets.requestTexture(tex_str);
 
     shape.setSize(data.size);
     shape.setTexture(texture);
