@@ -64,7 +64,7 @@ class Enemy {
         };
 
 
-        void playsound(const std::string& name);
+        void playsound(const std::string& name, float vol = 1.f);
 
         // ------------------------
         // Rendering
@@ -124,6 +124,7 @@ class Enemy {
         // Track behavior
         int ai_mode = AI::SEARCHING;
         sf::Vector2f target = {0.f, 0.f};
+        Timer ai_timer {1.f};
 
 public:
         // Weapon, if enemy uses one

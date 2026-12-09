@@ -161,11 +161,20 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
     {
         target = player.getPos();
 
-        if (dist < 1000)
+        if (dist < 1000 && ai_timer.done())
         {
+            ai_timer.restart();
             ai_mode = AI::CIRCLING;
             target = randpoint(player.getPos() - sf::Vector2(800.f, 800.f), player.getPos() + sf::Vector2(800.f, 800.f));
-            playsound("drone/think.mp3");
+
+            if (chance(.5f))
+            {
+                playsound("drone/think.mp3");
+            }
+            else
+            {
+                playsound("drone/beep.mp3");
+            }
         }
 
         return true;
@@ -175,10 +184,10 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
     {
         
 
-        if (chance(dt))
+        if (chance(dt) && ai_timer.done())
         {
             ai_mode = AI::WAITING;
-            playsound("drone/warn.mp3");
+            ai_timer.restart();
         }
 
         return true;
@@ -186,9 +195,13 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
 
     if (ai_mode == AI::WAITING)
     {
-        if (chance(dt * .6))
+
+        target = player.getPos();
+        point_to(target);
+
+        if (chance(dt * .6f) && ai_timer.done())
         {
-            
+            ai_timer.restart();
 
             if (chance(.333f))
             {
@@ -201,7 +214,9 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
             else
             {
                 ai_mode = AI::CHARGING;
-                data.speed_sq = 160000.f;
+                data.speed_sq *= 32;
+                target = player.getPos();
+                playsound("drone/warn.mp3", .4f);
             }
 
         }
@@ -220,10 +235,11 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
             weapon.fire_timer.restart();
         }
 
-        if (chance(dt * .2))
+        if (chance(dt * .2f) && ai_timer.done())
         {
             ai_mode = AI::SEARCHING;
-            playsound("drone/beep.mp3");
+            //playsound("drone/beep.mp3");
+            ai_timer.restart();
         }
 
         return false;
@@ -238,21 +254,24 @@ bool Enemy::tick_boss_ai(float dt, Player& player)
         // Fire once
         weapon2.fire_npc(pos, moveDir, 300.f);
         ai_mode = AI::SEARCHING;
-        playsound("drone/beep.mp3");
+        //playsound("drone/beep.mp3");
 
         return false;
     }
 
     if (ai_mode == AI::CHARGING)
     {
-        target = player.getPos();
         point_to(target);
 
-        if (chance(dt * .2))
+        sf::Vector2f player_delta = target - pos;
+        float pdist = player_delta.length();
+
+        if ((pdist < 100.f || chance(.05f)) && ai_timer.done())
         {
             ai_mode = AI::SEARCHING;
             data.speed_sq = data.speed * data.speed;
-            playsound("drone/beep.mp3");
+            //playsound("drone/beep.mp3");
+            ai_timer.restart();
         }
         return true;
     }
@@ -361,12 +380,12 @@ void Enemy::changeDirection()
 }
 
 
-void Enemy::playsound(const std::string& name)
+void Enemy::playsound(const std::string& name, float vol)
 {
     if (sfx_timer.done())
     {
         sfx_timer.restart();
-        ctx.assets.playSound(name);
+        ctx.assets.playSound(name, vol);
     }
 }
 

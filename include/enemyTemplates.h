@@ -23,10 +23,11 @@ namespace EnemyTypes
 
     constexpr EnemyData drone
     {
-        .health = 2000.f,
-        .speed = 200.f,
+        .health = 5000.f,
+        .speed = 400.f,
         .acceleration = 5.f,
         .level = 2,
+        .damage = 90.f,
         .radius = 154.f,
         .skeleton = &Skeletons::drone,
         .draw_shape = false,
