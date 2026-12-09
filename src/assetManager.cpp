@@ -95,8 +95,8 @@ bool AssetManager::playSound(string name, float volume)
         if (idle)
         {
             // Play the sound
-            idle->play();
             idle->setVolume(volume * 100.f);
+            idle->play();
         }
         else
         {
