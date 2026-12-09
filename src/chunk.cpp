@@ -94,7 +94,11 @@ void Chunk::generate()
     // }
 
 
-    if (world != 0) check_roads();
+    if (world != 0)
+    {
+        check_roads();
+        check_house();
+    }
 
     if (chance(0.5f))
     {
@@ -132,6 +136,7 @@ int hammingweight(uint8_t x)
 void Chunk::check_roads()
 {
 
+    if (has_house) return;
 
     // Spawn a road at world center
     if (u == 0 || v == 0)
@@ -295,6 +300,49 @@ void Chunk::build_road()
 
         display_fg.setTexture(foreground);
     }
+}
+
+void Chunk::check_house()
+{
+    if (has_road) return;
+
+    bool c_up = world->chunk_exists(u, v - 1);
+    bool c_left = world->chunk_exists(u - 1, v);
+    bool c_right = world->chunk_exists(u + 1, v);
+    bool c_down = world->chunk_exists(u, v + 1);
+
+    // Up
+    if (c_up)
+    {
+        road_u = world->access_chunk_at(u, v - 1).has_road;
+    }
+    // Down
+    if (c_down)
+    {
+        road_d = world->access_chunk_at(u, v + 1).has_road;
+    }
+    // Left
+    if (c_left)
+    {
+        road_l = world->access_chunk_at(u - 1, v).has_road;
+    }
+    // Right
+    if (c_right)
+    {
+        road_r = world->access_chunk_at(u + 1, v).has_road;
+    }
+
+    if (road_u || road_d || road_l || road_r)
+    {
+        if (chance(.2f))
+        {
+            has_house = true;
+            has_foreground = true;
+            foreground = game->getContext().assets.requestTexture("world/house_fence.png");
+            display_fg.setTexture(foreground);
+        }
+    }
+
 }
 
 sf::Vector2i Chunk::Twist2(int U, int V){

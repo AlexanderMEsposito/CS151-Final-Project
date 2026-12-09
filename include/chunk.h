@@ -21,6 +21,7 @@ public:
 
     void check_roads();
     void build_road();
+    void check_house();
 
     // Render functions
     void render(Renderer& window);
@@ -49,6 +50,7 @@ private:
 
     bool has_foreground {false};
     bool has_road {false};
+    bool has_house {false};
 
     bool road_l {false};
     bool road_r {false};
