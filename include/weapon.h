@@ -45,6 +45,7 @@ public:
 
     void render(Renderer& window, sf::RectangleShape& reloadBar);
 
+    void setData(const WeaponData& source);
     void setType(int newType);
     void refreshTimers();
     int getType() const {return type;}

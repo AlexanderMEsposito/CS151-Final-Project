@@ -33,6 +33,8 @@ public:
 
     const sf::Vector2f& get_ul_corner() const {return corner_upper_left;}
 
+    std::list<Object>& getObjects();
+
     sf::Vector2i Twist2(int U, int V);
 
 private:

@@ -8,6 +8,11 @@ Chunk& World::access_chunk_at(int row, int column)
     return chunk_data[row][column].initialize(row, column, game, this);
 }
 
+Chunk& World::access_chunk_at(const sf::Vector2f& loc)
+{
+    return access_chunk_at(int(loc.x / Constants::CHUNK_SIZE), int(loc.y / Constants::CHUNK_SIZE));
+}
+
 bool World::chunk_exists(int row, int column)
 {
 

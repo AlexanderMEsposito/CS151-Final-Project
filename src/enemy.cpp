@@ -1,8 +1,9 @@
 #include "enemy.h"
 #include "constants.h"
 #include "twister.h"
+#include "world.h"
 
-#include <iostream>
+#include "objectTemplates.h"
 
 // Spawn at a specific location
 Enemy::Enemy(const sf::Vector2f& spawnpoint, GameContext& context): pos(spawnpoint), ctx(context)
@@ -374,5 +375,8 @@ void Enemy::remove() const
     if (data.boss_ai)
     {
         ctx.boss_spawned = false;
+        ctx.world.access_chunk_at(pos).getObjects().emplace_back(
+            pos + ctx.window.screen_center, ObjectTemplates::vulcan, ctx
+        );
     }
 }

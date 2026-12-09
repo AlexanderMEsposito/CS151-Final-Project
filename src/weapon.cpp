@@ -21,10 +21,9 @@ void Weapon::setType(int newType)
 {
     type = newType;
     data = WeaponTemplates::all[type];
-    ammo = data.magazine_size;
-    isReload = false;
-    burstShotsRemaining = 0;
-    refreshTimers();
+    
+    setData(data);
+
 }
 
 void Weapon::refreshTimers()
@@ -208,4 +207,13 @@ std::list<Bullet>& Weapon::getBullets()
 const std::list<Bullet>& Weapon::getBullets() const
 {
     return bullets;
+}
+
+void Weapon::setData(const WeaponData& source)
+{
+
+    data = source;
+
+    ammo = data.magazine_size;
+    refreshTimers();
 }
