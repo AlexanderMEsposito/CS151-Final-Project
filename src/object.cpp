@@ -104,6 +104,15 @@ void Object::updatePickup(Player& player, float dt)
     if (data.on_pickup == 0)
     {
         player.damage(-50);
+
+        if (chance(.5f))
+        {
+            ctx.assets.playSound("jason.mp3");
+        }
+        else
+        {
+            ctx.assets.playSound("eat.mp3");
+        }
     }
     else if (data.on_pickup == 1)
     {
@@ -112,6 +121,7 @@ void Object::updatePickup(Player& player, float dt)
     else if (data.on_pickup == 2)
     {
         player.money += 1;
+        ctx.assets.playSound("ding.mp3");
     }
 }
 
