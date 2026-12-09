@@ -31,5 +31,12 @@ namespace ObjectTemplates
         .on_pickup = 1
     };
 
+    constexpr ObjectData money {
+        {30.0f, 30.0f},
+        "objects/coin.png",
+        2,
+        .on_pickup = 2
+    };
+
 };
 

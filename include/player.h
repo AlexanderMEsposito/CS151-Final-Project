@@ -47,6 +47,8 @@ class Player {
         sf::CircleShape playerShape;
         Weapon weapon;
 
+        int money {};
+
 
     private:
         //Vectors

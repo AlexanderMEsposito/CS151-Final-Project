@@ -379,4 +379,10 @@ void Enemy::remove() const
             pos + ctx.window.screen_center, ObjectTemplates::vulcan, ctx
         );
     }
+    else
+    {
+        ctx.world.access_chunk_at(pos).getObjects().emplace_back(
+            pos + ctx.window.screen_center, ObjectTemplates::money, ctx
+        );
+    }
 }
