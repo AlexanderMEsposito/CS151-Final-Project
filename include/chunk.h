@@ -6,6 +6,7 @@
 #include <list>
 
 class Game; // Forward declaration
+class World; // Forward declartion
 
 
 class Chunk
@@ -14,9 +15,12 @@ class Chunk
 public:
 
     Chunk() {};
-    Chunk(int u, int v, Game* owner);
+    Chunk(int u, int v, Game* owner, World* wrld);
 
-    Chunk& initialize(int u, int v, Game* owner);
+    Chunk& initialize(int u, int v, Game* owner, World* wrld);
+
+    void check_roads();
+    void build_road();
 
     // Render functions
     void render(Renderer& window);
@@ -37,16 +41,28 @@ private:
     sf::Vector2f corner_upper_left {0.0f, 0.0f};
     sf::Vector2f corner_lower_right {0.0f, 0.0f};
 
+    // Draw
     sf::RectangleShape display;
     const sf::Texture* material {};
+    sf::RectangleShape display_fg;
+    const sf::Texture* foreground {};
+
+    bool has_foreground {false};
+    bool has_road {false};
+
+    bool road_l {false};
+    bool road_r {false};
+    bool road_u {false};
+    bool road_d {false};
 
     // Generation Data
     int biome {0};
     
     void generate();
 
-    // Pointer to game
+    // Pointer to game / world
     Game* game {};
+    World* world {};
 
     // Container
     std::list<Object> objects;

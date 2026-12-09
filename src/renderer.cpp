@@ -58,7 +58,7 @@ void Renderer::setMouseCursorVisible(bool change) {
 }
 
 sf::Vector2f Renderer::mapPixelToCoords(sf::Vector2i pixelPos) {
-    window.mapPixelToCoords(pixelPos);
+    return window.mapPixelToCoords(pixelPos);
 }
 
 // Transform
