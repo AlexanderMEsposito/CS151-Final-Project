@@ -28,6 +28,7 @@ void Renderer::handleInput()
         // Close window: exit
         if (event->is<sf::Event::Closed>()) {
             window.close();
+            exit(0);
         }
         if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
             if (key->code == sf::Keyboard::Key::Space) {

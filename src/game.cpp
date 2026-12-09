@@ -484,6 +484,7 @@ void Game::playerDeath()
     if(player.getPlayerHealth() <=0)
     {
         gameOver = true;
+        assets.playSound("cinematic-boom.mp3");
         window.setMouseCursorVisible(true);
         MenuRun(*gameover, gameOver);
         if(gameover->getPlayState() == Button::state::clicked)

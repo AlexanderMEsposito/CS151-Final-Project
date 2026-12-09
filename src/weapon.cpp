@@ -95,6 +95,15 @@ void Weapon::reload() {
     if (isReload == false && ammo < data.magazine_size && firing == false && burstShotsRemaining == 0) {
         isReload = true;
         reloadTimer.restart();
+        
+        if (chance(.5f))
+        {
+            ctx.assets.playSound("double-click-reload.mp3");
+        }
+        else
+        {
+            ctx.assets.playSound("single-click-reload.mp3");
+        }
     }
 }
 void Weapon::updateMag(float dt, sf::RectangleShape& reloadBar) {

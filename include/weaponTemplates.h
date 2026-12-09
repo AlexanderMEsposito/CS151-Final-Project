@@ -33,7 +33,9 @@ namespace WeaponTemplates
         15,                   // magazine size
         15,                   // bullets added per reload
         1.5f,                 // reload time in seconds
-        4.0f                  // screen shake when firing
+        4.0f,                 // screen shake when firing
+        .bullet_speed = 6400.f,
+        .spread = 0.f
     };
 
     constexpr WeaponData machineGun {
