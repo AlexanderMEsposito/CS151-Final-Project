@@ -182,7 +182,13 @@ void Game::update() {
     world.update(player);
 
     updateEnemies();
+    const bool wasIntermission = roundManager.isIntermission();
     const int spawnCount = roundManager.update(static_cast<int>(enemies.size()));
+    if (!wasIntermission && roundManager.isIntermission())
+    {
+        player.heal(Player::MAX_HEALTH * 0.10f);
+    }
+
     if (spawnCount > 0)
     {
 
@@ -194,7 +200,7 @@ void Game::update() {
         spawnEnemies(spawnCount, c.get_ul_corner(), {Constants::CHUNK_SIZE, Constants::CHUNK_SIZE});
     }
 
-    hud.update(player.getPlayerHealth(), 100.f, player.weapon.getAmmo(), player.weapon.data.magazine_size);
+    hud.update(player.getPlayerHealth(), Player::MAX_HEALTH, player.weapon.getAmmo(), player.weapon.data.magazine_size);
     updateTestUI();
 
     cleanup();
